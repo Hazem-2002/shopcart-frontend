@@ -92,7 +92,7 @@ const NavbarAuth = () => {
             onClick={() => setIsOpen((prev) => !prev)}
             aria-label="Account menu"
             aria-expanded={isOpen}
-            className="group flex shrink-0 cursor-pointer items-center gap-2 rounded-lg lg:rounded-full border border-border bg-bg-surface max-xl:pr-2 max-xl:py-0.5 xl:px-2 xl:py-1.5 shadow transition hover:border-primary-light hover:bg-primary-light/50"
+            className="group flex shrink-0 cursor-pointer items-center gap-2 rounded-lg lg:rounded-full border border-border bg-bg-surface max-xl:pl-0.5 max-xl:pr-2 max-xl:py-0.5 xl:px-2 xl:py-1.5 shadow transition hover:border-primary-light hover:bg-primary-light/50"
           >
             <Avatar
               src={user?.image?.image_url}

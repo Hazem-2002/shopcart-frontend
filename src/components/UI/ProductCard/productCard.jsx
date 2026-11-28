@@ -171,16 +171,16 @@ const ProductCard = ({ product }) => {
             swiper.autoplay.stop();
           }}
           className="
-        product-swiper !w-full rounded-b-full overflow-hidden border-b border-border
-
-        [&_.swiper-button-prev]:!invisible
-        [&_.swiper-button-next]:!invisible
-        [&_.swiper-pagination-bullet]:!invisible
-
-        [&:hover_.swiper-button-prev]:!visible
-        [&:hover_.swiper-button-next]:!visible
-        [&:hover_.swiper-pagination-bullet]:!visible
-      "
+            product-swiper !w-full rounded-b-full overflow-hidden border-b border-border
+            
+            [&_.swiper-button-prev]:!invisible
+            [&_.swiper-button-next]:!invisible
+            [&_.swiper-pagination-bullet]:!invisible
+            
+            [&:hover_.swiper-button-prev]:!visible
+            [&:hover_.swiper-button-next]:!visible
+            [&:hover_.swiper-pagination-bullet]:!visible
+          "
         >
           {images.map((image, index) => (
             <SwiperSlide
@@ -206,10 +206,10 @@ const ProductCard = ({ product }) => {
             event.stopPropagation();
             console.log("Quick View:", product);
           }}
-          variant="custom"
-          className="!absolute !bottom-2.5 !left-1/2 !z-10 !flex !-translate-x-1/2 !translate-y-3 !items-center !gap-1.5 !whitespace-nowrap !rounded-full !bg-bg-surface/85 !px-3 !py-1.5 !text-[10px] !font-semibold !text-text-secondary !opacity-0 !shadow-md !backdrop-blur-sm !transition !duration-300 hover:!bg-primary hover:!text-white group-hover:!-translate-y-2 group-hover:!opacity-100 min-[400px]:!bottom-3 min-[400px]:!px-4 min-[400px]:!py-2 min-[400px]:!text-xs"
+          variant="outlined"
+          className="!absolute !bottom-2.5 !left-1/2 !z-10 !-translate-x-1/2 !translate-y-3 !opacity-0 !backdrop-blur-sm !bg-bg-surface/50 !border-primary/30 whitespace-nowrap !transition !duration-300 hover:!bg-primary group-hover:!-translate-y-2 group-hover:!opacity-100 min-[400px]:!bottom-3"
+          startIcon={<Eye className="!size-3 min-[400px]:!size-[15px]" />}
         >
-          <Eye className="!size-3 min-[400px]:!size-[15px]" />
           Quick View
         </Button>
       </div>

@@ -11,27 +11,42 @@ import Button from "../../../../components/UI/Button";
 
 import { RotateCcw, SlidersHorizontal } from "lucide-react";
 
-const FilterPanel = ({ open, filters, setFilters, applyFiltersHandler }) => {
+const FilterPanel = ({
+  open,
+  filters,
+  setFilters,
+  lastFiltersApplied,
+  setLastFiltersApplied,
+  applyFiltersHandler,
+}) => {
   const { priceRange } = useSelector((store) => store.products);
   const [loading, setLoading] = useState(false);
+  const [filtersIsApplied, setFiltersIsApplied] = useState(false);
+
+  const defaultFilters = {
+    search: "",
+    priceRange,
+    featured: "all",
+    stock: "all",
+    sort: "-createdAt",
+  };
+
+  const hasChanges = (defaultFilters) =>
+    [
+      filters.search !== defaultFilters.search,
+      filters.featured !== defaultFilters.featured,
+      filters.stock !== defaultFilters.stock,
+      filters.sort !== defaultFilters.sort,
+      filters.priceRange[0] !== defaultFilters.priceRange[0],
+      filters.priceRange[1] !== defaultFilters.priceRange[1],
+    ].some(Boolean);
 
   const ResetFiltersHandler = () => {
-    if (
-      filters.search !== "" ||
-      filters.featured !== "all" ||
-      filters.stock !== "all" ||
-      filters.sort !== "-createdAt"
-    ) {
-      const Filters = {
-        search: "",
-        priceRange: filters.priceRange,
-        featured: "all",
-        stock: "all",
-        sort: "-createdAt",
-      };
+    setFilters(defaultFilters);
 
-      setFilters(Filters);
-      applyFiltersHandler(Filters);
+    if (filtersIsApplied && hasChanges(defaultFilters)) {
+      applyFiltersHandler(defaultFilters);
+      setFiltersIsApplied(false);
     }
   };
 
@@ -166,7 +181,6 @@ const FilterPanel = ({ open, filters, setFilters, applyFiltersHandler }) => {
           <Button
             variant="outlined"
             startIcon={<RotateCcw />}
-            className="!h-10 sm:!h-9 !text-xs max-sm:!w-full"
             onClick={ResetFiltersHandler}
           >
             Reset Filters
@@ -175,13 +189,15 @@ const FilterPanel = ({ open, filters, setFilters, applyFiltersHandler }) => {
           <Button
             variant="contained"
             startIcon={<SlidersHorizontal />}
-            className="!h-10 sm:!h-9 !text-xs max-sm:!w-full"
             loading={loading}
             onClick={async () => {
-              setLoading(true);
-
               try {
-                await applyFiltersHandler(filters);
+                if (hasChanges(lastFiltersApplied)) {
+                  setLoading(true);
+                  await applyFiltersHandler(filters);
+                  setLastFiltersApplied({ ...filters });
+                  setFiltersIsApplied(true);
+                }
               } catch (error) {
                 console.error(error);
               } finally {

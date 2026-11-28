@@ -86,7 +86,7 @@ const LoginForm = () => {
         }),
       ).unwrap();
 
-      toast.success("Account created successfully! Please log in.", {
+      toast.success("Account created successfully! Please verify your email.", {
         duration: 2000,
       });
 

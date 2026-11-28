@@ -1,73 +1,147 @@
 import React, { useState } from "react";
-import { SlidersHorizontal, X } from "lucide-react";
-import ShopFilters from "./Components/ShopFilters";
+import { useSelector, useDispatch } from "react-redux";
+
+// Components
+import { Drawer } from "@mui/material";
+import ShopFilters from "./Components/ShopFilters/ShopFilters";
+import ShopProductsHeader from "./Components/ShopProducts/ShopProductsHeader";
+import ShopProducts from "./Components/ShopProducts/ShopProducts";
+
+// Thunks
+import { fetchProducts } from "../../features/products/thunks/fetchProducts";
 
 const ShopPage = () => {
+  const dispatch = useDispatch();
   const [showMobileFilters, setShowMobileFilters] = useState(false);
+  const { priceRange } = useSelector((store) => store.products);
+  const [filters, setFilters] = useState({
+    search: "",
+    categories: [],
+    subcategories: [],
+    brands: [],
+    priceRange: priceRange,
+    ratings: [],
+    availability: [],
+    sort: "",
+  });
+  const [lastFiltersApplied, setLastFiltersApplied] = useState({ ...filters });
+
+  const applyFilters = (Filters = filters) => {
+    const {
+      search,
+      categories,
+      subcategories,
+      brands,
+      priceRange: selectedPriceRange,
+      ratings,
+      availability,
+      sort,
+    } = Filters;
+
+    const productsFilters = {
+      ...(categories.length && {
+        "category[in]": categories,
+      }),
+
+      ...(subcategories.length && {
+        "subcategories[in]": subcategories,
+      }),
+
+      ...(brands.length && {
+        "brand[in]": brands,
+      }),
+
+      ...(selectedPriceRange.length && {
+        "price[gte]": selectedPriceRange[0],
+        "price[lte]": selectedPriceRange[1],
+      }),
+
+      ...(ratings.length && {
+        "ratingsAverage[gte]": Math.min(...ratings),
+      }),
+
+      ...(availability.includes("inStock") && {
+        "quantity[gt]": 0,
+      }),
+
+      ...(availability.includes("outOfStock") && {
+        "quantity[eq]": 0,
+      }),
+
+      ...(search && {
+        search,
+      }),
+
+      ...(sort && {
+        sort,
+      }),
+    };
+
+    return dispatch(fetchProducts(productsFilters));
+  };
+
+  // Default Grid View Based on Screen Width
+  const getDefaultGridView = () => {
+    const width = window.innerWidth;
+
+    if (width >= 1280) return "4";
+    if (width >= 640) return "3";
+    if (width >= 480) return "2";
+
+    return "list";
+  };
+
+  const [gridView, setGridView] = useState(getDefaultGridView);
 
   return (
     <section className="section-container">
       <div className="grid grid-cols-1 items-start gap-5 lg:grid-cols-[250px_minmax(0,1fr)] lg:gap-6 xl:grid-cols-[270px_minmax(0,1fr)]">
         {/* Desktop Filters */}
-        <aside className="hidden lg:block">
-          <ShopFilters />
+        <aside className="hidden lg:block w-full min-w-0 rounded-xl border border-border bg-bg-card shadow p-3 min-[400px]:p-3.5 sm:p-4 md:p-5">
+          <ShopFilters
+            filters={filters}
+            setFilters={setFilters}
+            lastFiltersApplied={lastFiltersApplied}
+            setLastFiltersApplied={setLastFiltersApplied}
+            applyFilters={applyFilters}
+          />
         </aside>
 
         {/* Products Section */}
         <main className="min-w-0">
-          {/* Mobile Filter Button */}
-          <div className="mb-4 flex items-center justify-between lg:hidden">
-            <button
-              onClick={() => setShowMobileFilters(true)}
-              className="inline-flex items-center gap-2 rounded-lg border border-border bg-bg-main px-4 py-2.5 text-sm font-medium text-text-primary transition-colors hover:border-primary hover:text-primary"
-            >
-              <SlidersHorizontal size={16} />
-              Filters
-            </button>
-          </div>
-
-          {/* Keep Your Existing Products Section Here */}
-          {/* Products Header + Toolbar + Product Grid + Pagination */}
+          <section className="flex min-w-0 flex-col gap-5">
+            <ShopProductsHeader
+              filters={filters}
+              setFilters={setFilters}
+              setLastFiltersApplied={setLastFiltersApplied}
+              applyFilters={applyFilters}
+              gridView={gridView}
+              setGridView={setGridView}
+              setShowMobileFilters={setShowMobileFilters}
+            />
+            <ShopProducts gridView={gridView} />
+          </section>
         </main>
-      </div>
 
-      {/* Mobile Filters Drawer */}
-      {showMobileFilters && (
-        <div className="fixed inset-0 z-[100] lg:hidden">
-          <button
-            aria-label="Close filters"
-            onClick={() => setShowMobileFilters(false)}
-            className="absolute inset-0 bg-black/50 backdrop-blur-[2px]"
-          />
-
-          <div className="absolute inset-y-0 left-0 flex w-[85%] max-w-[360px] flex-col bg-bg-main shadow-2xl animate-in slide-in-from-left duration-300">
-            <div className="flex items-center justify-between border-b border-border px-5 py-4">
-              <h2 className="text-base font-bold text-text-primary">Filters</h2>
-
-              <button
-                onClick={() => setShowMobileFilters(false)}
-                aria-label="Close filters"
-                className="rounded-lg p-2 text-text-secondary transition-colors hover:bg-bg-secondary hover:text-text-primary"
-              >
-                <X size={19} />
-              </button>
+        {/* Mobile Filters */}
+        <div className="lg:hidden">
+          <Drawer
+            anchor="right"
+            open={showMobileFilters}
+            onClose={() => setShowMobileFilters(false)}
+          >
+            <div className="w-[min(90vw,300px)] p-4">
+              <ShopFilters
+                filters={filters}
+                setFilters={setFilters}
+                lastFiltersApplied={lastFiltersApplied}
+                setLastFiltersApplied={setLastFiltersApplied}
+                applyFilters={applyFilters}
+              />
             </div>
-
-            <div className="min-h-0 flex-1 overflow-y-auto p-4">
-              <ShopFilters />
-            </div>
-
-            <div className="border-t border-border p-4">
-              <button
-                onClick={() => setShowMobileFilters(false)}
-                className="w-full rounded-lg bg-primary px-4 py-3 text-sm font-semibold text-white transition-colors hover:bg-primary-hover"
-              >
-                Apply Filters
-              </button>
-            </div>
-          </div>
+          </Drawer>
         </div>
-      )}
+      </div>
     </section>
   );
 };

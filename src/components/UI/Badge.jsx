@@ -1,6 +1,5 @@
 import React from "react";
-import IconButton from "./IconButton";
-import Badge from "@mui/material/Badge";
+import { Badge, IconButton } from "@mui/material";
 import { twMerge } from "tailwind-merge";
 
 const CustomBadge = ({
@@ -24,6 +23,7 @@ const CustomBadge = ({
       aria-label={ariaLabel}
       size={size}
       onClick={onClick}
+      className="!text-text-primary"
       {...buttonProps}
     >
       <Badge

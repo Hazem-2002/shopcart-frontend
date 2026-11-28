@@ -15,7 +15,7 @@ const Checkbox = ({
   ...props
 }) => {
   return (
-    <div className="relative flex min-w-0 flex-col">
+    <div className="group relative flex min-w-0 flex-col">
       {/* Checkbox & Label */}
       <div className="flex items-start gap-2">
         <input
@@ -53,7 +53,7 @@ const Checkbox = ({
             className={`
               min-w-0 cursor-pointer select-none
               text-xs leading-relaxed text-secondary
-              sm:text-sm
+              sm:text-sm group-hover:text-text-primary
               ${disabled ? "cursor-not-allowed opacity-50" : ""}
               ${labelClassName}
             `}

@@ -6,7 +6,7 @@ const SkeletonItem = ({ className = "" }) => (
 
 const ProductCardSkeleton = () => {
   return (
-    <article className="flex h-full flex-col overflow-hidden rounded-xl border border-border bg-bg-card shadow-sm">
+    <article className="flex h-[493.5px] flex-col overflow-hidden rounded-xl border border-border bg-bg-card shadow-sm">
       {/* Product Images */}
       <div className="relative overflow-hidden bg-bg-card">
         {/* Product Badges */}

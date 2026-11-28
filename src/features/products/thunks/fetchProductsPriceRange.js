@@ -21,6 +21,7 @@ export const fetchProductsPriceRange = createAsyncThunk(
 
       return response;
     } catch (error) {
+      console.log(error.response?.data);
       return rejectWithValue(
         error.response?.data || { message: error.message },
       );

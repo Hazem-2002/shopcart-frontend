@@ -4,9 +4,8 @@ import { useSelector } from "react-redux";
 import { Search, Heart, ShoppingCart, Menu } from "lucide-react";
 
 import Logo from "./Components/logo";
-// import Button from "../../components/Button";
+import { IconButton } from "@mui/material";
 import Badge from "../../components/UI/Badge";
-import IconButton from "../../components/UI/IconButton";
 import MenuDrawer from "./Components/Drawer";
 import NavbarAuth from "./Components/NavbarAuth";
 
@@ -36,12 +35,15 @@ const Header = () => {
             {/* Menu Mobile */}
             <div className="lg:hidden flex justify-start shrink-0">
               <IconButton ariaLabel="Menu" onClick={toggleDrawer}>
-                <Menu className="!size-5 sm:!size-5.5" />
+                <Menu className="!text-text-primary !size-5 sm:!size-5.5" />
               </IconButton>
             </div>
 
             {/* Logo */}
-            <Link to="/" className="flex justify-center lg:justify-start items-center min-w-0">
+            <Link
+              to="/"
+              className="flex justify-center lg:justify-start items-center min-w-0"
+            >
               <Logo />
             </Link>
 
@@ -88,7 +90,10 @@ const Header = () => {
                 <div className="flex items-center gap-0.5 xs:gap-2 sm:gap-3 shrink-0">
                   {/* Search */}
                   <IconButton ariaLabel="Search">
-                    <Search className="!size-4 xs:!size-5" strokeWidth={1.8} />
+                    <Search
+                      className="!text-text-primary !size-4 xs:!size-5"
+                      strokeWidth={1.8}
+                    />
                   </IconButton>
 
                   {/* Wishlist */}
@@ -98,7 +103,7 @@ const Header = () => {
                     icon={
                       <Heart className="!size-4 xs:!size-5" strokeWidth={1.8} />
                     }
-                    badgeClassName="!text-[10px] xs:!text-[11px] !p-0.5 xs:!p-1"
+                    badgeClassName="!text-white !text-[10px] xs:!text-[11px] !p-0.5 xs:!p-1"
                   />
 
                   {/* Cart */}
@@ -111,7 +116,7 @@ const Header = () => {
                         strokeWidth={1.8}
                       />
                     }
-                    badgeClassName="!text-[10px] xs:!text-[11px] !p-0.5 xs:!p-1"
+                    badgeClassName="!text-white !text-[10px] xs:!text-[11px] !p-0.5 xs:!p-1"
                   />
                 </div>
               </div>

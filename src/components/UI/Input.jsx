@@ -25,13 +25,21 @@ const Input = ({
   const hasStartAdornment = startAdornment || search || startIcon;
   const hasEndAdornment = endAdornment || endIcon;
 
+  const iconClassName =
+    "size-3.5 shrink-0 text-secondary/55 min-[400px]:!size-[15px] sm:!size-4";
+
   return (
     <div className="relative flex w-full min-w-0 flex-col gap-1.5 sm:gap-2">
       {/* Label */}
       {label && (
         <label
           htmlFor={id}
-          className={`block max-w-full break-words text-[11px] font-medium text-text-primary/80 min-[400px]:text-xs sm:text-sm ${labelClassName}`}
+          className={`
+            block max-w-full break-words
+            text-[11px] font-medium text-text-primary/80
+            min-[400px]:text-xs sm:text-sm
+            ${labelClassName}
+          `}
         >
           {label}
         </label>
@@ -47,43 +55,58 @@ const Input = ({
         error={error}
         {...props}
         className={`
-          box-border !h-9.5 !w-full !min-w-0
-          !border !border-border !bg-primary/2
-          !px-2.5 !py-2
-          !text-xs !text-text-primary
-          rounded-md
-          min-[400px]:!h-10 min-[400px]:!px-3
-          min-[400px]:!text-[13px]
-          sm:!h-10.5 sm:!px-3.5 sm:!text-sm
-          dark:!bg-primary/4
+          !box-border !flex !w-full !min-w-0
+          !h-9 sm:!h-10
 
+          !rounded-md
+          !border !border-border
+          !bg-primary/2 dark:!bg-primary/4
+
+          !px-2.5 min-[400px]:!px-3
+          !py-0
+
+          !text-xs !leading-5 !text-text-primary
+
+          !transition-all !duration-200
+
+          [&_.MuiInputBase-input]:!box-border
+          [&_.MuiInputBase-input]:!h-auto
           [&_.MuiInputBase-input]:!w-full
           [&_.MuiInputBase-input]:!min-w-0
           [&_.MuiInputBase-input]:!p-0
           [&_.MuiInputBase-input]:!text-xs
+          [&_.MuiInputBase-input]:!leading-5
+
           [&_.MuiInputBase-input]:placeholder:!text-[11px]
           [&_.MuiInputBase-input]:placeholder:!text-text-placeholder
           [&_.MuiInputBase-input]:placeholder:!opacity-100
           [&_.MuiInputBase-input]:placeholder:!capitalize
+
           min-[400px]:[&_.MuiInputBase-input]:!text-[13px]
           min-[400px]:[&_.MuiInputBase-input]:placeholder:!text-xs
+
+          sm:!text-sm
           sm:[&_.MuiInputBase-input]:!text-sm
           sm:[&_.MuiInputBase-input]:placeholder:!text-sm
 
           focus-within:!ring-2
-          !transition !duration-200
+
           ${
             error
-              ? "!ring-2 !ring-danger"
+              ? "!border-danger !ring-2 !ring-danger/20"
               : "focus-within:!ring-primary/30 dark:focus-within:!ring-primary/70"
           }
+
           ${className}
         `}
         startAdornment={
           hasStartAdornment ? (
             <InputAdornment
               position="start"
-              className="!mr-1.5 !shrink-0 px-0.5 min-[400px]:!mr-2 min-[400px]:px-0.75"
+              className="
+                !mr-1.5 !shrink-0
+                min-[400px]:!mr-2
+              "
             >
               <span className="flex shrink-0 items-center">
                 {startAdornment ||
@@ -91,14 +114,16 @@ const Input = ({
                     <Search
                       size={iconSize}
                       strokeWidth={1.8}
-                      className="size-3.5 shrink-0 text-text-secondary min-[400px]:!size-[15px] sm:!size-4"
+                      className="
+                        size-3.5 shrink-0 text-text-secondary
+                        min-[400px]:!size-[15px]
+                        sm:!size-4
+                      "
                     />
                   ) : (
                     React.cloneElement(startIcon, {
                       size: iconSize,
-                      className:
-                        startIcon.props.className ||
-                        "size-3.5 shrink-0 text-secondary/55 min-[400px]:!size-[15px] sm:!size-4",
+                      className: startIcon.props.className || iconClassName,
                     })
                   ))}
               </span>
@@ -109,15 +134,16 @@ const Input = ({
           hasEndAdornment ? (
             <InputAdornment
               position="end"
-              className="!mr-1 !shrink-0 min-[400px]:!mr-1.5"
+              className="
+                !mr-1 !shrink-0
+                min-[400px]:!mr-1.5
+              "
             >
               <span className="flex shrink-0 items-center">
                 {endAdornment ||
                   React.cloneElement(endIcon, {
                     size: iconSize,
-                    className:
-                      endIcon.props.className ||
-                      "size-3.5 shrink-0 text-secondary/55 min-[400px]:!size-[15px] sm:!size-4",
+                    className: endIcon.props.className || iconClassName,
                   })}
               </span>
             </InputAdornment>
@@ -130,7 +156,8 @@ const Input = ({
         <p
           className={`
             absolute left-0 top-full z-10 mt-0.5
-            max-w-full break-words text-[10px] leading-relaxed
+            max-w-full break-words
+            text-[10px] leading-relaxed
             min-[400px]:text-[11px] sm:text-xs
             ${error ? "text-danger" : "text-text-secondary"}
             ${helperTextClassName}

@@ -19,6 +19,7 @@ const NumericStepper = ({
   startAdornment,
   endAdornment,
   className = "",
+  inputClassName = "",
   labelClassName = "",
   helperTextClassName = "",
   ...props
@@ -80,6 +81,7 @@ const NumericStepper = ({
               : "border-border focus-within:ring-2 focus-within:ring-primary/30 dark:focus-within:ring-primary/70"
           }
           ${disabled ? "opacity-60 cursor-not-allowed" : ""}
+          ${className}
         `}
       >
         {startAdornment && (
@@ -111,7 +113,7 @@ const NumericStepper = ({
             [&::-webkit-inner-spin-button]:appearance-none
             [&::-webkit-outer-spin-button]:appearance-none
             [appearance:textfield]
-            ${className}
+            ${inputClassName}
           `}
           {...props}
         />

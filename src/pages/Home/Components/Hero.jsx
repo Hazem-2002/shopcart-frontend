@@ -137,16 +137,11 @@ const Hero = () => {
 
                 {/* Actions */}
                 <div className="flex flex-wrap items-center gap-2.5 min-[400px]:gap-3 sm:gap-4">
-                  <Button className="!h-8 !px-3 !text-[10px] min-[400px]:!h-9 min-[400px]:!px-4 min-[400px]:!text-[11px] sm:!h-10 sm:!px-5 sm:!text-xs md:!h-11 md:!text-sm">
-                    {slider.buttonText}
-                  </Button>
+                  <Button>{slider.buttonText}</Button>
 
                   <Button
                     variant="outlined"
-                    endIcon={
-                      <ArrowRight className="!size-3.5 min-[400px]:!size-4 sm:!size-[18px]" />
-                    }
-                    className="!h-8 !px-3 !text-[10px] min-[400px]:!h-9 min-[400px]:!px-4 min-[400px]:!text-[11px] sm:!h-10 sm:!px-5 sm:!text-xs md:!h-11 md:!text-sm"
+                    endIcon={<ArrowRight className="!size-3.5 sm:!size-4" />}
                   >
                     Explore Collection
                   </Button>
