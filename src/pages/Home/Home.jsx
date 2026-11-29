@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useEffect } from "react";
 
 // Components
 import Hero from "./Components/Hero";
@@ -8,6 +8,13 @@ import WhyChooseUs from "./Components/WhyChooseUs/WhyChooseUs";
 import Brands from "./Components/Brands/brands.jsx";
 
 const Home = () => {
+  // Scroll to top when Page changes
+  useEffect(() => {
+    window.scrollTo({
+      top: 0,
+      behavior: "smooth",
+    });
+  }, []);
   return (
     <>
       <div className="flex w-full flex-col gap-16 lg:gap-20">

@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import { useSelector, useDispatch } from "react-redux";
 
 // Components
@@ -6,6 +6,7 @@ import { Drawer } from "@mui/material";
 import ShopFilters from "./Components/ShopFilters/ShopFilters";
 import ShopProductsHeader from "./Components/ShopProducts/ShopProductsHeader";
 import ShopProducts from "./Components/ShopProducts/ShopProducts";
+import Pagination from "../../components/UI/Pagination";
 
 // Thunks
 import { fetchProducts } from "../../features/products/thunks/fetchProducts";
@@ -13,7 +14,8 @@ import { fetchProducts } from "../../features/products/thunks/fetchProducts";
 const ShopPage = () => {
   const dispatch = useDispatch();
   const [showMobileFilters, setShowMobileFilters] = useState(false);
-  const { priceRange } = useSelector((store) => store.products);
+  const { priceRange, totalPages, currentPage, nextPage, prevPage, isLoading } =
+    useSelector((store) => store.products);
   const [filters, setFilters] = useState({
     search: "",
     categories: [],
@@ -28,6 +30,8 @@ const ShopPage = () => {
 
   const applyFilters = (Filters = filters) => {
     const {
+      page = 1,
+      limit = 10,
       search,
       categories,
       subcategories,
@@ -39,6 +43,14 @@ const ShopPage = () => {
     } = Filters;
 
     const productsFilters = {
+      ...(page && {
+        page,
+      }),
+
+      ...(limit && {
+        limit,
+      }),
+
       ...(categories.length && {
         "category[in]": categories,
       }),
@@ -93,6 +105,14 @@ const ShopPage = () => {
 
   const [gridView, setGridView] = useState(getDefaultGridView);
 
+  // Scroll to top when Page changes
+  useEffect(() => {
+    window.scrollTo({
+      top: 0,
+      behavior: "smooth",
+    });
+  }, []);
+
   return (
     <section className="section-container">
       <div className="grid grid-cols-1 items-start gap-5 lg:grid-cols-[250px_minmax(0,1fr)] lg:gap-6 xl:grid-cols-[270px_minmax(0,1fr)]">
@@ -110,6 +130,7 @@ const ShopPage = () => {
         {/* Products Section */}
         <main className="min-w-0">
           <section className="flex min-w-0 flex-col gap-5">
+            {/* Products Header */}
             <ShopProductsHeader
               filters={filters}
               setFilters={setFilters}
@@ -119,7 +140,31 @@ const ShopPage = () => {
               setGridView={setGridView}
               setShowMobileFilters={setShowMobileFilters}
             />
+
+            {/* Products Grid */}
             <ShopProducts gridView={gridView} />
+
+            {/* Pagination */}
+            {nextPage || prevPage ? (
+              <Pagination
+                count={totalPages}
+                page={currentPage}
+                onChange={(_, value) => {
+                  if (currentPage === value) return;
+
+                  applyFilters?.({
+                    ...filters,
+                    page: value,
+                  });
+
+                  window.scrollTo({
+                    top: 0,
+                    behavior: "smooth",
+                  });
+                }}
+                disabled={isLoading}
+              />
+            ) : null}
           </section>
         </main>
 

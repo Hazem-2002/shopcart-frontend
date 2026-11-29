@@ -3,6 +3,10 @@ import { fetchProducts } from "./thunks/fetchProducts";
 import { fetchProductsPriceRange } from "./thunks/fetchProductsPriceRange";
 
 const initialState = {
+  totalPages: null,
+  currentPage: null,
+  nextPage: null,
+  prevPage: null,
   products: [],
   count: 0,
   priceRange: [0, 20000],
@@ -25,6 +29,10 @@ const productSlice = createSlice({
       .addCase(fetchProducts.fulfilled, (state, action) => {
         state.isLoading = false;
         state.success = true;
+        state.totalPages = action.payload.totalPages;
+        state.currentPage = action.payload.currentPage;
+        state.nextPage = action.payload.nextPage;
+        state.prevPage = action.payload.prevPage;
         state.count = action.payload.totalResults;
         state.products = action.payload.data.products;
       })
