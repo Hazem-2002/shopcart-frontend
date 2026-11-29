@@ -8,8 +8,8 @@ import "swiper/css/navigation";
 import "swiper/css/thumbs";
 
 // Components
+import { IconButton } from "@mui/material";
 import Rating from "../Rating";
-import IconButton from "../IconButton";
 import Button from "../Button";
 import QuickViewModalSwpier from "./QuickViewModalSwpier";
 import { toast } from "react-toastify";

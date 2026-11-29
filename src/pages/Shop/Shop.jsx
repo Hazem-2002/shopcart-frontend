@@ -129,6 +129,7 @@ const ShopPage = () => {
             anchor="right"
             open={showMobileFilters}
             onClose={() => setShowMobileFilters(false)}
+            slotProps={{ paper: { className: "!bg-bg-surface" } }}
           >
             <div className="w-[min(90vw,300px)] p-4">
               <ShopFilters

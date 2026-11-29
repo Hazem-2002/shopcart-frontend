@@ -192,7 +192,7 @@ const Footer = () => {
       </div>
 
       {/* Bottom Bar */}
-      <div className="section-container relative border-t border-border bg-bg-main/60 rounded-md">
+      <div className="section-container relative mb-1.5 border-t border-border bg-bg-main/60 rounded-md">
         <div className="flex flex-col items-center justify-between gap-4 lg:flex-row">
           <p className="text-center text-[10px] text-text-secondary sm:text-xs">
             © {new Date().getFullYear()} Shop Cart. All rights reserved.

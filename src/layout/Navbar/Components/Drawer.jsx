@@ -2,13 +2,16 @@ import React from "react";
 import { Link, NavLink, useNavigate } from "react-router-dom";
 import { useDispatch, useSelector } from "react-redux";
 
-import { toast } from "react-toastify";
-import Drawer from "@mui/material/Drawer";
-import CircularProgress from "@mui/material/CircularProgress";
+// Components
+import { IconButton, CircularProgress, Drawer, Avatar } from "@mui/material";
+import Logo from "./logo";
+import Button from "../../../components/UI/Button";
 
+// Thunks
 import { setTheme } from "../../../features/theme/themeSlice";
 import { logout } from "../../../features/auth/thunks/logout";
 
+// Icons
 import {
   X,
   House,
@@ -26,10 +29,8 @@ import {
   LogOut,
 } from "lucide-react";
 
-import Logo from "./logo";
-import IconButton from "../../../components/UI/IconButton";
-import Button from "../../../components/UI/Button";
-import Avatar from "@mui/material/Avatar";
+// toast
+import { toast } from "react-toastify";
 
 const MenuDrawer = ({ open, toggleDrawer }) => {
   const navigate = useNavigate();
@@ -195,25 +196,30 @@ const MenuDrawer = ({ open, toggleDrawer }) => {
               ) : (
                 <div className="flex flex-wrap gap-2">
                   {categories.slice(0, 5).map((category) => (
-                    <Link
+                    <Button
                       key={category._id}
+                      component={Link}
                       to={`/categories/${category.slug}`}
                       onClick={toggleDrawer}
-                      className="max-w-full truncate rounded-full border border-border bg-bg-card px-3 py-2 text-xs font-semibold text-text-primary transition duration-200 hover:border-primary hover:bg-primary-light hover:text-primary"
+                      variant="outlined"
+                      size="auto"
                     >
                       {category.name}
-                    </Link>
+                    </Button>
                   ))}
 
                   {categories.length > 1 && (
-                    <Link
+                    <Button
+                      component={Link}
                       to="/categories"
                       onClick={toggleDrawer}
-                      className="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-primary px-3 py-2 text-xs font-bold text-white transition-colors duration-200 hover:bg-primary-active"
+                      variant="outlined"
+                      size="auto"
+                      active={true}
+                      endIcon={<ArrowRight size={14} />}
                     >
                       View All
-                      <ArrowRight size={14} />
-                    </Link>
+                    </Button>
                   )}
                 </div>
               )}
