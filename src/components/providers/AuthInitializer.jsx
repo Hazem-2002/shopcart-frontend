@@ -17,7 +17,7 @@ import AuthLoader from "../UI/AuthLoader/AuthLoader";
 export default function AuthInitializer() {
   const dispatch = useDispatch();
 
-  const [loading, setLoading] = useState(false);
+  const [loading, setLoading] = useState(true);
 
   const { accessToken, user, CSRFToken } = useSelector((state) => state.auth);
 
@@ -32,13 +32,12 @@ export default function AuthInitializer() {
 
         // Fetch current user only if not already available
         if (!user) {
-          setLoading(true);
           await dispatch(fetchCurrentUser()).unwrap();
         }
 
         // Fetch cart and wishlist in background
         dispatch(fetchCart());
-        dispatch(fetchWishlist());
+        dispatch(fetchWishlist({ page: 1, limit: 50 }));
       } catch (error) {
         console.error("Auth initialization failed:", error);
         dispatch(logout());

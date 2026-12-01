@@ -8,6 +8,12 @@ import { clearWishlist as clearWishlistThunk } from "./thunks/clearWishlist";
 // Initial State
 const initialState = {
   wishlist: [],
+  displayWishlist: [],
+  displayWishlistCount: 15,
+  currentPage: 1,
+  totalPages: 1,
+  nextPage: null,
+  prevPage: null,
   count: 0,
   isLoading: false,
   success: false,
@@ -21,6 +27,18 @@ const toggleWishlistItem = (wishlist, productId, product = null) => {
   return exists
     ? wishlist.filter((item) => item._id !== productId)
     : [...wishlist, product || { _id: productId }];
+};
+
+const getWishlistPagination = (wishlist, page, limit) => {
+  const totalPages = Math.ceil(wishlist.length / limit);
+
+  return {
+    currentPage: page,
+    displayWishlist: wishlist.slice((page - 1) * limit, page * limit),
+    totalPages,
+    nextPage: page < totalPages ? page + 1 : null,
+    prevPage: page > 1 ? page - 1 : null,
+  };
 };
 
 // Wishlist Slice
@@ -43,6 +61,22 @@ const wishlistSlice = createSlice({
       state.wishlist = toggleWishlistItem(state.wishlist, productId, product);
 
       state.count = state.wishlist.length;
+
+      Object.assign(
+        state,
+        getWishlistPagination(
+          state.wishlist,
+          state.currentPage,
+          state.displayWishlistCount,
+        ),
+      );
+    },
+
+    changeWishlistPage: (state, { payload: { page } }) => {
+      Object.assign(
+        state,
+        getWishlistPagination(state.wishlist, page, state.displayWishlistCount),
+      );
     },
   },
 
@@ -60,6 +94,17 @@ const wishlistSlice = createSlice({
         state.success = true;
 
         state.wishlist = action.payload.data.wishlist;
+        state.displayWishlist = state.wishlist.slice(
+          0,
+          state.displayWishlistCount,
+        );
+        state.currentPage = 1;
+        state.totalPages = Math.ceil(
+          state.wishlist.length / state.displayWishlistCount,
+        );
+        state.nextPage =
+          state.currentPage < state.totalPages ? state.currentPage + 1 : null;
+        state.prevPage = state.currentPage > 1 ? state.currentPage - 1 : null;
         state.count = action.payload.totalResults;
       })
 
@@ -124,7 +169,7 @@ const wishlistSlice = createSlice({
 });
 
 // Actions & Reducer
-export const { clearWishlist, optimisticToggleWishlist } =
+export const { clearWishlist, changeWishlistPage, optimisticToggleWishlist } =
   wishlistSlice.actions;
 
 export default wishlistSlice.reducer;

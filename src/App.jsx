@@ -4,6 +4,9 @@ import { Routes, Route } from "react-router-dom";
 
 import { ToastContainer } from "react-toastify";
 
+const ProtectedRoute = lazy(
+  () => import("./components/providers/ProtectedRoute.jsx"),
+);
 const AuthInitializer = lazy(
   () => import("./components/providers/AuthInitializer.jsx"),
 );
@@ -28,6 +31,7 @@ const ResetPassword = lazy(
 );
 
 const App = () => {
+  const { isAuthenticated } = useSelector((state) => state.auth);
   const { mode } = useSelector((state) => state.theme);
 
   useEffect(() => {
@@ -59,10 +63,14 @@ const App = () => {
               <Route path="about" element={<></>} />
 
               {/* Shopping Pages */}
-              <Route path="cart" element={<></>} />
-              <Route path="wishlist" element={<Wishlist />} />
-              <Route path="checkout" element={<></>} />
-              <Route path="profile" element={<></>} />
+              <Route
+                element={<ProtectedRoute isAuthenticated={isAuthenticated} />}
+              >
+                <Route path="cart" element={<></>} />
+                <Route path="wishlist" element={<Wishlist />} />
+                <Route path="checkout" element={<></>} />
+                <Route path="profile" element={<></>} />
+              </Route>
 
               {/* Product Details */}
               <Route path="product/:productId" element={<></>} />
