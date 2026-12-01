@@ -86,12 +86,17 @@ const ProductCard = ({ product }) => {
       return;
     }
 
-    const exists = wishlist.some((item) => item._id === product._id);
+    const existingItem = wishlist.find((item) => item._id === product._id);
 
-    dispatch(optimisticToggleWishlist(product._id));
+    dispatch(
+      optimisticToggleWishlist({
+        productId: product._id,
+        product: existingItem,
+      }),
+    );
 
     try {
-      if (exists) {
+      if (existingItem) {
         dispatch(deleteFromWishlist(product._id));
 
         toast.success(`"${product.name}" removed from wishlist`);
@@ -101,7 +106,12 @@ const ProductCard = ({ product }) => {
         toast.success(`"${product.name}" added to wishlist`);
       }
     } catch (error) {
-      dispatch(optimisticToggleWishlist(product._id));
+      dispatch(
+        optimisticToggleWishlist({
+          productId: product._id,
+          product: existingItem,
+        }),
+      );
 
       toast.error(error?.message || "Failed to update wishlist.");
     }
@@ -207,7 +217,7 @@ const ProductCard = ({ product }) => {
             console.log("Quick View:", product);
           }}
           variant="outlined"
-          className="!absolute !bottom-2.5 !left-1/2 !z-10 !-translate-x-1/2 !translate-y-3 !opacity-0 !backdrop-blur-sm !bg-bg-surface/50 !border-primary/30 whitespace-nowrap !transition !duration-300 hover:!bg-primary group-hover:!-translate-y-2 group-hover:!opacity-100 min-[400px]:!bottom-3"
+          className="!absolute !bottom-2.5 !left-1/2 !z-10 !-translate-x-1/2 !translate-y-3 !opacity-0 !backdrop-blur-sm !bg-bg-surface/50 !border-primary/15 whitespace-nowrap !transition !duration-300 hover:!bg-primary hover:!text-white group-hover:!-translate-y-2 group-hover:!opacity-100 min-[400px]:!bottom-3"
           startIcon={<Eye className="!size-3 min-[400px]:!size-[15px]" />}
         >
           Quick View
@@ -311,7 +321,7 @@ const ProductCard = ({ product }) => {
             event.stopPropagation();
             setIsQuickViewOpen(true);
           }}
-          className="!mt-1 !px-2.5 !py-2 !text-[11px] active:!scale-[0.98] !will-change-transform min-[400px]:!px-3 min-[400px]:!py-2.5 min-[400px]:!text-xs sm:!px-4 sm:!text-sm disabled:!cursor-not-allowed disabled:!bg-gray-300 dark:disabled:!bg-gray-800 disabled:!text-gray-500"
+          className="!mt-1 active:!scale-[0.98] !will-change-transform"
         >
           <span className="!grow text-start">
             {isOutOfStock ? "Out of Stock" : "Add to Cart"}

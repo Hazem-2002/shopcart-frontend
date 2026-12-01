@@ -11,3 +11,7 @@ export const fetchWishlistRequest = (params) =>
 
 export const toggleWishlistRequest = (_id) =>
   api.patch(`/wishlists/${_id}/toggle`, {});
+
+export const clearWishlistRequest = () => api.delete(`/users/me/wishlist`);
+
+

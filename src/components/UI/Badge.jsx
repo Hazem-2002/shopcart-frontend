@@ -14,7 +14,7 @@ const CustomBadge = ({
   onClick,
   badgeProps = {},
   badgeClassName,
-  buttonProps,
+  ...buttonProps
 }) => {
   if (!icon) return null;
 

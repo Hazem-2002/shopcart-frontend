@@ -1,6 +1,7 @@
 import { createSlice } from "@reduxjs/toolkit";
 import { fetchCart } from "./thunks/fetchCart";
 import { addToCart } from "./thunks/addToCart";
+import { addWishlistToCart } from "./thunks/addWishlistToCart";
 
 const initialState = {
   cart: [],
@@ -8,6 +9,37 @@ const initialState = {
   isLoading: false,
   success: false,
   error: null,
+};
+
+// helper function to update cart item from response
+const updateCartItem = (state, cartItem) => {
+  if (!cartItem) return;
+
+  const existingItemIndex = state.cart.cartItems.findIndex(
+    (item) => item.product._id === cartItem.product._id,
+  );
+
+  if (existingItemIndex !== -1) {
+    const existingItem = state.cart.cartItems[existingItemIndex];
+
+    state.cart.cartItems[existingItemIndex] = {
+      ...cartItem,
+      quantity: existingItem.quantity,
+      variants:
+        cartItem.variants?.map((variant) => {
+          const existingVariant = existingItem.variants?.find(
+            (item) => item.variantId === variant.variantId,
+          );
+
+          return {
+            ...variant,
+            quantity: existingVariant?.quantity ?? 0,
+          };
+        }) || [],
+    };
+  } else {
+    state.cart.cartItems.unshift(cartItem);
+  }
 };
 
 const cartSlice = createSlice({
@@ -143,37 +175,39 @@ const cartSlice = createSlice({
 
         const cartItem = action.payload.data?.cartItem;
 
-        if (!cartItem) return;
-
-        // Find optimistic item by product ID
-        const existingItemIndex = state.cart.cartItems.findIndex(
-          (item) => item.product._id === cartItem.product._id,
-        );
-
-        if (existingItemIndex !== -1) {
-          const existingItem = state.cart.cartItems[existingItemIndex];
-
-          // Preserve optimistic quantities
-          state.cart.cartItems[existingItemIndex] = {
-            ...cartItem,
-            quantity: existingItem.quantity,
-            variants:
-              cartItem.variants?.map((variant) => {
-                const existingVariant = existingItem.variants?.find(
-                  (item) => item.variantId === variant.variantId,
-                );
-
-                return {
-                  ...variant,
-                  quantity: existingVariant?.quantity ?? 0,
-                };
-              }) || [],
-          };
-        } else {
-          state.cart.cartItems.unshift(cartItem);
-        }
+        updateCartItem(state, cartItem);
       })
       .addCase(addToCart.rejected, (state, action) => {
+        state.isLoading = false;
+        state.success = false;
+        state.error = action.payload;
+      })
+
+      // Add Wishlist To Cart
+      .addCase(addWishlistToCart.pending, (state) => {
+        state.isLoading = true;
+        state.success = false;
+        state.error = null;
+      })
+      .addCase(addWishlistToCart.fulfilled, (state, action) => {
+        state.isLoading = false;
+        state.success = true;
+        state.error = null;
+
+        console.log(
+          "addWishlistToCart.fulfilled action.payload:",
+          action.payload?.data,
+        );
+
+        const cartItems = action.payload.data?.cartItems;
+
+        if (!cartItems) return;
+
+        cartItems.forEach((cartItem) => {
+          updateCartItem(state, cartItem);
+        });
+      })
+      .addCase(addWishlistToCart.rejected, (state, action) => {
         state.isLoading = false;
         state.success = false;
         state.error = action.payload;

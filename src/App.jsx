@@ -12,6 +12,7 @@ const Login = lazy(() => import("./pages/Login/Login.jsx"));
 const Register = lazy(() => import("./pages/Register/Register.jsx"));
 const Home = lazy(() => import("./pages/Home/Home.jsx"));
 const Shop = lazy(() => import("./pages/Shop/Shop.jsx"));
+const Wishlist = lazy(() => import("./pages/Wishlist/Wishlist.jsx"));
 const EmailVerification = lazy(
   () => import("./pages/EmailVerification/EmailVerification.jsx"),
 );
@@ -59,7 +60,7 @@ const App = () => {
 
               {/* Shopping Pages */}
               <Route path="cart" element={<></>} />
-              <Route path="wishlist" element={<></>} />
+              <Route path="wishlist" element={<Wishlist />} />
               <Route path="checkout" element={<></>} />
               <Route path="profile" element={<></>} />
 

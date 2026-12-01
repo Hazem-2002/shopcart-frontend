@@ -1,6 +1,5 @@
 import { useState, useMemo, useEffect } from "react";
 import { useDispatch, useSelector } from "react-redux";
-import { Dialog, DialogTitle, DialogContent } from "@mui/material";
 import { useMediaQuery } from "@mui/material";
 
 import "swiper/css";
@@ -8,7 +7,7 @@ import "swiper/css/navigation";
 import "swiper/css/thumbs";
 
 // Components
-import { IconButton } from "@mui/material";
+import { Dialog, DialogTitle, DialogContent, IconButton } from "@mui/material";
 import Rating from "../Rating";
 import Button from "../Button";
 import QuickViewModalSwpier from "./QuickViewModalSwpier";
@@ -608,7 +607,7 @@ const QuickViewModal = ({ open, onClose, product }) => {
                 iconSize={18}
                 onClick={handleAddToCart}
                 disabled={product?.stock <= 0}
-                className="!h-10 !min-w-0 !flex-1 !px-3 !text-xs !font-semibold hover:!shadow-md active:!scale-[0.98] sm:!h-11 sm:!text-sm"
+                className="!h-10 !min-w-0 !grow hover:!shadow-md active:!scale-[0.98] sm:!h-11"
               >
                 {product?.stock <= 0 ? "Out of Stock" : "Add to Cart"}
               </Button>

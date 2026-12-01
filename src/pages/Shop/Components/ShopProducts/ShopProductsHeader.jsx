@@ -57,10 +57,14 @@ const ShopProductsHeader = ({
 }) => {
   // Search
   const handleSearchChange = (e) => {
-    const updatedFilters = { ...filters, search: e.target.value };
+    const search = e.target.value;
+    const updatedFilters = { ...filters, search };
 
     setFilters(updatedFilters);
 
+    if (search.trim() === filters.search.trim()) return;
+
+    setLastFiltersApplied(updatedFilters);
     applyFilters?.(updatedFilters);
   };
 

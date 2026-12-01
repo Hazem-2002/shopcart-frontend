@@ -1,6 +1,7 @@
 import React from "react";
 import Button from "@mui/material/Button";
 import CircularProgress from "@mui/material/CircularProgress";
+import { twMerge } from "tailwind-merge";
 
 const CustomButton = ({
   value,
@@ -33,7 +34,7 @@ const CustomButton = ({
     !h-9
     sm:!h-10
     !rounded-lg
-    !px-3
+    !px-5
     min-[400px]:!px-3.5
     sm:!px-4
     md:!px-5
@@ -75,12 +76,12 @@ const CustomButton = ({
       disabled={disabled}
       fullWidth={fullWidth}
       color="inherit"
-      className={`
+      className={twMerge(`
         group !box-border !flex !shrink-0 !items-center !justify-center !m-0
 
         ${isAutoSize ? outlinedSize : isOutlined ? outlinedSize : containedSize}
 
-        !font-semibold !capitalize
+        !font-semibold !capitalize !leading-5
         !transition-all !duration-300
 
         [&_.MuiButton-startIcon]:!mr-1.5
@@ -138,7 +139,7 @@ const CustomButton = ({
         }
 
         ${className}
-      `}
+      `)}
       {...props}
     >
       {children ?? value}

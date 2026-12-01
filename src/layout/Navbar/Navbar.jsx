@@ -99,6 +99,8 @@ const Header = () => {
                   {/* Wishlist */}
                   <Badge
                     ariaLabel="Wishlist"
+                    component={Link}
+                    to="/wishlist"
                     value={wishlistCount}
                     icon={
                       <Heart className="!size-4 xs:!size-5" strokeWidth={1.8} />
@@ -109,6 +111,8 @@ const Header = () => {
                   {/* Cart */}
                   <Badge
                     ariaLabel="Cart"
+                    component={Link}
+                    to="/cart"
                     value={cartCount}
                     icon={
                       <ShoppingCart
