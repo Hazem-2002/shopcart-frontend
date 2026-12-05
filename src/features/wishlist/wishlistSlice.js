@@ -144,14 +144,6 @@ const wishlistSlice = createSlice({
         });
       })
 
-      // Clear Wishlist
-      .addCase(clearWishlistThunk.fulfilled, (state) => {
-        state.success = true;
-        state.error = null;
-        state.wishlist = [];
-        state.count = 0;
-      })
-
       // Add / Delete Rejected
       .addMatcher(
         (action) =>

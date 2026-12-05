@@ -3,9 +3,15 @@ import { fetchCartRequest } from "../../../api/cart/cart";
 
 export const fetchCart = createAsyncThunk(
   "cart/fetchCart",
-  async (_, { rejectWithValue }) => {
+  async ({ page, limit, sort, fields, search } = {}, { rejectWithValue }) => {
     try {
-      const response = await fetchCartRequest();
+      const response = await fetchCartRequest({
+        page,
+        limit,
+        sort,
+        fields,
+        search,
+      });
 
       return response;
     } catch (error) {

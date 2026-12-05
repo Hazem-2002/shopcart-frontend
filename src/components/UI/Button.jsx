@@ -82,7 +82,7 @@ const CustomButton = ({
         ${isAutoSize ? outlinedSize : isOutlined ? outlinedSize : containedSize}
 
         !font-semibold !capitalize !leading-5
-        !transition-all !duration-300
+        !transition-none !duration-300
 
         [&_.MuiButton-startIcon]:!mr-1.5
         [&_.MuiButton-endIcon]:!ml-1.5

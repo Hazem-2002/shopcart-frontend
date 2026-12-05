@@ -8,7 +8,7 @@ const baseURL = "/api/v1";
 
 const apiInstance = axios.create({
   baseURL,
-  timeout: 10000,
+  timeout: 200000,
   withCredentials: true,
 });
 

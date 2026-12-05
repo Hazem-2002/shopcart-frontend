@@ -17,6 +17,7 @@ import { deleteFromWishlist } from "../../../features/wishlist/thunks/deleteFrom
 import { optimisticToggleWishlist } from "../../../features/wishlist/wishlistSlice";
 
 // Utils
+import { queueWishlistRequest } from "../../../features/wishlist/utils/wishlistQueue";
 import { formatPrice } from "../../../utils/formatPrice";
 
 import {
@@ -80,39 +81,43 @@ const ProductCard = ({ product }) => {
     [product.productCover?.image_url, product.productImages],
   );
 
-  const handleWishlist = () => {
+  const handleWishlist = async () => {
     if (!isAuthenticated) {
       toast.error("Please login to manage your wishlist.");
       return;
     }
 
-    const existingItem = wishlist.find((item) => item._id === product._id);
+    const existingItem = wishlist.find(
+      (item) => item._id.toString() === product._id.toString(),
+    );
 
     dispatch(
       optimisticToggleWishlist({
         productId: product._id,
-        product: existingItem,
+        product: product,
       }),
     );
 
     try {
       if (existingItem) {
-        dispatch(deleteFromWishlist(product._id));
-
         toast.success(`"${product.name}" removed from wishlist`);
+        await queueWishlistRequest(() =>
+          dispatch(deleteFromWishlist(product._id)),
+        );
       } else {
-        dispatch(addToWishlist(product._id));
-
         toast.success(`"${product.name}" added to wishlist`);
+        await queueWishlistRequest(() => dispatch(addToWishlist(product._id)));
       }
     } catch (error) {
       dispatch(
         optimisticToggleWishlist({
           productId: product._id,
-          product: existingItem,
+          product: product,
         }),
       );
 
+      toast.dismiss();
+      toast.clearWaitingQueue();
       toast.error(error?.message || "Failed to update wishlist.");
     }
   };
@@ -214,7 +219,6 @@ const ProductCard = ({ product }) => {
           type="button"
           onClick={(event) => {
             event.stopPropagation();
-            console.log("Quick View:", product);
           }}
           variant="outlined"
           className="!absolute !bottom-2.5 !left-1/2 !z-10 !-translate-x-1/2 !translate-y-3 !opacity-0 !backdrop-blur-sm !bg-bg-surface/50 !border-primary/15 whitespace-nowrap !transition !duration-300 hover:!bg-primary hover:!text-white group-hover:!-translate-y-2 group-hover:!opacity-100 min-[400px]:!bottom-3"

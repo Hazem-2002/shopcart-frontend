@@ -1,5 +1,5 @@
 import React from "react";
-import { useSelector, useDispatch } from "react-redux";
+import { useSelector, useDispatch, useStore } from "react-redux";
 
 // Components
 import Button from "../../../components/UI/Button";
@@ -16,28 +16,38 @@ import {
 // Icons
 import { Heart, ShoppingCart, Trash2, ArrowUpRight } from "lucide-react";
 
+// utils
+import { queueWishlistRequest } from "../../../features/wishlist/utils/wishlistQueue";
+import { queueCartRequest } from "../../../features/cart/utils/cartQueue";
+
 // Toast
 import { toast } from "react-toastify";
 
 const WishlistHeader = () => {
   const dispatch = useDispatch();
+  const store = useStore();
   const { wishlist, count } = useSelector((store) => store.wishlist);
-  const { cart } = useSelector((store) => store.cart);
 
-  const handleClearWishlist = () => {
+  const handleClearWishlist = async () => {
     const previousWishlist = [...wishlist];
     try {
       wishlist.forEach((product) => {
         dispatch(optimisticToggleWishlist({ productId: product._id, product }));
       });
 
-      dispatch(clearWishlist());
+      toast.dismiss();
+      toast.clearWaitingQueue();
 
       toast.success("Wishlist cleared successfully");
+
+      await queueWishlistRequest(() => dispatch(clearWishlist()).unwrap());
     } catch (error) {
       previousWishlist.forEach((product) => {
         dispatch(optimisticToggleWishlist({ productId: product._id, product }));
       });
+
+      toast.dismiss();
+      toast.clearWaitingQueue();
       toast.error(
         error?.message || "Failed to clear wishlist. Please try again.",
       );
@@ -49,7 +59,8 @@ const WishlistHeader = () => {
       wishlist.map((product) => [product._id, false]),
     );
 
-    const cartItems = cart?.cartItems || [];
+    const cartItems = store.getState().cart.cart?.cartItems || [];
+    const cartRevision = store.getState().cart.cartRevision || 0;
     const quantity = 1;
 
     try {
@@ -78,7 +89,8 @@ const WishlistHeader = () => {
               )?.quantity || 0;
 
             return {
-              _id: item._id,
+              ...item,
+              variantId: item._id,
               availableQuantity: item.quantity - cartQuantity,
               cartQuantity,
             };
@@ -107,30 +119,56 @@ const WishlistHeader = () => {
           return;
         }
 
-        const payload = {
-          productId: product._id,
+        dispatch(
+          optimisticAddToCart({
+            product,
+            quantity,
+            ...(hasVariants && {
+              variants: [
+                {
+                  variant: selectedVariant,
+                  quantity,
+                },
+              ],
+            }),
+            cartRevision,
+          }),
+        );
+
+        optimisticUpdated.set(product._id, {
           quantity,
           ...(hasVariants && {
-            variants: [{ variantId: selectedVariant._id, quantity }],
+            variants: [
+              {
+                variant: selectedVariant,
+                quantity,
+              },
+            ],
           }),
-        };
-
-        dispatch(optimisticAddToCart(payload));
-        optimisticUpdated.set(product._id, true);
+        });
 
         toast.success(`"${product.name}" added to cart`);
       });
 
-      await dispatch(addWishlistToCart());
+      await queueCartRequest(() =>
+        dispatch(addWishlistToCart({ revision: cartRevision })).unwrap(),
+      );
     } catch (error) {
       console.error("Add to cart failed:", error);
 
       optimisticUpdated.forEach((updated, productId) => {
         if (updated) {
-          dispatch(rollbackAddToCart({ productId }));
+          dispatch(
+            rollbackAddToCart({
+              productId,
+              quantity: updated.quantity,
+              variants: updated.variants,
+            }),
+          );
         }
       });
-
+      toast.dismiss();
+      toast.clearWaitingQueue();
       toast.error(error?.message || "Failed to add to cart. Please try again.");
     }
   };

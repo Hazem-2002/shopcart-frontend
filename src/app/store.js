@@ -7,6 +7,7 @@ import wishlistReducer from "../features/wishlist/wishlistSlice";
 import cartReducer from "../features/cart/cartSlice";
 import authReducer from "../features/auth/authSlice";
 import themeReducer from "../features/theme/themeSlice";
+import addressReducer from "../features/addresses/addressSlice";
 
 export const store = configureStore({
   reducer: {
@@ -18,5 +19,6 @@ export const store = configureStore({
     auth: authReducer,
     cart: cartReducer,
     theme: themeReducer,
+    addresses: addressReducer,
   },
 });

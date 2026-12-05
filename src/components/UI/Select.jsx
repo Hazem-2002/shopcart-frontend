@@ -1,5 +1,11 @@
-import React from "react";
+import React, { useState, useMemo, useEffect } from "react";
+
+import { X } from "lucide-react";
+
+// Components
 import { Select, MenuItem } from "@mui/material";
+import Input from "./Input";
+import IconButton from "./IconButton";
 
 const CustomSelect = ({
   name,
@@ -13,11 +19,47 @@ const CustomSelect = ({
   disabled = false,
   required = false,
   helperText,
+  searchable = false,
+  searchPlaceholder = "Search...",
   className = "",
   labelClassName = "",
   helperTextClassName = "",
   ...props
 }) => {
+  const [search, setSearch] = useState("");
+  const [open, setOpen] = useState(false);
+
+  // Reset search when dropdown closes
+  useEffect(() => {
+    if (!open) {
+      // eslint-disable-next-line react-hooks/set-state-in-effect
+      setSearch("");
+    }
+  }, [open]);
+
+  // Filter options
+  const filteredOptions = useMemo(() => {
+    if (!searchable || !search.trim()) return options;
+
+    return options.filter((option) =>
+      String(option.label).toLowerCase().includes(search.trim().toLowerCase()),
+    );
+  }, [options, search, searchable]);
+
+  // Handle manual selection
+  const handleOptionSelect = (option) => {
+    if (option.disabled) return;
+
+    onChange?.({
+      target: {
+        name,
+        value: option.value,
+      },
+    });
+
+    setOpen(false);
+  };
+
   return (
     <div className="flex w-full min-w-45 flex-col gap-1.5 sm:gap-2">
       {/* Label */}
@@ -42,6 +84,9 @@ const CustomSelect = ({
         id={id}
         value={value}
         onChange={onChange}
+        open={open}
+        onOpen={() => setOpen(true)}
+        onClose={() => setOpen(false)}
         displayEmpty
         disabled={disabled}
         error={error}
@@ -57,6 +102,7 @@ const CustomSelect = ({
         }}
         MenuProps={{
           disableScrollLock: true,
+          autoFocus: false,
           slotProps: {
             paper: {
               className: `
@@ -64,16 +110,14 @@ const CustomSelect = ({
                 !text-text-primary
                 !max-h-56 sm:!max-h-64
                 !overflow-hidden
+                !rounded-lg
               `,
             },
             list: {
               className: `
                 !max-h-56 sm:!max-h-64
-                !overflow-y-auto
-                !overflow-x-hidden
-                !overscroll-contain
-                !p-1
-                custom-scrollbar
+                !overflow-hidden
+                !p-0
               `,
             },
           },
@@ -92,7 +136,7 @@ const CustomSelect = ({
           !text-xs !leading-5
           !text-text-primary
 
-          !transition-all !duration-200
+          !transition-all !duration-50
 
           [&_.MuiSelect-select]:!box-border
           [&_.MuiSelect-select]:!flex
@@ -128,29 +172,77 @@ const CustomSelect = ({
         `}
         {...props}
       >
-        {options.map((option) => (
-          <MenuItem
-            key={option.value}
-            value={option.value}
-            disabled={option.disabled}
-            className={`
-              !min-h-9 sm:!min-h-10
-              !px-3
-              !text-xs sm:!text-sm
-              !bg-bg-surface
-              !text-text-primary
-              !transition-colors
+        <div className="relative">
+          {/* Search */}
+          {searchable && (
+            <div
+              className="sticky top-0 z-10 border-b border-border bg-bg-surface p-2 overflow-hidden"
+              onKeyDown={(event) => event.stopPropagation()}
+              onClick={(event) => event.stopPropagation()}
+            >
+              <Input
+                value={search}
+                onChange={(event) => setSearch(event.target.value)}
+                placeholder={searchPlaceholder}
+                search
+                className="!relative"
+                endAdornment={
+                  search ? (
+                    <IconButton
+                      type="button"
+                      onClick={() => setSearch("")}
+                      className="!m-0 !absolute !right-1 !size-7 !border-none !min-w-0 !shrink-0 !text-secondary transition-colors hover:!bg-transparent hover:!text-secondary/80 sm:!size-8"
+                      icon={<X className="size-3.5 sm:size-4" />}
+                    />
+                  ) : null
+                }
+              />
+            </div>
+          )}
 
-              ${
-                value === option.value
-                  ? "!bg-primary !text-white"
-                  : "hover:!bg-primary-light"
-              }
-            `}
-          >
-            {option.label}
-          </MenuItem>
-        ))}
+          <div className="!overflow-hidden !py-2">
+            <div className="relative !max-h-30 sm:!max-h-40 overflow-y-auto overflow-x-hidden overscroll-contain custom-scrollbar">
+              {filteredOptions.length > 0 ? (
+                filteredOptions.map((option) => (
+                  <MenuItem
+                    key={option.value}
+                    value={option.value}
+                    disabled={option.disabled}
+                    onClick={() => handleOptionSelect(option)}
+                    className={`
+                      !min-h-9 sm:!min-h-10
+                      !px-3
+                      !text-xs sm:!text-sm
+                      !bg-bg-surface
+                      !text-text-primary
+                      !transition-colors
+                      ${
+                        value === option.value
+                          ? "!bg-primary !text-white"
+                          : "hover:!bg-primary-light"
+                      }
+                    `}
+                  >
+                    {option.label}
+                  </MenuItem>
+                ))
+              ) : (
+                <MenuItem
+                  disabled
+                  className="
+                    !min-h-12
+                    !justify-center
+                    !text-xs
+                    !text-text-secondary
+                    !bg-bg-surface
+                  "
+                >
+                  No results found
+                </MenuItem>
+              )}
+            </div>
+          </div>
+        </div>
       </Select>
 
       {/* Helper Text */}

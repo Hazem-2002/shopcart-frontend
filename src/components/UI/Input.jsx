@@ -1,6 +1,7 @@
 import React from "react";
 import { InputBase, InputAdornment } from "@mui/material";
 import { Search } from "lucide-react";
+import { twMerge } from "tailwind-merge";
 
 const Input = ({
   type = "text",
@@ -34,12 +35,14 @@ const Input = ({
       {label && (
         <label
           htmlFor={id}
-          className={`
-            block max-w-full break-words
-            text-[11px] font-medium text-text-primary/80
-            min-[400px]:text-xs sm:text-sm
-            ${labelClassName}
-          `}
+          className={twMerge(
+            `
+              block max-w-full break-words
+              text-[11px] font-medium text-text-primary/80
+              min-[400px]:text-xs sm:text-sm
+            `,
+            labelClassName,
+          )}
         >
           {label}
         </label>
@@ -54,51 +57,52 @@ const Input = ({
         placeholder={placeholder}
         error={error}
         {...props}
-        className={`
-          !box-border !flex !w-full !min-w-0
-          !h-9 sm:!h-10
+        className={twMerge(
+          `
+            !box-border !flex !w-full !min-w-0
+            h-9 sm:h-10
 
-          !rounded-md
-          !border !border-border
-          !bg-primary/2 dark:!bg-primary/4
+            !rounded-md
+            !border !border-border
+            !bg-primary/2 dark:!bg-primary/4
 
-          !px-2.5 min-[400px]:!px-3
-          !py-0
+            !px-2.5 min-[400px]:!px-3
+            !py-0
 
-          !text-xs !leading-5 !text-text-primary
+            !text-xs !leading-5 !text-text-primary
 
-          !transition-all !duration-200
+            !transition-all !duration-200
 
-          [&_.MuiInputBase-input]:!box-border
-          [&_.MuiInputBase-input]:!h-auto
-          [&_.MuiInputBase-input]:!w-full
-          [&_.MuiInputBase-input]:!min-w-0
-          [&_.MuiInputBase-input]:!p-0
-          [&_.MuiInputBase-input]:!text-xs
-          [&_.MuiInputBase-input]:!leading-5
+            [&_.MuiInputBase-input]:!box-border
+            [&_.MuiInputBase-input]:!h-auto
+            [&_.MuiInputBase-input]:!w-full
+            [&_.MuiInputBase-input]:!min-w-0
+            [&_.MuiInputBase-input]:!p-0
+            [&_.MuiInputBase-input]:!text-xs
+            [&_.MuiInputBase-input]:!leading-5
 
-          [&_.MuiInputBase-input]:placeholder:!text-[11px]
-          [&_.MuiInputBase-input]:placeholder:!text-text-placeholder
-          [&_.MuiInputBase-input]:placeholder:!opacity-100
-          [&_.MuiInputBase-input]:placeholder:!capitalize
+            [&_.MuiInputBase-input]:placeholder:!text-[11px]
+            [&_.MuiInputBase-input]:placeholder:!text-text-placeholder
+            [&_.MuiInputBase-input]:placeholder:!opacity-100
+            [&_.MuiInputBase-input]:placeholder:!capitalize
 
-          min-[400px]:[&_.MuiInputBase-input]:!text-[13px]
-          min-[400px]:[&_.MuiInputBase-input]:placeholder:!text-xs
+            min-[400px]:[&_.MuiInputBase-input]:!text-[13px]
+            min-[400px]:[&_.MuiInputBase-input]:placeholder:!text-xs
 
-          sm:!text-sm
-          sm:[&_.MuiInputBase-input]:!text-sm
-          sm:[&_.MuiInputBase-input]:placeholder:!text-sm
+            sm:!text-sm
+            sm:[&_.MuiInputBase-input]:!text-sm
+            sm:[&_.MuiInputBase-input]:placeholder:!text-sm
 
-          focus-within:!ring-2
+            focus-within:!ring-2
 
-          ${
-            error
-              ? "!border-danger !ring-2 !ring-danger/20"
-              : "focus-within:!ring-primary/30 dark:focus-within:!ring-primary/70"
-          }
-
-          ${className}
-        `}
+            ${
+              error
+                ? "!border-danger !ring-2 !ring-danger/20"
+                : "focus-within:!ring-primary/30 dark:focus-within:!ring-primary/70"
+            }
+          `,
+          className,
+        )}
         startAdornment={
           hasStartAdornment ? (
             <InputAdornment
@@ -154,14 +158,16 @@ const Input = ({
       {/* Helper Text */}
       {helperText && (
         <p
-          className={`
-            absolute left-0 top-full z-10 mt-0.5
-            max-w-full break-words
-            text-[10px] leading-relaxed
-            min-[400px]:text-[11px] sm:text-xs
-            ${error ? "text-danger" : "text-text-secondary"}
-            ${helperTextClassName}
-          `}
+          className={twMerge(
+            `
+              absolute left-0 top-full z-10 mt-0.5
+              max-w-full break-words
+              text-[10px] leading-relaxed
+              min-[400px]:text-[11px] sm:text-xs
+              ${error ? "text-danger" : "text-text-secondary"}
+            `,
+            helperTextClassName,
+          )}
         >
           {helperText}
         </p>

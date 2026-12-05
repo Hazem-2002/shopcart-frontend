@@ -1,5 +1,5 @@
 import { useState, useMemo, useEffect } from "react";
-import { useDispatch, useSelector } from "react-redux";
+import { useDispatch, useSelector, useStore } from "react-redux";
 import { useMediaQuery } from "@mui/material";
 
 import "swiper/css";
@@ -37,10 +37,13 @@ import {
 } from "../../../features/cart/cartSlice";
 
 // Utils
+import { queueWishlistRequest } from "../../../features/wishlist/utils/wishlistQueue";
+import { queueCartRequest } from "../../../features/cart/utils/cartQueue";
 import { formatPrice } from "../../../utils/formatPrice";
 
 const QuickViewModal = ({ open, onClose, product }) => {
   const dispatch = useDispatch();
+  const store = useStore();
   const [mainSwiper, setMainSwiper] = useState(null);
 
   const { cart } = useSelector((store) => store.cart);
@@ -188,8 +191,9 @@ const QuickViewModal = ({ open, onClose, product }) => {
     }
   };
 
-  const handleAddToCart = () => {
+  const handleAddToCart = async () => {
     let optimisticUpdated = false;
+    const cartRevision = store.getState().cart.cartRevision || 0;
     let payload;
 
     try {
@@ -221,28 +225,66 @@ const QuickViewModal = ({ open, onClose, product }) => {
         productId: product._id,
         quantity,
         ...(hasVariants && {
-          variants: [{ variantId: selectedVariant._id, quantity }],
+          variants: [
+            {
+              variantId: selectedVariant._id,
+              quantity,
+            },
+          ],
         }),
       };
 
-      dispatch(optimisticAddToCart(payload));
+      dispatch(
+        optimisticAddToCart({
+          product,
+          quantity,
+          ...(hasVariants && {
+            variants: [
+              {
+                variant: selectedVariant,
+                quantity,
+              },
+            ],
+          }),
+          cartRevision,
+        }),
+      );
+
       optimisticUpdated = true;
-
-      dispatch(addToCart(payload));
-
       toast.success(`"${product.name}" added to cart`);
+
+      await queueCartRequest(() =>
+        dispatch(addToCart({ ...payload, revision: cartRevision })).unwrap(),
+      );
     } catch (error) {
       console.error("Add to cart failed:", error);
 
       if (optimisticUpdated) {
-        dispatch(rollbackAddToCart(payload));
+        dispatch(
+          rollbackAddToCart({
+            productId: payload.productId,
+            quantity: payload.quantity,
+            ...(hasVariants && {
+              variants: [
+                {
+                  variant: {
+                    variantId: selectedVariant._id,
+                  },
+                  quantity,
+                },
+              ],
+            }),
+          }),
+        );
       }
 
+      toast.dismiss();
+      toast.clearWaitingQueue();
       toast.error(error?.message || "Failed to add to cart. Please try again.");
     }
   };
 
-  const handleWishlist = () => {
+  const handleWishlist = async () => {
     let optimisticUpdated = false;
 
     try {
@@ -256,13 +298,13 @@ const QuickViewModal = ({ open, onClose, product }) => {
       optimisticUpdated = true;
 
       if (exists) {
-        dispatch(deleteFromWishlist(product._id));
-
         toast.success(`"${product.name}" removed from wishlist`);
+        await queueWishlistRequest(() =>
+          dispatch(deleteFromWishlist(product._id)),
+        );
       } else {
-        dispatch(addToWishlist(product._id));
-
         toast.success(`"${product.name}" added to wishlist`);
+        await queueWishlistRequest(() => dispatch(addToWishlist(product._id)));
       }
     } catch (error) {
       console.error("Wishlist update failed:", error);
@@ -271,6 +313,8 @@ const QuickViewModal = ({ open, onClose, product }) => {
         dispatch(optimisticToggleWishlist(product._id));
       }
 
+      toast.dismiss();
+      toast.clearWaitingQueue();
       toast.error(
         error?.message || "Failed to update wishlist. Please try again.",
       );
@@ -284,6 +328,7 @@ const QuickViewModal = ({ open, onClose, product }) => {
   return (
     <Dialog
       open={open}
+      onClose={onClose}
       maxWidth={false}
       slotProps={{
         paper: {

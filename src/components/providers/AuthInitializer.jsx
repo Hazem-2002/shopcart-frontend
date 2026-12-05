@@ -10,6 +10,7 @@ import { logout } from "../../features/auth/thunks/logout.js";
 import { fetchCategories } from "../../features/categories/thunks/fetchCategories.js";
 import { fetchSubcategories } from "../../features/subcategories/thunks/fetchSubcategories";
 import { fetchBrands } from "../../features/brands/thunks/fetchBrands.js";
+import { fetchAddresses } from "../../features/addresses/thunks/fetchAddresses.js";
 
 // Components
 import AuthLoader from "../UI/AuthLoader/AuthLoader";
@@ -24,9 +25,13 @@ export default function AuthInitializer() {
   useEffect(() => {
     const initialize = async () => {
       try {
-        dispatch(fetchCategories({ limit: 50 }));
-        dispatch(fetchSubcategories({ limit: 50, sort: "createdAt" }));
-        dispatch(fetchBrands({ limit: 50 }));
+        await Promise.allSettled([
+          dispatch(fetchCategories({ limit: 50 })).unwrap(),
+          dispatch(
+            fetchSubcategories({ limit: 50, sort: "createdAt" }),
+          ).unwrap(),
+          dispatch(fetchBrands({ limit: 50 })).unwrap(),
+        ]);
 
         if (!accessToken || !CSRFToken) return;
 
@@ -36,8 +41,15 @@ export default function AuthInitializer() {
         }
 
         // Fetch cart and wishlist in background
-        dispatch(fetchCart());
-        dispatch(fetchWishlist({ page: 1, limit: 50 }));
+        await Promise.allSettled([
+          dispatch(
+            fetchCart({ page: 1, limit: 50, sort: "createdAt" }),
+          ).unwrap(),
+          dispatch(
+            fetchWishlist({ page: 1, limit: 50, sort: "createdAt" }),
+          ).unwrap(),
+          dispatch(fetchAddresses()).unwrap(),
+        ]);
       } catch (error) {
         console.error("Auth initialization failed:", error);
         dispatch(logout());

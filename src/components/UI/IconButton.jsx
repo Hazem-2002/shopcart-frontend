@@ -1,5 +1,6 @@
 import React from "react";
 import IconButton from "@mui/material/IconButton";
+import { twMerge } from "tailwind-merge";
 
 const CustomIconButton = ({
   ariaLabel = "Notifications",
@@ -18,7 +19,8 @@ const CustomIconButton = ({
       aria-label={ariaLabel}
       size={size}
       onClick={onClick}
-      className={`
+      className={twMerge(
+        `
         !box-border
         !flex !shrink-0 !items-center !justify-center
 
@@ -65,20 +67,20 @@ const CustomIconButton = ({
         disabled:hover:!border-transparent
         disabled:hover:!bg-transparent
         disabled:hover:!text-text-primary
-
-        ${className}
-      `}
+      `,
+        className,
+      )}
       {...buttonProps}
     >
       {children ||
         (icon &&
           React.cloneElement(icon, {
-            size: iconSize || undefined,
-            className: `
-              !size-4 sm:!size-[18px]
-              !shrink-0
-              ${icon.props.className || ""}
-            `,
+            ...(iconSize && { size: iconSize || undefined }),
+            className: twMerge(
+              "!shrink-0",
+              icon.props.className || "",
+              !iconSize && "size-4 sm:size-[18px]",
+            ),
           }))}
     </IconButton>
   );

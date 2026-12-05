@@ -16,6 +16,7 @@ const Register = lazy(() => import("./pages/Register/Register.jsx"));
 const Home = lazy(() => import("./pages/Home/Home.jsx"));
 const Shop = lazy(() => import("./pages/Shop/Shop.jsx"));
 const Wishlist = lazy(() => import("./pages/Wishlist/Wishlist.jsx"));
+const Cart = lazy(() => import("./pages/Cart/Cart.jsx"));
 const EmailVerification = lazy(
   () => import("./pages/EmailVerification/EmailVerification.jsx"),
 );
@@ -66,7 +67,7 @@ const App = () => {
               <Route
                 element={<ProtectedRoute isAuthenticated={isAuthenticated} />}
               >
-                <Route path="cart" element={<></>} />
+                <Route path="cart" element={<Cart />} />
                 <Route path="wishlist" element={<Wishlist />} />
                 <Route path="checkout" element={<></>} />
                 <Route path="profile" element={<></>} />
