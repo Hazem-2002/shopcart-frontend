@@ -108,14 +108,14 @@ const CustomSelect = ({
               className: `
                 !bg-bg-surface
                 !text-text-primary
-                !max-h-56 sm:!max-h-64
+                !max-h-70 sm:!max-h-78
                 !overflow-hidden
                 !rounded-lg
               `,
             },
             list: {
               className: `
-                !max-h-56 sm:!max-h-64
+                !max-h-70 sm:!max-h-78
                 !overflow-hidden
                 !p-0
               `,
@@ -201,7 +201,7 @@ const CustomSelect = ({
           )}
 
           <div className="!overflow-hidden !py-2">
-            <div className="relative !max-h-30 sm:!max-h-40 overflow-y-auto overflow-x-hidden overscroll-contain custom-scrollbar">
+            <div className="relative !max-h-50 sm:!max-h-60 overflow-y-auto overflow-x-hidden overscroll-contain custom-scrollbar">
               {filteredOptions.length > 0 ? (
                 filteredOptions.map((option) => (
                   <MenuItem

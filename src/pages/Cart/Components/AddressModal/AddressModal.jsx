@@ -83,11 +83,12 @@ const AddressModal = ({ open = true, onClose }) => {
     <Dialog
       open={open}
       onClose={onClose}
+      disableScrollLock={false}
       maxWidth={false}
       slotProps={{
         paper: {
           className:
-            "!m-0 !flex !max-w-none !flex-col !shadow-none !bg-bg-card !w-[95vw] md:!w-[70vw] !h-[88vh] !rounded-lg !overflow-hidden",
+            "!m-0 !flex !max-w-none !flex-col !shadow-none !bg-bg-card !w-[95vw] md:!w-[70vw] !h-[88dvh] !rounded-lg !overflow-hidden",
         },
         backdrop: { className: "!bg-black/15" },
       }}

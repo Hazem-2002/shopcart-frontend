@@ -296,6 +296,7 @@ const AddressFormModal = ({
       open={open}
       onClose={handleClose}
       maxWidth={false}
+      disableScrollLock={false}
       slotProps={{
         paper: {
           className:
@@ -338,7 +339,7 @@ const AddressFormModal = ({
         />
       </div>
 
-      <div className="!overflow-hidden !h-[81vh] !pb-3 min-[375px]:!pb-4">
+      <div className="!overflow-hidden !h-[81dvh] !pb-3 min-[375px]:!pb-4">
         <div className="!h-full !overflow-y-auto !overflow-x-hidden !pt-3 !px-3 !pb-1 min-[375px]:!pt-3.5 min-[375px]:!px-3.5 sm:!pt-5 sm:!px-5 lg:!pt-6 lg:!px-6 custom-scrollbar">
           <form onSubmit={handleSubmit} className="space-y-5 sm:space-y-6">
             {/* Address Type */}
