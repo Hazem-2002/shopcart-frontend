@@ -17,7 +17,7 @@ import Button from "../../components/UI/Button";
 import {
   validatePassword,
   validateConfirmPassword,
-} from "../../utils/validation";
+} from "../../utils/validation/validation.js";
 
 import { resetPassword } from "../../features/auth/thunks/resetPassword";
 

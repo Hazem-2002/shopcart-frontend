@@ -26,11 +26,11 @@ import {
   validatePassword,
   validateConfirmPassword,
   validatePhone,
-} from "../../../utils/validation/validation";
+} from "../../../utils/validation/validation.js";
 
 import { toast } from "react-toastify";
 
-const LoginForm = () => {
+const RegisterForm = () => {
   const dispatch = useDispatch();
   const navigate = useNavigate();
   const { isLoading } = useSelector((store) => store.auth);
@@ -327,4 +327,4 @@ const LoginForm = () => {
   );
 };
 
-export default React.memo(LoginForm);
+export default React.memo(RegisterForm);

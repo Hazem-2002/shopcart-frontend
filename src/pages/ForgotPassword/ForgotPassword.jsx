@@ -8,7 +8,7 @@ import Input from "../../components/UI/Input";
 import Button from "../../components/UI/Button";
 
 // utils
-import { validateEmail } from "../../utils/validation";
+import { validateEmail } from "../../utils/validation/validation.js";
 
 // Thunks
 import { forgotPassword } from "../../features/auth/thunks/forgotPassword";
