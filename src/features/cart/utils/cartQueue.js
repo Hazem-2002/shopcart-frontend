@@ -1,7 +1,19 @@
 let cartQueue = Promise.resolve();
+let queueLength = 0;
 
 export const queueCartRequest = (request) => {
-  cartQueue = cartQueue.catch(() => {}).then(() => request());
+  queueLength++;
 
-  return cartQueue;
+  const currentRequest = cartQueue
+    .catch(() => {})
+    .then(() => request())
+    .finally(() => {
+      queueLength--;
+    });
+
+  cartQueue = currentRequest;
+
+  return currentRequest;
 };
+
+export const getCartQueueLength = () => queueLength;

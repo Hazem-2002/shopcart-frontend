@@ -7,6 +7,7 @@ import { removeFromCart } from "./thunks/removeFromCart";
 import { clearCart as clearCartThunk } from "./thunks/clearCart";
 import { applyCoupon } from "./thunks/applyCoupon";
 import { removeCoupon } from "./thunks/removeCoupon";
+import { getCartQueueLength } from "./utils/cartQueue";
 
 const initialState = {
   cart: [],
@@ -67,6 +68,70 @@ const updateCartItem = (state, cartItem) => {
   }
 };
 
+const calculateCartSummary = (cartItems = [], couponDiscount = 0) => {
+  const TAX_RATE = 0.14;
+  const SHIPPING_PRICE = 70;
+
+  const totalPrice = cartItems.reduce((total, item) => {
+    if (item.variants?.length) {
+      return (
+        total +
+        item.variants.reduce(
+          (sum, variant) => sum + variant.price * variant.quantity,
+          0,
+        )
+      );
+    }
+
+    return total + item.product.price * item.quantity;
+  }, 0);
+
+  const totalPriceAfterProductDiscount = cartItems.reduce((total, item) => {
+    if (item.variants?.length) {
+      return (
+        total +
+        item.variants.reduce(
+          (sum, variant) =>
+            sum +
+            (variant.priceAfterDiscount ?? variant.price) * variant.quantity,
+          0,
+        )
+      );
+    }
+
+    return (
+      total +
+      (item.product.priceAfterDiscount ?? item.product.price) * item.quantity
+    );
+  }, 0);
+
+  const productDiscount = totalPrice - totalPriceAfterProductDiscount;
+
+  const couponAmount = totalPriceAfterProductDiscount * (couponDiscount / 100);
+
+  const totalDiscount = productDiscount + couponAmount;
+
+  const totalPriceAfterDiscount = totalPriceAfterProductDiscount - couponAmount;
+
+  const quantity = cartItems.reduce((total, item) => total + item.quantity, 0);
+
+  const taxPrice = totalPriceAfterDiscount * TAX_RATE;
+
+  const finalPrice = totalPriceAfterDiscount + taxPrice + SHIPPING_PRICE;
+
+  return {
+    totalPrice,
+    totalDiscount,
+    totalPriceAfterDiscount,
+    quantity,
+    finalPrice,
+    shippingPrice: SHIPPING_PRICE,
+    taxPrice,
+    taxRate: TAX_RATE,
+    cartItems,
+  };
+};
+
 const cartSlice = createSlice({
   name: "cart",
   initialState,
@@ -125,6 +190,14 @@ const cartSlice = createSlice({
         cartItem.quantity += quantity;
         state.count += quantity;
       }
+
+      // Recalculate cart summary
+      const summary = calculateCartSummary(
+        state.cart.cartItems,
+        state.cart.coupon?.discount || 0,
+      );
+
+      Object.assign(state.cart, summary);
     },
 
     rollbackAddToCart: (
@@ -170,6 +243,14 @@ const cartSlice = createSlice({
           (item) => item.product._id !== productId,
         );
       }
+
+      // Recalculate cart summary
+      const summary = calculateCartSummary(
+        state.cart.cartItems,
+        state.cart.coupon?.discount || 0,
+      );
+
+      Object.assign(state.cart, summary);
     },
 
     optimisticClearFromCart: (state, { payload: { productId, variantId } }) => {
@@ -202,6 +283,14 @@ const cartSlice = createSlice({
 
         return true;
       });
+
+      // Recalculate cart summary
+      const summary = calculateCartSummary(
+        state.cart.cartItems,
+        state.cart.coupon?.discount || 0,
+      );
+
+      Object.assign(state.cart, summary);
     },
 
     rollbackClearFromCart: (
@@ -241,6 +330,14 @@ const cartSlice = createSlice({
 
       cartItem.quantity += quantity;
       state.count += quantity;
+
+      // Recalculate cart summary
+      const summary = calculateCartSummary(
+        state.cart.cartItems,
+        state.cart.coupon?.discount || 0,
+      );
+
+      Object.assign(state.cart, summary);
     },
 
     optimisticChangeCartItemQuantity: (
@@ -274,6 +371,14 @@ const cartSlice = createSlice({
         cartItem.quantity = quantity;
         state.count += difference;
       }
+
+      // Recalculate cart summary
+      const summary = calculateCartSummary(
+        state.cart.cartItems,
+        state.cart.coupon?.discount || 0,
+      );
+
+      Object.assign(state.cart, summary);
     },
 
     rollbackChangeCartItemQuantity: (
@@ -307,6 +412,14 @@ const cartSlice = createSlice({
         cartItem.quantity = previousQuantity;
         state.count += difference;
       }
+
+      // Recalculate cart summary
+      const summary = calculateCartSummary(
+        state.cart.cartItems,
+        state.cart.coupon?.discount || 0,
+      );
+
+      Object.assign(state.cart, summary);
     },
   },
 
@@ -337,10 +450,12 @@ const cartSlice = createSlice({
 
         const { cartItem, ...cartData } = action.payload.data?.cart || {};
 
-        state.cart = {
-          ...state.cart,
-          ...cartData,
-        };
+        if (getCartQueueLength() === 1) {
+          state.cart = {
+            ...state.cart,
+            ...cartData,
+          };
+        }
 
         updateCartItem(state, cartItem);
       })
@@ -352,10 +467,12 @@ const cartSlice = createSlice({
         if (!cartItems) return;
         if (action.meta.arg.revision !== state.cartRevision) return;
 
-        state.cart = {
-          ...state.cart,
-          ...cartData,
-        };
+        if (getCartQueueLength() === 1) {
+          state.cart = {
+            ...state.cart,
+            ...cartData,
+          };
+        }
 
         cartItems.forEach((cartItem) => {
           updateCartItem(state, cartItem);
@@ -368,10 +485,12 @@ const cartSlice = createSlice({
 
         delete cartData.cartItem;
 
-        state.cart = {
-          ...state.cart,
-          ...cartData,
-        };
+        if (getCartQueueLength() === 1) {
+          state.cart = {
+            ...state.cart,
+            ...cartData,
+          };
+        }
       })
 
       // Remove From Cart
@@ -380,10 +499,12 @@ const cartSlice = createSlice({
 
         delete cartData.cartItem;
 
-        state.cart = {
-          ...state.cart,
-          ...cartData,
-        };
+        if (getCartQueueLength() === 1) {
+          state.cart = {
+            ...state.cart,
+            ...cartData,
+          };
+        }
       })
 
       // Clear Cart
@@ -395,20 +516,24 @@ const cartSlice = createSlice({
       .addCase(applyCoupon.fulfilled, (state, action) => {
         const cartData = { ...action.payload.data?.cart };
 
-        state.cart = {
-          ...state.cart,
-          ...cartData,
-        };
+        if (getCartQueueLength() === 1) {
+          state.cart = {
+            ...state.cart,
+            ...cartData,
+          };
+        }
       })
 
       // Remove Coupon
       .addCase(removeCoupon.fulfilled, (state, action) => {
         const cartData = { ...action.payload.data?.cart };
 
-        state.cart = {
-          ...state.cart,
-          ...cartData,
-        };
+        if (getCartQueueLength() === 1) {
+          state.cart = {
+            ...state.cart,
+            ...cartData,
+          };
+        }
       });
   },
 });

@@ -16,7 +16,10 @@ import { fetchCart } from "../../../features/cart/thunks/fetchCart";
 import { fetchWishlist } from "../../../features/wishlist/thunks/fetchWishlist.js";
 
 // utils
-import { validateEmail, validatePassword } from "../../../utils/validation";
+import {
+  validateEmail,
+  validatePassword,
+} from "../../../utils/validation/validation.js";
 
 import { toast } from "react-toastify";
 

@@ -26,7 +26,7 @@ import {
   validatePassword,
   validateConfirmPassword,
   validatePhone,
-} from "../../../utils/validation";
+} from "../../../utils/validation/validation";
 
 import { toast } from "react-toastify";
 

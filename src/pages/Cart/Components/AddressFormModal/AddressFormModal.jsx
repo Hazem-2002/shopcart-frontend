@@ -109,9 +109,11 @@ const AddressFormModal = ({
 
   // Fetch countries
   useEffect(() => {
+    const controller = new AbortController();
+
     const fetchCountries = async () => {
       try {
-        const response = await getCountries();
+        const response = await getCountries(controller.signal);
 
         const countryOptions = response.map((country) => ({
           value: country.name,
@@ -120,22 +122,35 @@ const AddressFormModal = ({
 
         setCountries(countryOptions);
       } catch (error) {
-        console.error("Error fetching countries:", error);
+        if (error.name !== "AbortError") {
+          console.error("Error fetching countries:", error);
+        }
       }
     };
 
     fetchCountries();
+
+    return () => controller.abort();
   }, []);
 
   // Fetch cities when country changes
   useEffect(() => {
     if (!formData.country) {
+      // eslint-disable-next-line react-hooks/set-state-in-effect
+      setCities([]);
       return;
     }
 
+    const controller = new AbortController();
+
+    setCities([]);
+
     const fetchCities = async () => {
       try {
-        const response = await getCitiesByCountry(formData.country);
+        const response = await getCitiesByCountry(
+          formData.country,
+          controller.signal,
+        );
 
         const cityOptions = response.map((city) => ({
           value: city,
@@ -144,12 +159,16 @@ const AddressFormModal = ({
 
         setCities(cityOptions);
       } catch (error) {
-        console.error("Error fetching cities:", error);
-        setCities([]);
+        if (error.name !== "AbortError") {
+          console.error("Error fetching cities:", error);
+          setCities([]);
+        }
       }
     };
 
     fetchCities();
+
+    return () => controller.abort();
   }, [formData.country]);
 
   // Initialize form data when the modal opens or when initialData changes
