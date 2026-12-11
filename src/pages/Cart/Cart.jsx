@@ -140,14 +140,7 @@ const Cart = () => {
             />
 
             {/* <OrderSummary /> */}
-            <OrderSummary
-              cart={cart}
-              // onApplyCoupon={handleApplyCoupon}
-              // onRemoveCoupon={handleRemoveCoupon}
-              // onPlaceOrder={handlePlaceOrder}
-              // loading={orderLoading}
-              // disabled={!selectedAddress}
-            />
+            <OrderSummary cart={cart} />
           </aside>
         )}
       </div>

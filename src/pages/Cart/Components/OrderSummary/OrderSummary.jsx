@@ -1,5 +1,6 @@
-import React, { useState } from "react";
+import React, { useState, useCallback } from "react";
 import { useSelector, useDispatch } from "react-redux";
+import { useNavigate } from "react-router-dom";
 
 // Icons
 import {
@@ -24,22 +25,27 @@ import Input from "../../../../components/UI/Input";
 // Thunks
 import { applyCoupon } from "../../../../features/cart/thunks/applyCoupon";
 import { removeCoupon } from "../../../../features/cart/thunks/removeCoupon";
+import { createCheckout } from "../../../../features/payment/thunks/createCheckout";
 
 // utils
-import { queueCartRequest } from "../../../../features/cart/utils/cartQueue";
+import {
+  queueCartRequest,
+  getCartQueueLength,
+} from "../../../../features/cart/utils/cartQueue";
 import { formatPrice } from "../../../../utils/formatPrice";
 
 // toast
 import { toast } from "react-toastify";
 
-const OrderSummary = ({ onPlaceOrder, loading = false, disabled = false }) => {
+const OrderSummary = () => {
   const dispatch = useDispatch();
+  const navigate = useNavigate();
   const { cart } = useSelector((state) => state.cart);
+  const { selectedAddress } = useSelector((state) => state.addresses);
   const [couponCode, setCouponCode] = useState("");
   const [couponOpen, setCouponOpen] = useState(false);
   const [couponLoading, setCouponLoading] = useState(false);
-
-  if (!cart) return null;
+  const [isPlacingOrder, setIsPlacingOrder] = useState(false);
 
   const {
     quantity = 0,
@@ -81,6 +87,36 @@ const OrderSummary = ({ onPlaceOrder, loading = false, disabled = false }) => {
       setCouponLoading(false);
     }
   };
+
+  const waitForCartQueue = useCallback(async () => {
+    while (getCartQueueLength() > 0) {
+      await new Promise((resolve) => setTimeout(resolve, 100));
+    }
+  }, []);
+
+  const onPlaceOrder = async () => {
+    try {
+      if (!selectedAddress) {
+        toast.error(
+          "Please select a shipping address before placing the order",
+        );
+        return;
+      }
+      setIsPlacingOrder(true);
+
+      await waitForCartQueue();
+
+      await dispatch(createCheckout()).unwrap();
+
+      navigate("/checkout");
+    } catch (error) {
+      console.log(error.message || "Failed to place order");
+    } finally {
+      setIsPlacingOrder(false);
+    }
+  };
+
+  if (!cart) return null;
 
   return (
     <aside className="min-w-0 rounded-xl border border-border shadow bg-bg-card p-3 min-[375px]:p-3.5 sm:p-4 lg:p-5">
@@ -279,8 +315,8 @@ const OrderSummary = ({ onPlaceOrder, loading = false, disabled = false }) => {
         <Button
           type="button"
           onClick={onPlaceOrder}
-          loading={loading}
-          disabled={disabled || loading || quantity === 0}
+          loading={isPlacingOrder}
+          disabled={quantity === 0}
           endIcon={
             <ArrowRight
               size={15}

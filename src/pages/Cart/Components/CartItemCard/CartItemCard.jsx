@@ -22,7 +22,7 @@ import { queueCartRequest } from "../../../../features/cart/utils/cartQueue";
 
 const CartItemCard = ({ product, quantity, variant }) => {
   const dispatch = useDispatch();
-
+  const isRemovingRef = useRef(false);
   const quantitySnapshots = useRef(new Map());
 
   const productVariant = useMemo(() => {
@@ -46,6 +46,10 @@ const CartItemCard = ({ product, quantity, variant }) => {
   const totalPrice = priceAfterDiscount * quantity;
 
   const onRemove = async () => {
+    if (isRemovingRef.current) return;
+
+    isRemovingRef.current = true;
+
     try {
       dispatch(
         optimisticClearFromCart({
@@ -133,6 +137,12 @@ const CartItemCard = ({ product, quantity, variant }) => {
           />
 
           <div className="absolute size-full inset-0 dark:bg-black/15" />
+
+          {hasDiscount && (
+            <span className="absolute left-0 top-0 rounded-br-md bg-primary px-1.5 py-0.5 text-[9px] font-bold text-white min-[400px]:text-[10px]">
+              SALE
+            </span>
+          )}
         </div>
 
         {/* Product Details */}

@@ -15,6 +15,11 @@ import { fetchAddresses } from "../../features/addresses/thunks/fetchAddresses.j
 // Components
 import AuthLoader from "../UI/AuthLoader/AuthLoader";
 
+// utils
+import { queueCartRequest } from "../../features/cart/utils/cartQueue.js";
+import { queueWishlistRequest } from "../../features/wishlist/utils/wishlistQueue.js";
+import { queueAddressRequest } from "../../features/addresses/utils/addressQueue.js";
+
 export default function AuthInitializer() {
   const dispatch = useDispatch();
 
@@ -40,15 +45,21 @@ export default function AuthInitializer() {
           await dispatch(fetchCurrentUser()).unwrap();
         }
 
-        // Fetch cart and wishlist in background
+        // Fetch cart and wishlist and addresses in background
         await Promise.allSettled([
-          dispatch(
-            fetchCart({ page: 1, limit: 50, sort: "createdAt" }),
-          ).unwrap(),
-          dispatch(
-            fetchWishlist({ page: 1, limit: 50, sort: "createdAt" }),
-          ).unwrap(),
-          dispatch(fetchAddresses()).unwrap(),
+          queueCartRequest(() =>
+            dispatch(
+              fetchCart({ page: 1, limit: 50, sort: "createdAt" }),
+            ).unwrap(),
+          ),
+
+          queueWishlistRequest(() =>
+            dispatch(
+              fetchWishlist({ page: 1, limit: 50, sort: "createdAt" }),
+            ).unwrap(),
+          ),
+
+          queueAddressRequest(() => dispatch(fetchAddresses()).unwrap()),
         ]);
       } catch (error) {
         console.error("Auth initialization failed:", error);

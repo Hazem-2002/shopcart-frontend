@@ -17,6 +17,11 @@ const Home = lazy(() => import("./pages/Home/Home.jsx"));
 const Shop = lazy(() => import("./pages/Shop/Shop.jsx"));
 const Wishlist = lazy(() => import("./pages/Wishlist/Wishlist.jsx"));
 const Cart = lazy(() => import("./pages/Cart/Cart.jsx"));
+const Checkout = lazy(() => import("./pages/Checkout/Checkout.jsx"));
+const Order = lazy(() => import("./pages/Order/Order.jsx"));
+const PaymentResult = lazy(
+  () => import("./pages/PaymentResult/PaymentResult.jsx"),
+);
 const EmailVerification = lazy(
   () => import("./pages/EmailVerification/EmailVerification.jsx"),
 );
@@ -69,9 +74,13 @@ const App = () => {
               >
                 <Route path="cart" element={<Cart />} />
                 <Route path="wishlist" element={<Wishlist />} />
-                <Route path="checkout" element={<></>} />
+                <Route path="checkout" element={<Checkout />} />
+                <Route path="orders" element={<Order />} />
                 <Route path="profile" element={<></>} />
               </Route>
+
+              {/* Payment Pages */}
+              <Route path="payment/result" element={<PaymentResult />} />
 
               {/* Product Details */}
               <Route path="product/:productId" element={<></>} />
