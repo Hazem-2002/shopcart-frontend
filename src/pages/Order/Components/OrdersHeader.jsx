@@ -24,12 +24,12 @@ const OrdersHeader = ({ ordersCount = 0 }) => {
               My Orders
             </h1>
 
-            <div className="inline-flex shrink-0 items-center gap-1 rounded-lg border border-border bg-bg-hover px-2 py-1">
-              <span className="text-xs font-bold tabular-nums text-primary min-[400px]:text-[13px]">
+            <div className="inline-flex min-w-0 shrink-0 items-center gap-0.5 rounded-md border border-border bg-bg-hover px-1.5 py-0.5 min-[400px]:gap-1 min-[375px]:px-2 min-[400px]:rounded-lg min-[400px]:py-1 sm:px-2.5 sm:py-1.5">
+              <span className="text-[9px] font-bold tabular-nums text-primary min-[375px]:text-[10px] min-[400px]:text-xs sm:text-[13px]">
                 {Number(ordersCount).toLocaleString()}
               </span>
 
-              <span className="text-[9px] font-medium text-text-secondary min-[400px]:text-[10px]">
+              <span className="text-[8px] font-medium text-text-secondary min-[375px]:text-[9px] min-[400px]:text-[10px] sm:text-[11px]">
                 {Number(ordersCount) === 1 ? "order" : "orders"}
               </span>
             </div>

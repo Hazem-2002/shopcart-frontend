@@ -10,7 +10,7 @@ const initialState = {
   totalOrders: 0,
   nextPage: 0,
   prevPage: 0,
-  isLoading: false,
+  isLoading: true,
   success: false,
   error: null,
 };

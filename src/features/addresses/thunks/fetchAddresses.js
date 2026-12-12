@@ -9,6 +9,7 @@ export const fetchAddresses = createAsyncThunk(
 
       return response;
     } catch (error) {
+      console.log(error.response?.data || { message: error.message });
       return rejectWithValue(
         error.response?.data || { message: error.message },
       );

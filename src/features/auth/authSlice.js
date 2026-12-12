@@ -13,7 +13,7 @@ const initialState = {
   isAuthenticated: false,
   accessToken: localStorage.getItem("accessToken") || null,
   CSRFToken: localStorage.getItem("CSRFToken") || null,
-  isLoading: false,
+  isLoading: true,
   success: false,
   error: null,
 };

@@ -3,6 +3,8 @@ import { InputBase, InputAdornment } from "@mui/material";
 import { Search } from "lucide-react";
 import { twMerge } from "tailwind-merge";
 
+import IconButton from "@mui/material/IconButton";
+
 const Input = ({
   type = "text",
   id,
@@ -13,6 +15,7 @@ const Input = ({
   onChange,
   placeholder,
   search = false,
+  searchButton = false,
   startIcon,
   endIcon,
   iconSize = 16,
@@ -24,7 +27,7 @@ const Input = ({
   ...props
 }) => {
   const hasStartAdornment = startAdornment || search || startIcon;
-  const hasEndAdornment = endAdornment || endIcon;
+  const hasEndAdornment = endAdornment || endIcon || searchButton;
 
   const iconClassName =
     "size-3.5 shrink-0 text-secondary/55 min-[400px]:!size-[15px] sm:!size-4";
@@ -139,16 +142,33 @@ const Input = ({
             <InputAdornment
               position="end"
               className="
-                !mr-1 !shrink-0
-                min-[400px]:!mr-1.5
+                !mr-0 !shrink-0
+                min-[400px]:!mr-0
               "
             >
-              <span className="flex shrink-0 items-center">
+              <span className="flex shrink-0 items-center gap-1.5">
                 {endAdornment ||
-                  React.cloneElement(endIcon, {
-                    size: iconSize,
-                    className: endIcon.props.className || iconClassName,
-                  })}
+                  (searchButton ? (
+                    <>
+                      {value?.trim() && (
+                        <IconButton
+                          type="submit"
+                          aria-label="Search"
+                          className="!size-7 !min-w-8 !p-0 !rounded-lg !bg-primary/10 !text-primary hover:!bg-primary hover:!text-white active:!scale-95 !transition-all !duration-200 !flex !items-center !justify-center min-[400px]:!size-8 min-[400px]:!min-w-9"
+                        >
+                          <Search
+                            className="block shrink-0 !size-3.5 min-[400px]:!size-4"
+                            strokeWidth={2.2}
+                          />
+                        </IconButton>
+                      )}
+                    </>
+                  ) : (
+                    React.cloneElement(endIcon, {
+                      size: iconSize,
+                      className: endIcon.props.className || iconClassName,
+                    })
+                  ))}
               </span>
             </InputAdornment>
           ) : null

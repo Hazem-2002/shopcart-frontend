@@ -1,4 +1,5 @@
 import React, { useState } from "react";
+import { useSelector } from "react-redux";
 
 // Icons
 import { ArrowUpDown } from "lucide-react";
@@ -24,6 +25,7 @@ const OrdersSection = ({
   children,
 }) => {
   const [searchQuery, setSearchQuery] = useState("");
+  const { isLoading } = useSelector((state) => state.orders);
 
   return (
     <section className="overflow-hidden rounded-xl border border-border bg-bg-card shadow sm:rounded-2xl">
@@ -99,6 +101,7 @@ const OrdersSection = ({
           className="w-full"
           onSubmit={(e) => {
             e.preventDefault();
+            if (isLoading) return;
             setSelectedOrders((prev) => ({
               ...prev,
               search: searchQuery,
@@ -106,11 +109,11 @@ const OrdersSection = ({
           }}
         >
           <Input
-            type="search"
             search={true}
             value={searchQuery}
             placeholder="Search by order ID..."
             onChange={(e) => setSearchQuery(e.target.value)}
+            searchButton
           />
         </form>
 

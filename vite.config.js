@@ -9,6 +9,7 @@ export default defineConfig({
     proxy: {
       "/api": {
         target: "https://e-commerce-backend-eight-umber.vercel.app",
+        // target: "http://localhost:5000",
         changeOrigin: true,
         secure: true,
       },

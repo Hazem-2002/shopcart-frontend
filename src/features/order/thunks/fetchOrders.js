@@ -14,7 +14,7 @@ export const fetchOrders = createAsyncThunk(
       if (limit) params.append("limit", limit);
       if (sort) params.append("sort", sort);
       if (fields) params.append("fields", fields);
-      if (search) params.append("_id", search);
+      if (search) params.append("search", search);
       if (orderStatus) params.append("orderStatus", orderStatus);
 
       const response = await getUserOrders(params.toString());

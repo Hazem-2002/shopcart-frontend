@@ -45,13 +45,24 @@ const CheckoutPriceSummary = ({ cart }) => {
 
         {/* Discount */}
         {cart.totalDiscount > 0 && (
-          <div className="flex items-center justify-between gap-3">
-            <span className="flex items-center gap-1.5 text-xs text-text-secondary sm:text-sm">
-              <Tag size={13} />
-              Discount
-            </span>
+          <div className="flex min-w-0 items-center justify-between gap-2">
+            <div className="flex min-w-0 items-center gap-1.5">
+              <span className="flex shrink-0 items-center gap-1.5 text-xs text-text-secondary sm:text-sm">
+                <Tag size={13} />
+                Discount
+              </span>
 
-            <span className="text-xs font-medium text-emerald-600 sm:text-sm">
+              {cart.coupon?.code && (
+                <span className="inline-flex min-w-0 items-center gap-0.5 rounded border border-emerald-500/15 bg-emerald-500/5 px-1 py-0.5 text-[9px] font-semibold leading-tight text-emerald-600 dark:text-emerald-400 sm:text-[10px]">
+                  <span className="truncate">{cart.coupon.code}</span>
+                  <span className="shrink-0 opacity-75">
+                    {cart.coupon.discount}%
+                  </span>
+                </span>
+              )}
+            </div>
+
+            <span className="shrink-0 whitespace-nowrap text-xs font-medium text-emerald-600 sm:text-sm">
               - {formatPrice(cart.totalDiscount, 2)}
             </span>
           </div>

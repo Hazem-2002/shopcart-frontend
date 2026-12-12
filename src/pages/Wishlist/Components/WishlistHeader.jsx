@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useCallback, useState } from "react";
 import { useSelector, useDispatch, useStore } from "react-redux";
 
 // Components
@@ -17,7 +17,10 @@ import {
 import { Heart, ShoppingCart, Trash2, ArrowUpRight } from "lucide-react";
 
 // utils
-import { queueWishlistRequest } from "../../../features/wishlist/utils/wishlistQueue";
+import {
+  queueWishlistRequest,
+  getWishlistQueueLength,
+} from "../../../features/wishlist/utils/wishlistQueue";
 import { queueCartRequest } from "../../../features/cart/utils/cartQueue";
 
 // Toast
@@ -27,6 +30,7 @@ const WishlistHeader = () => {
   const dispatch = useDispatch();
   const store = useStore();
   const { wishlist, count } = useSelector((store) => store.wishlist);
+  const [loading, setLoading] = useState(false);
 
   const handleClearWishlist = async () => {
     const previousWishlist = [...wishlist];
@@ -54,9 +58,28 @@ const WishlistHeader = () => {
     }
   };
 
+  const waitForCartQueue = useCallback(async () => {
+    while (getWishlistQueueLength() > 0) {
+      await new Promise((resolve) => setTimeout(resolve, 100));
+    }
+  }, []);
+
   const handleAddAllToCart = async () => {
+    if (getWishlistQueueLength() > 0) {
+      setLoading(true);
+    }
+
+    await waitForCartQueue();
+
+    setLoading(false);
+
+    toast.dismiss();
+    toast.clearWaitingQueue();
+
+    const latestWishlist = store.getState().wishlist.wishlist;
+
     const optimisticUpdated = new Map(
-      wishlist.map((product) => [product._id, false]),
+      latestWishlist.map((product) => [product._id, false]),
     );
 
     const cartItems = store.getState().cart.cart?.cartItems || [];
@@ -64,7 +87,7 @@ const WishlistHeader = () => {
     const quantity = 1;
 
     try {
-      wishlist.forEach((product) => {
+      latestWishlist.forEach((product) => {
         const isProductInCart = cartItems.findIndex(
           (cartItem) =>
             cartItem.product._id.toString() === product._id.toString(),
@@ -255,6 +278,7 @@ const WishlistHeader = () => {
             endIcon={<ArrowUpRight strokeWidth={2} />}
             className="!min-w-0 !grow !shrink-0 !whitespace-nowrap"
             onClick={handleAddAllToCart}
+            loading={loading}
           >
             <span className="sm:hidden">Add All</span>
             <span className="hidden sm:inline">Add All to Cart</span>

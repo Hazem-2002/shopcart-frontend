@@ -47,7 +47,10 @@ const QuickViewModalSwpier = ({
   );
 
   const mainSlideChangeHandler = (swiper) => {
-    if (!hasVariants) return;
+    if (!hasVariants || (hasVariants && product.stock <= 0)) {
+      mainSwiper.slideToLoop(mainSwiper.currentIndex);
+      return;
+    }
 
     const currentVariant = uniqueImages[swiper.realIndex]?.variant;
 
@@ -78,7 +81,11 @@ const QuickViewModalSwpier = ({
 
   const thumbSlideClickHandler = (variant) => {
     if ((hasVariants && !variant) || variant.quantity <= 0) {
-      mainSwiper.slideToLoop(mainSwiper.previousIndex);
+      if (product.stock > 0) {
+        mainSwiper.slideToLoop(mainSwiper.previousIndex);
+      } else {
+        mainSwiper.slideToLoop(mainSwiper.currentIndex);
+      }
       return;
     }
     setSelectedColor(variant.color?.color || "");
@@ -146,7 +153,7 @@ const QuickViewModalSwpier = ({
             style={{
               width: `calc((100% - ${15 * (3 - 1)}px) / ${3})`,
             }}
-            className={`!relative !h-18 sm:!h-20 md:!h-22 lg:!h-25 shrink-0 ${variant?.quantity > 0 || !variant ? "cursor-pointer" : "cursor-not-allowed"}  overflow-hidden rounded-xl !border-2 border-border bg-white p-1 transition [&.swiper-slide-thumb-active]:!border-primary [&.swiper-slide-thumb-active_.overlay]:!hidden`}
+            className={`!relative !h-18 sm:!h-20 md:!h-22 lg:!h-25 shrink-0 ${variant?.quantity > 0 || !variant ? "cursor-pointer" : "cursor-not-allowed"}  overflow-hidden rounded-xl !border-2 border-border bg-white p-1 transition ${variant?.quantity <= 0 || product.stock <= 0 ? "" : "[&.swiper-slide-thumb-active]:!border-primary [&.swiper-slide-thumb-active_.overlay]:!hidden"}`}
           >
             <img
               src={image}

@@ -3,7 +3,7 @@ import { fetchCategories } from "./thunks/fetchCategories";
 
 const initialState = {
   categories: [],
-  isLoading: false,
+  isLoading: true,
   success: false,
   error: null,
 };

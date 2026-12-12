@@ -108,6 +108,9 @@ const OrderSummary = () => {
 
       await dispatch(createCheckout()).unwrap();
 
+      toast.dismiss();
+      toast.clearWaitingQueue();
+
       navigate("/checkout");
     } catch (error) {
       console.log(error.message || "Failed to place order");

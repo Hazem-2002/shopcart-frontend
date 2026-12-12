@@ -11,6 +11,7 @@ import {
   ChevronDown,
   CheckCircle2,
   ShieldCheck,
+  Tag,
 } from "lucide-react";
 
 // Components
@@ -31,8 +32,10 @@ const orderStatusStyles = {
 const paymentStatusStyles = {
   paid: "bg-emerald-500/10 text-emerald-600 dark:text-emerald-400",
   pending: "bg-amber-500/10 text-amber-600 dark:text-amber-400",
+  unpaid: "bg-slate-500/10 text-slate-600 dark:text-slate-400",
   failed: "bg-red-500/10 text-red-600 dark:text-red-400",
   refunded: "bg-blue-500/10 text-blue-600 dark:text-blue-400",
+  cancelled: "bg-rose-500/10 text-rose-600 dark:text-rose-400",
 };
 
 const OrderCard = ({ order }) => {
@@ -44,6 +47,8 @@ const OrderCard = ({ order }) => {
     cartItems = [],
     taxPrice,
     shippingPrice,
+    totalDiscount,
+    coupon,
     finalPrice,
     paymentMethod,
     paymentStatus,
@@ -105,11 +110,7 @@ const OrderCard = ({ order }) => {
 
     const itemPrice = Number(
       variant
-        ? (variant.priceAfterDiscount ??
-            variant.price ??
-            product.priceAfterDiscount ??
-            product.price ??
-            0) * quantity
+        ? (variant.price ?? product.price ?? 0) * quantity
         : (item.totalItemPriceAfterDiscount ?? item.totalItemPrice ?? 0),
     );
 
@@ -286,7 +287,7 @@ const OrderCard = ({ order }) => {
         {/* LARGE SCREENS */}
         <div className="hidden min-w-0 grow sm:grid sm:grid-cols-2 sm:items-center sm:gap-5 xl:gap-7">
           {/* PAYMENT DETAILS */}
-          <div className="flex min-w-0 flex-col">
+          <div className="flex min-w-0 flex-col justify-between self-stretch">
             {/* HEADER */}
             <div className="flex items-center justify-between gap-2">
               <div className="flex items-center gap-1.5 text-text-secondary">
@@ -306,7 +307,7 @@ const OrderCard = ({ order }) => {
             </div>
 
             {/* PAYMENT METHOD */}
-            <div className="mt-3 flex min-w-0 items-center gap-2.5">
+            <div className="mt-3 flex min-w-0 items-center gap-2.5 grow ">
               <div className="flex size-9 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-primary min-[1280px]:size-10">
                 <CreditCard className="size-[17px] min-[1280px]:size-[18px]" />
               </div>
@@ -314,8 +315,12 @@ const OrderCard = ({ order }) => {
               <div className="flex min-w-0 grow flex-col gap-1">
                 <span className="truncate text-[11px] font-semibold capitalize text-text-primary min-[1280px]:text-xs">
                   {paymentMethod === "card"
-                    ? "Credit / Debit Card"
-                    : paymentMethod || "N/A"}
+                    ? "Card"
+                    : paymentMethod === "cash_on_delivery"
+                      ? "Cash on Delivery"
+                      : paymentMethod === "online_payment"
+                        ? "Online Payment"
+                        : paymentMethod || "N/A"}
                 </span>
 
                 <span className="flex min-w-0 items-center gap-1 text-[9px] text-text-secondary min-[1280px]:text-[10px]">
@@ -362,7 +367,7 @@ const OrderCard = ({ order }) => {
 
           {/* PRICE BREAKDOWN */}
           <div className="flex min-w-0 flex-col justify-center gap-3 border-l border-border pl-5 xl:pl-7">
-            {/* TAX & SHIPPING */}
+            {/* TAX, SHIPPING & DISCOUNT */}
             <div className="flex flex-col gap-2">
               {/* Tax */}
               <div className="flex items-center justify-between gap-3">
@@ -393,6 +398,31 @@ const OrderCard = ({ order }) => {
                     : formatPrice(shippingPrice ?? 0, 2)}
                 </span>
               </div>
+
+              {/* Discount & Coupon */}
+              {Number(totalDiscount) > 0 && (
+                <div className="flex items-center justify-between gap-3">
+                  <div className="flex min-w-0 items-center gap-2">
+                    <span className="shrink-0 text-[11px] text-text-secondary min-[1280px]:text-xs">
+                      Discount
+                    </span>
+
+                    {coupon?.code && (
+                      <span className="inline-flex min-w-0 items-center gap-1 rounded-md border border-emerald-500/15 bg-emerald-500/5 px-1.5 py-0.5 text-[9px] font-semibold leading-tight text-emerald-600 dark:text-emerald-400 min-[1280px]:text-[10px]">
+                        <Tag className="size-2.5 shrink-0" />
+                        <span className="truncate">{coupon.code}</span>
+                        <span className="shrink-0 opacity-75">
+                          {coupon.discount}%
+                        </span>
+                      </span>
+                    )}
+                  </div>
+
+                  <span className="shrink-0 whitespace-nowrap text-[11px] font-semibold text-emerald-600 dark:text-emerald-400 min-[1280px]:text-xs">
+                    -{formatPrice(totalDiscount, 2)}
+                  </span>
+                </div>
+              )}
             </div>
 
             {/* GRAND TOTAL */}
@@ -417,41 +447,64 @@ const OrderCard = ({ order }) => {
         {/* SMALL & MEDIUM SCREENS */}
         <div className="flex min-w-0 flex-1 items-center justify-between gap-3 sm:hidden">
           {/* PAYMENT */}
-          <div className="min-w-0 shrink-0">
-            <div className="flex items-center gap-1.5 text-text-secondary">
+          <div className="min-w-0 shrink">
+            {/* HEADER */}
+            <div className="mb-2.5 flex items-center gap-1.5 text-text-secondary">
               <CreditCard className="size-3 shrink-0 min-[400px]:size-3.5" />
 
-              <span className="text-[10px] min-[375px]:text-[11px]">
+              <span className="text-[10px] font-medium min-[375px]:text-[11px]">
                 Payment
               </span>
             </div>
 
-            <div className="mt-2 flex min-w-0 flex-wrap items-center gap-1.5">
-              <span className="truncate text-[10px] font-semibold capitalize text-text-primary min-[375px]:text-[11px]">
-                {paymentMethod === "card" ? "Card" : paymentMethod || "N/A"}
-              </span>
+            <div className="space-y-2">
+              {/* METHOD */}
+              <div className="min-w-0">
+                <p className="text-[9px] font-medium leading-none text-text-secondary min-[375px]:text-[10px]">
+                  Method
+                </p>
 
-              <span
-                className={`max-w-full truncate rounded-full px-1.5 py-0.5 text-[8px] font-semibold capitalize min-[375px]:px-2 min-[375px]:text-[9px] ${paymentStyle}`}
-              >
-                {paymentStatus || "Unknown"}
-              </span>
-            </div>
+                <p className="mt-1 text-[10px] font-semibold leading-tight text-text-primary min-[375px]:text-[11px]">
+                  {paymentMethod === "card"
+                    ? "Card"
+                    : paymentMethod === "cash_on_delivery"
+                      ? "Cash on Delivery"
+                      : paymentMethod === "online_payment"
+                        ? "Online Payment"
+                        : paymentMethod || "N/A"}
+                </p>
+              </div>
 
-            {payment?.provider && (
-              <div className="mt-1.5 flex items-center gap-1 text-[9px] text-text-secondary min-[375px]:text-[10px]">
-                <ShieldCheck className="size-3 shrink-0 text-emerald-600 dark:text-emerald-400" />
-                <span className="truncate">
-                  {payment.provider.charAt(0).toUpperCase() +
-                    payment.provider.slice(1)}
+              {/* STATUS */}
+              <div className="flex min-w-0 items-center justify-between gap-2">
+                <span className="shrink-0 text-[9px] font-medium leading-none text-text-secondary min-[375px]:text-[10px]">
+                  Status
+                </span>
+
+                <span
+                  className={`max-w-full truncate rounded-full px-2 py-0.5 text-[8px] font-semibold capitalize leading-tight min-[375px]:text-[9px] ${paymentStyle}`}
+                >
+                  {paymentStatus || "Unknown"}
                 </span>
               </div>
-            )}
+
+              {/* PROVIDER */}
+              {payment?.provider && (
+                <div className="flex min-w-0 items-center gap-1">
+                  <ShieldCheck className="size-3 shrink-0 text-emerald-600 dark:text-emerald-400" />
+
+                  <span className="truncate text-[9px] font-medium leading-tight text-text-secondary min-[375px]:text-[10px]">
+                    {payment.provider.charAt(0).toUpperCase() +
+                      payment.provider.slice(1)}
+                  </span>
+                </div>
+              )}
+            </div>
           </div>
 
           {/* PRICE BREAKDOWN */}
           <div className="flex min-w-0 flex-1 flex-col justify-center gap-2 border-l border-border pl-3 min-[375px]:pl-4">
-            {/* TAX & SHIPPING */}
+            {/* TAX, SHIPPING & DISCOUNT */}
             <div className="flex flex-col gap-1.5">
               {/* Tax */}
               <div className="flex items-center justify-between gap-2">
@@ -482,6 +535,35 @@ const OrderCard = ({ order }) => {
                     : formatPrice(shippingPrice ?? 0, 2)}
                 </span>
               </div>
+
+              {/* Discount & Coupon */}
+              {Number(totalDiscount) > 0 && (
+                <div className="flex min-w-0 items-center justify-between gap-1">
+                  <div className="flex min-w-0 items-center gap-1">
+                    <span className="shrink-0 text-[10px] text-text-secondary min-[375px]:text-[11px]">
+                      Discount
+                    </span>
+
+                    {coupon?.code && (
+                      <span className="inline-flex min-w-0 items-center gap-0.5 rounded border border-emerald-500/15 bg-emerald-500/5 px-1 py-0.5 text-[8px] font-semibold leading-tight text-emerald-600 dark:text-emerald-400 min-[375px]:text-[9px]">
+                        <Tag className="size-2 shrink-0" />
+
+                        <span className="max-[400px]:hidden truncate">
+                          {coupon.code}
+                        </span>
+
+                        <span className="max-[350px]:hidden shrink-0">
+                          {coupon.discount}%
+                        </span>
+                      </span>
+                    )}
+                  </div>
+
+                  <span className="shrink-0 whitespace-nowrap text-[10px] font-semibold text-emerald-600 dark:text-emerald-400 min-[375px]:text-[11px]">
+                    -{formatPrice(totalDiscount, 2)}
+                  </span>
+                </div>
+              )}
             </div>
 
             {/* TOTAL */}

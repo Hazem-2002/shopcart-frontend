@@ -3,7 +3,7 @@ import { createCheckout } from "./thunks/createCheckout";
 
 const initialState = {
   clientSecret: null,
-  isLoading: false,
+  isLoading: true,
   success: false,
   error: null,
 };

@@ -3,7 +3,7 @@ import { fetchBrands } from "./thunks/fetchBrands";
 
 const initialState = {
   brands: [],
-  isLoading: false,
+  isLoading: true,
   success: false,
   error: null,
 };

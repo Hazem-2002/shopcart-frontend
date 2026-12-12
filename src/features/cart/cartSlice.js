@@ -13,7 +13,7 @@ const initialState = {
   cart: [],
   count: 0,
   cartRevision: 0,
-  isLoading: false,
+  isLoading: true,
   success: false,
   error: null,
 };

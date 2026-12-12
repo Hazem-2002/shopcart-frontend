@@ -10,7 +10,7 @@ const initialState = {
   products: [],
   count: 0,
   priceRange: [0, 20000],
-  isLoading: false,
+  isLoading: true,
   success: false,
   error: null,
 };

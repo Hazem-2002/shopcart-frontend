@@ -15,7 +15,7 @@ const initialState = {
   nextPage: null,
   prevPage: null,
   count: 0,
-  isLoading: false,
+  isLoading: true,
   success: false,
   error: null,
 };

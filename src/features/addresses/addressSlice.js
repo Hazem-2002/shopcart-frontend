@@ -8,7 +8,7 @@ const initialState = {
   addresses: [],
   defaultAddress: null,
   selectedAddress: null,
-  isLoading: false,
+  isLoading: true,
   success: false,
   error: null,
 };

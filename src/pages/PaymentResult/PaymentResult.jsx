@@ -104,9 +104,8 @@ const PaymentResult = () => {
   });
 
   return (
-    <div className="flex min-h-[65vh] w-full items-center justify-center px-3 py-10 mx-auto min-[400px]:px-4 sm:px-6 sm:py-14 md:w-[85%] lg:w-[75%]  xl:w-[65%] 2xl:w-[55%]">
-      {" "}
-      <div className="w-full rounded-xl border border-border bg-bg-card px-4 py-8 text-center shadow-sm min-[400px]:px-5 min-[400px]:py-10 sm:rounded-2xl sm:px-8 sm:py-12">
+    <div className="flex min-h-[65vh] w-full items-center justify-center px-3 py-10 mx-auto min-[400px]:px-4 sm:px-6 sm:py-14 md:w-[85%] lg:w-[75%] xl:w-[65%] 2xl:w-[55%]">
+      <div className="w-full rounded-xl border border-border bg-bg-card px-4 py-8 text-center shadow min-[400px]:px-5 min-[400px]:py-10 sm:rounded-2xl sm:px-8 sm:py-12">
         {/* Status Icon */}
         <div
           className={`mx-auto mb-5 flex size-16 items-center justify-center rounded-2xl border ${result.bg} ${result.border} min-[400px]:size-[72px] sm:mb-6 sm:size-20 sm:rounded-[1.5rem]`}

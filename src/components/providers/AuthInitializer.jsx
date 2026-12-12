@@ -45,8 +45,10 @@ export default function AuthInitializer() {
           await dispatch(fetchCurrentUser()).unwrap();
         }
 
-        // Fetch cart and wishlist and addresses in background
-        await Promise.allSettled([
+        await queueAddressRequest(() => dispatch(fetchAddresses()).unwrap());
+
+        // Fetch cart and wishlist in background
+        Promise.allSettled([
           queueCartRequest(() =>
             dispatch(
               fetchCart({ page: 1, limit: 50, sort: "createdAt" }),
@@ -58,8 +60,6 @@ export default function AuthInitializer() {
               fetchWishlist({ page: 1, limit: 50, sort: "createdAt" }),
             ).unwrap(),
           ),
-
-          queueAddressRequest(() => dispatch(fetchAddresses()).unwrap()),
         ]);
       } catch (error) {
         console.error("Auth initialization failed:", error);
