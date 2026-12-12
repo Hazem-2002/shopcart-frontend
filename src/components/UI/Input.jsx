@@ -150,18 +150,18 @@ const Input = ({
                 {endAdornment ||
                   (searchButton ? (
                     <>
-                      {value?.trim() && (
-                        <IconButton
-                          type="submit"
-                          aria-label="Search"
-                          className="!size-7 !min-w-8 !p-0 !rounded-lg !bg-primary/10 !text-primary hover:!bg-primary hover:!text-white active:!scale-95 !transition-all !duration-200 !flex !items-center !justify-center min-[400px]:!size-8 min-[400px]:!min-w-9"
-                        >
-                          <Search
-                            className="block shrink-0 !size-3.5 min-[400px]:!size-4"
-                            strokeWidth={2.2}
-                          />
-                        </IconButton>
-                      )}
+                      <IconButton
+                        type="submit"
+                        onMouseDown={(e) => e.preventDefault()}
+                        onClick={(e) => e.stopPropagation()}
+                        aria-label="Search"
+                        className="!size-7 !min-w-8 !p-0 !rounded-lg !bg-primary/10 !text-primary hover:!bg-primary hover:!text-white active:!scale-95 !transition-all !duration-200 !flex !items-center !justify-center min-[400px]:!size-8 min-[400px]:!min-w-9"
+                      >
+                        <Search
+                          className="block shrink-0 !size-3.5 min-[400px]:!size-4"
+                          strokeWidth={2.2}
+                        />
+                      </IconButton>
                     </>
                   ) : (
                     React.cloneElement(endIcon, {

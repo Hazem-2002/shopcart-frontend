@@ -45,6 +45,7 @@ const OrderCard = ({ order }) => {
     _id,
     createdAt,
     cartItems = [],
+    taxRate,
     taxPrice,
     shippingPrice,
     totalDiscount,
@@ -307,7 +308,7 @@ const OrderCard = ({ order }) => {
             </div>
 
             {/* PAYMENT METHOD */}
-            <div className="mt-3 flex min-w-0 items-center gap-2.5 grow ">
+            <div className="mt-3 flex min-w-0 items-center gap-2.5 grow">
               <div className="flex size-9 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-primary min-[1280px]:size-10">
                 <CreditCard className="size-[17px] min-[1280px]:size-[18px]" />
               </div>
@@ -372,7 +373,7 @@ const OrderCard = ({ order }) => {
               {/* Tax */}
               <div className="flex items-center justify-between gap-3">
                 <span className="text-[11px] text-text-secondary min-[1280px]:text-xs">
-                  Tax
+                  Tax ({(taxRate * 100).toFixed(0)}%)
                 </span>
 
                 <span className="whitespace-nowrap text-[11px] font-medium text-text-primary min-[1280px]:text-xs">
@@ -509,7 +510,7 @@ const OrderCard = ({ order }) => {
               {/* Tax */}
               <div className="flex items-center justify-between gap-2">
                 <span className="text-[10px] text-text-secondary min-[375px]:text-[11px]">
-                  Tax
+                  Tax ({(taxRate * 100).toFixed(0)}%)
                 </span>
 
                 <span className="whitespace-nowrap text-[10px] font-medium text-text-primary min-[375px]:text-[11px]">

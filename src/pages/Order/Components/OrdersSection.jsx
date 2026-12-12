@@ -25,7 +25,32 @@ const OrdersSection = ({
   children,
 }) => {
   const [searchQuery, setSearchQuery] = useState("");
+  const [lastSearch, setLastSearch] = useState("");
   const { isLoading } = useSelector((state) => state.orders);
+
+  const searchHandler = (e) => {
+    const newVal = e.target.value;
+    setSearchQuery(newVal);
+    if (newVal === "" && lastSearch) {
+      setSelectedOrders((prev) => ({
+        ...prev,
+        search: newVal,
+      }));
+
+      setLastSearch(newVal);
+    }
+  };
+
+  const submitHandler = (e) => {
+    e.preventDefault();
+    if (isLoading) return;
+    setSelectedOrders((prev) => ({
+      ...prev,
+      search: searchQuery,
+    }));
+
+    setLastSearch(searchQuery);
+  };
 
   return (
     <section className="overflow-hidden rounded-xl border border-border bg-bg-card shadow sm:rounded-2xl">
@@ -97,23 +122,13 @@ const OrdersSection = ({
         </div>
 
         {/* SEARCH */}
-        <form
-          className="w-full"
-          onSubmit={(e) => {
-            e.preventDefault();
-            if (isLoading) return;
-            setSelectedOrders((prev) => ({
-              ...prev,
-              search: searchQuery,
-            }));
-          }}
-        >
+        <form className="w-full" onSubmit={submitHandler}>
           <Input
             search={true}
             value={searchQuery}
             placeholder="Search by order ID..."
-            onChange={(e) => setSearchQuery(e.target.value)}
-            searchButton
+            onChange={searchHandler}
+            searchButton={searchQuery || lastSearch}
           />
         </form>
 
