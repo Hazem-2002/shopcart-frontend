@@ -548,11 +548,11 @@ const OrderCard = ({ order }) => {
                       <span className="inline-flex min-w-0 items-center gap-0.5 rounded border border-emerald-500/15 bg-emerald-500/5 px-1 py-0.5 text-[8px] font-semibold leading-tight text-emerald-600 dark:text-emerald-400 min-[375px]:text-[9px]">
                         <Tag className="size-2 shrink-0" />
 
-                        <span className="max-[400px]:hidden truncate">
+                        <span className="max-[440px]:hidden truncate">
                           {coupon.code}
                         </span>
 
-                        <span className="max-[350px]:hidden shrink-0">
+                        <span className="max-[380px]:hidden shrink-0">
                           {coupon.discount}%
                         </span>
                       </span>
