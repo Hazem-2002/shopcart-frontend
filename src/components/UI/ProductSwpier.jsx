@@ -8,42 +8,20 @@ import "swiper/css";
 import "swiper/css/navigation";
 import "swiper/css/thumbs";
 
-const QuickViewModalSwpier = ({
+import { useMediaQuery } from "@mui/material";
+
+const ProductSwpier = ({
   product,
-  setMainSwiper,
-  setSelectedColor,
-  setSelectedSize,
   mainSwiper,
+  setMainSwiper,
+  uniqueImages,
+  setInitialVariant,
 }) => {
   const [thumbsSwiper, setThumbsSwiper] = useState(null);
 
   const hasVariants = useMemo(
     () => product?.variants?.length > 1,
     [product.variants],
-  );
-
-  const uniqueImages = useMemo(
-    () => [
-      ...new Map(
-        (product.productImages || [])
-          .filter((item) => item.image_url)
-          .map((item) => {
-            const variant =
-              product.variants?.find(
-                (variant) => variant.image?.image_url === item.image_url,
-              ) || null;
-
-            return [
-              item.image_url,
-              {
-                image: item.image_url,
-                variant,
-              },
-            ];
-          }),
-      ).values(),
-    ],
-    [product.productImages, product.variants],
   );
 
   const mainSlideChangeHandler = (swiper) => {
@@ -76,8 +54,10 @@ const QuickViewModalSwpier = ({
     }
 
     if (currentVariant) {
-      setSelectedColor(currentVariant.color?.color || "");
-      setSelectedSize(currentVariant.size || "");
+      setInitialVariant({
+        color: currentVariant.color?.color || "",
+        size: currentVariant.size || "",
+      });
     }
   };
 
@@ -90,12 +70,18 @@ const QuickViewModalSwpier = ({
       }
       return;
     }
-    setSelectedColor(variant.color?.color || "");
-    setSelectedSize(variant.size || "");
+    setInitialVariant({
+      color: variant.color?.color || "",
+      size: variant.size || "",
+    });
   };
 
+  const isAbove420 = useMediaQuery("(min-width: 420px)");
+
+  const showImages = Math.min(uniqueImages.length, isAbove420 ? 4 : 3);
+
   return (
-    <div className="grid grid-rows-[2fr_1fr] grid-cols-1 h-full max-h-[320px] sm:max-h-[380px] lg:h-[inherit] lg:max-h-[550px] gap-4 overflow-hidden lg:p-6 lg:pr-0 lg:pb-0">
+    <div className="grid grid-rows-[1fr_auto] grid-cols-1 h-full max-h-[320px] sm:max-h-[380px] lg:h-[inherit] lg:max-h-[550px] gap-4 overflow-hidden">
       {/* Main Image */}
       <Swiper
         modules={[Navigation, Thumbs, Autoplay, EffectFade]}
@@ -127,13 +113,15 @@ const QuickViewModalSwpier = ({
         {uniqueImages.map(({ image, variant }, index) => (
           <SwiperSlide
             key={`${image}-${index}`}
-            className="flex items-center justify-center"
+            className="flex items-center justify-center p-0.5 shrink-0"
           >
-            <img
-              src={image}
-              alt={`${product.name} ${variant?.color?.color || ""}`}
-              className="size-full bg-white object-contain py-4"
-            />
+            <div className="flex items-center justify-center size-full rounded-xl bg-white border border-border shadow bg-bg-surface p-3 min-[400px]:rounded-2xl">
+              <img
+                src={image}
+                alt={`${product.name} ${variant?.color?.color || ""}`}
+                className="size-full bg-white object-contain py-4"
+              />
+            </div>
           </SwiperSlide>
         ))}
       </Swiper>
@@ -153,18 +141,20 @@ const QuickViewModalSwpier = ({
             key={`${image}-${index}`}
             onClick={() => thumbSlideClickHandler(variant)}
             style={{
-              width: `calc((100% - ${15 * (3 - 1)}px) / ${3})`,
+              width: `calc((100% - ${15 * (showImages - 1)}px) / ${showImages})`,
             }}
-            className={`!relative !h-18 sm:!h-20 md:!h-22 lg:!h-25 shrink-0 ${variant?.quantity > 0 || !variant ? "cursor-pointer" : "cursor-not-allowed"}  overflow-hidden rounded-xl !border-2 border-border bg-white p-1 transition ${variant?.quantity <= 0 || product.stock <= 0 ? "" : "[&.swiper-slide-thumb-active]:!border-primary [&.swiper-slide-thumb-active_.overlay]:!hidden"}`}
+            className={`!h-18 sm:!h-20 md:!h-22 lg:!h-25 shrink-0 p-1.5 ${variant?.quantity > 0 || !variant ? "cursor-pointer" : "cursor-not-allowed"}  overflow-hidden transition ${variant?.quantity <= 0 || product.stock <= 0 ? "" : "[&.swiper-slide-thumb-active_.image-container]:border-primary [&.swiper-slide-thumb-active_.overlay]:!hidden"}`}
           >
-            <img
-              src={image}
-              alt={`${product.name} thumbnail ${index + 1}`}
-              className="size-full object-contain py-1"
-            />
+            <div className="relative image-container size-full p-0.5 bg-white rounded-xl border border-border shadow bg-bg-surface min-[400px]:rounded-2xl overflow-hidden">
+              <img
+                src={image}
+                alt={`${product.name} thumbnail ${index + 1}`}
+                className="size-full object-contain py-1"
+              />
 
-            {/* Overlay */}
-            <div className="overlay absolute inset-0 z-10 bg-black/10 dark:bg-black/60 transition duration-300" />
+              {/* Overlay */}
+              <div className="overlay absolute inset-0 z-10 bg-black/3 dark:bg-black/55 transition duration-300" />
+            </div>
           </SwiperSlide>
         ))}
       </Swiper>
@@ -172,4 +162,4 @@ const QuickViewModalSwpier = ({
   );
 };
 
-export default React.memo(QuickViewModalSwpier);
+export default React.memo(ProductSwpier);

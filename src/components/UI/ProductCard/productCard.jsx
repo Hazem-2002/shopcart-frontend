@@ -9,7 +9,7 @@ import { Autoplay, Navigation, Pagination, EffectFade } from "swiper/modules";
 // Components
 import { toast } from "react-toastify";
 import { IconButton, Rating } from "@mui/material";
-import QuickViewModal from "../QuickViewModal/QuickViewModal";
+import QuickViewModal from "../QuickViewModal";
 import Button from "../Button";
 
 // Thunks
