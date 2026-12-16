@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { useDispatch, useSelector } from "react-redux";
+import { useDispatch } from "react-redux";
 import { Link, useNavigate } from "react-router-dom";
 
 import {
@@ -20,20 +20,14 @@ import Checkbox from "../../../components/UI/Checkbox";
 import { register } from "../../../features/auth/thunks/register";
 
 // utils
-import {
-  validateName,
-  validateEmail,
-  validatePassword,
-  validateConfirmPassword,
-  validatePhone,
-} from "../../../utils/validation/validation.js";
+import { validateRegisterForm } from "../../../utils/validation/registerValidation";
 
 import { toast } from "react-toastify";
 
 const RegisterForm = () => {
   const dispatch = useDispatch();
   const navigate = useNavigate();
-  const { isLoading } = useSelector((store) => store.auth);
+  const [isLoading, setIsLoading] = useState(false);
   const [formData, setFormData] = useState({
     name: "",
     email: "",
@@ -55,25 +49,14 @@ const RegisterForm = () => {
   const handleSubmit = async (event) => {
     event.preventDefault();
 
-    const validationErrors = {
-      name: validateName(formData.name),
-      email: validateEmail(formData.email),
-      phone: validatePhone(formData.phone),
-      password: validatePassword(formData.password),
-      confirmPassword: validateConfirmPassword(
-        formData.password,
-        formData.confirmPassword,
-      ),
-      terms: formData.terms ? "" : "You must agree to the terms and conditions",
-    };
+    const { errors: validationErrors, isValid } =
+      validateRegisterForm(formData);
 
     setErrors(validationErrors);
 
-    const hasErrors = Object.values(validationErrors).some(
-      (error) => error !== "",
-    );
+    if (!isValid) return;
 
-    if (hasErrors) return;
+    setIsLoading(true);
 
     try {
       await dispatch(
@@ -101,6 +84,8 @@ const RegisterForm = () => {
           ? error
           : error?.message || "Something went wrong. Please try again.",
       );
+    } finally {
+      setIsLoading(false);
     }
   };
 
@@ -142,7 +127,6 @@ const RegisterForm = () => {
           {/* Email */}
           <Input
             id="email"
-            type="email"
             label="Email Address"
             placeholder="Enter your email"
             startIcon={

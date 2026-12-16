@@ -1,6 +1,9 @@
 import React from "react";
+
+// Icons
 import { ArrowRight } from "lucide-react";
 
+// Components
 import Button from "../../../../../components/UI/Button";
 
 const BrandsHeader = () => {

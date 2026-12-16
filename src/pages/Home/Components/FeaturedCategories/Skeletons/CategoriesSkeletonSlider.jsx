@@ -1,9 +1,11 @@
 import React from "react";
 
+// Swiper
 import { Swiper, SwiperSlide } from "swiper/react";
 
 import "swiper/css";
 
+// Skeletons
 import CategoryCardSkeleton from "../../../../../components/UI/CategoryCard/CategoryCardSkeleton";
 
 const CategoriesSkeletonSlider = () => {

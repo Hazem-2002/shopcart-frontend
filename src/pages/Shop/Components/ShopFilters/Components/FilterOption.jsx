@@ -1,4 +1,6 @@
 import React from "react";
+
+// Components
 import Checkbox from "../../../../../components/UI/Checkbox";
 
 const FilterOption = ({

@@ -1,6 +1,9 @@
 import React, { useCallback, useState } from "react";
 import { useSelector, useDispatch, useStore } from "react-redux";
 
+// Icons
+import { Heart, ShoppingCart, Trash2, ArrowUpRight } from "lucide-react";
+
 // Components
 import Button from "../../../components/UI/Button";
 
@@ -12,9 +15,6 @@ import {
   optimisticAddToCart,
   rollbackAddToCart,
 } from "../../../features/cart/cartSlice";
-
-// Icons
-import { Heart, ShoppingCart, Trash2, ArrowUpRight } from "lucide-react";
 
 // utils
 import {

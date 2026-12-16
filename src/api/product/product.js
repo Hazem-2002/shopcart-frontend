@@ -23,3 +23,8 @@ export const deleteMyProductReviewRequest = (reviewId) =>
 
 export const createReviewRequest = (reviewData) =>
   api.post("/reviews", reviewData);
+
+export const fetchRelatedProductsRequest = (productId, limit) =>
+  api.get(`/products/${productId}/related?limit=${limit}`);
+
+

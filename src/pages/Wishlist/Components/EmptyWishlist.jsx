@@ -1,4 +1,6 @@
 import React from "react";
+
+// Icons
 import { Heart } from "lucide-react";
 
 const EmptyWishlist = () => {

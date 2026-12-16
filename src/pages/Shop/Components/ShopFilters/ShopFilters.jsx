@@ -1,5 +1,7 @@
 import React, { useEffect, useMemo, useState, useCallback } from "react";
 import { useSelector, useDispatch } from "react-redux";
+
+// Icons
 import { SlidersHorizontal, RotateCcw, Check } from "lucide-react";
 
 // Components

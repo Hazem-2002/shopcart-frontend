@@ -1,10 +1,5 @@
 import React from "react";
 
-// Components
-import Input from "../../../../components/UI/Input";
-import Select from "../../../../components/UI/Select";
-import IconButton from "../../../../components/UI/IconButton";
-
 // Icons
 import {
   List,
@@ -13,6 +8,11 @@ import {
   PanelsTopLeft,
   SlidersHorizontal,
 } from "lucide-react";
+
+// Components
+import Input from "../../../../components/UI/Input";
+import Select from "../../../../components/UI/Select";
+import IconButton from "../../../../components/UI/IconButton";
 
 const sortOptions = [
   { value: "-createdAt", label: "Recommended" },

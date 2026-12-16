@@ -1,6 +1,10 @@
 import React, { useState } from "react";
-import { Collapse } from "@mui/material";
+
+// Icons
 import { ChevronDown } from "lucide-react";
+
+// Components
+import { Collapse } from "@mui/material";
 
 const FilterSection = ({ title, children, defaultOpen = true }) => {
   const [isOpen, setIsOpen] = useState(defaultOpen);

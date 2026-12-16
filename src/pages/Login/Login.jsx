@@ -1,5 +1,6 @@
 import React from "react";
 
+// Components
 import WelcomeSection from "./Components/WelcomeSection";
 import LoginForm from "./Components/LoginForm";
 

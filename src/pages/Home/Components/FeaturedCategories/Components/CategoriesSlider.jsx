@@ -1,8 +1,11 @@
 import React from "react";
 import { useSelector } from "react-redux";
+
+// Swiper
 import { Swiper, SwiperSlide } from "swiper/react";
 import { Navigation, A11y } from "swiper/modules";
 
+// Components
 import CategoryCard from "../../../../../components/UI/CategoryCard/CategoryCard";
 
 const CategoriesSlider = ({
@@ -104,8 +107,8 @@ const CategoriesSlider = ({
                     const total = slidesPerView + currentSlide;
 
                     return total > categories.length ? total - 1 : total;
-                  })()
-                : categories.length,
+                  })().toFixed(1)
+                : categories.length.toFixed(1),
             ).padStart(2, "0")}
           </span>
 

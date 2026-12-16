@@ -10,10 +10,10 @@ import ProductReviewForm from "./Components/ProductReviewForm";
 import ProductEmptyReviewsState from "./Components/ProductEmptyReviewsState";
 
 // Skeletons
-import ProductReviewsHeaderSkeleton from "./Components/ProductReviewsHeaderSkeleton";
-import ProductReviewsSummarySkeleton from "./Components/ProductReviewsSummarySkeleton";
-import ProductReviewsSkeleton from "./Components/ProductReviewsSkeleton";
-import ProductReviewFormSkeleton from "./Components/ProductReviewFormSkeleton";
+import ProductReviewsHeaderSkeleton from "./Skeletons/ProductReviewsHeaderSkeleton";
+import ProductReviewsSummarySkeleton from "./Skeletons/ProductReviewsSummarySkeleton";
+import ProductReviewsSkeleton from "./Skeletons/ProductReviewsSkeleton";
+import ProductReviewFormSkeleton from "./Skeletons/ProductReviewFormSkeleton";
 
 // Thunks
 import { fetchProduct } from "../../../../features/products/thunks/fetchProduct";
@@ -45,7 +45,7 @@ const EMPTY_RATINGS_DISTRIBUTION = [1, 1.5, 2, 2.5, 3, 3.5, 4, 4.5, 5].map(
 const ProductReviews = ({ product }) => {
   const dispatch = useDispatch();
   const scrollableAreaRef = useRef(null);
-  const { user } = useSelector((state) => state.auth);
+  const { user, isAuthenticated } = useSelector((state) => state.auth);
   const [initialLoading, setInitialLoading] = useState(true);
 
   const [myReview, setMyReview] = useState(null);
@@ -66,7 +66,11 @@ const ProductReviews = ({ product }) => {
 
   // Fetch Current User Review
   useEffect(() => {
-    if (!product?._id || !user?._id) return;
+    if (!product?._id || !user?._id || !isAuthenticated) {
+      // eslint-disable-next-line react-hooks/set-state-in-effect
+      setInitialLoading(false);
+      return;
+    }
 
     let isMounted = true;
 
@@ -93,7 +97,7 @@ const ProductReviews = ({ product }) => {
     return () => {
       isMounted = false;
     };
-  }, [dispatch, product?._id, user?._id]);
+  }, [dispatch, product?._id, user?._id, isAuthenticated]);
 
   // Load More Reviews
   const handleLoadMore = async () => {
@@ -158,7 +162,6 @@ const ProductReviews = ({ product }) => {
       )}
 
       {/* RATINGS SUMMARY */}
-
       {initialLoading ? (
         <ProductReviewsSummarySkeleton />
       ) : (
@@ -210,7 +213,8 @@ const ProductReviews = ({ product }) => {
         </div>
 
         {/* FIXED REVIEW COMPOSER */}
-        {(!myReview || !Object.keys(myReview).length) &&
+        {isAuthenticated &&
+        (!myReview || !Object.keys(myReview).length) &&
         user.role !== "super-admin" &&
         user.role !== "admin" ? (
           <div className="shrink-0 border-t border-border bg-bg-surface p-3 sm:p-4">

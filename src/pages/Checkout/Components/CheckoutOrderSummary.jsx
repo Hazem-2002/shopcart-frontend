@@ -1,5 +1,6 @@
 import React from "react";
 
+// Components
 import OrderSummaryHeader from "./OrderSummaryHeader";
 import CheckoutProductCard from "./CheckoutProductCard";
 import PriceSummary from "./CheckoutPriceSummary";

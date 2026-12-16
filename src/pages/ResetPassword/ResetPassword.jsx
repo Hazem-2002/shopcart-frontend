@@ -1,6 +1,8 @@
 import React, { useState } from "react";
-import { useSelector, useDispatch } from "react-redux";
+import { useDispatch } from "react-redux";
 import { useNavigate } from "react-router-dom";
+
+// Icons
 import {
   ArrowLeft,
   CheckCircle2,
@@ -8,18 +10,19 @@ import {
   ShieldCheck,
   Lock,
 } from "lucide-react";
-import { toast } from "react-toastify";
 
+// Components
 import Password from "../../components/UI/Password";
 import Button from "../../components/UI/Button";
 
-// utils
-import {
-  validatePassword,
-  validateConfirmPassword,
-} from "../../utils/validation/validation.js";
-
+// Thunks
 import { resetPassword } from "../../features/auth/thunks/resetPassword";
+
+// utils
+import { validateResetPasswordForm } from "../../utils/validation/resetPasswordValidation";
+
+// toast
+import { toast } from "react-toastify";
 
 const ResetPassword = () => {
   const dispatch = useDispatch();
@@ -32,27 +35,20 @@ const ResetPassword = () => {
 
   const [errors, setErrors] = useState({ password: "", confirmPassword: "" });
 
-  const { isLoading } = useSelector((state) => state.auth);
+  const [isLoading, setIsLoading] = useState(false);
 
   // Reset Password
   const handleSubmit = async (e) => {
     e.preventDefault();
 
-    const validationErrors = {
-      password: validatePassword(formData.password),
-      confirmPassword: validateConfirmPassword(
-        formData.password,
-        formData.confirmPassword,
-      ),
-    };
+    const { errors: validationErrors, isValid } =
+      validateResetPasswordForm(formData);
 
     setErrors(validationErrors);
 
-    const hasErrors = Object.values(validationErrors).some(
-      (error) => error !== "",
-    );
+    if (!isValid) return;
 
-    if (hasErrors) return;
+    setIsLoading(true);
 
     try {
       await dispatch(resetPassword(formData)).unwrap();
@@ -65,6 +61,8 @@ const ResetPassword = () => {
     } catch (error) {
       console.error("Reset password failed:", error);
       toast.error(error.message || "Failed to reset password");
+    } finally {
+      setIsLoading(false);
     }
   };
 

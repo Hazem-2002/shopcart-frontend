@@ -1,6 +1,9 @@
 import React, { useState } from "react";
 import { useSelector } from "react-redux";
 
+// Icons
+import { RotateCcw, SlidersHorizontal } from "lucide-react";
+
 // components
 import { Collapse } from "@mui/material";
 import Input from "../../../../components/UI/Input";
@@ -8,9 +11,6 @@ import PriceRangeSlider from "../../../../components/UI/Slider";
 import NumericStepper from "../../../../components/UI/NumericStepper";
 import Select from "../../../../components/UI/Select";
 import Button from "../../../../components/UI/Button";
-
-// Icons
-import { RotateCcw, SlidersHorizontal } from "lucide-react";
 
 const FilterPanel = ({
   open,

@@ -6,9 +6,11 @@ import OrdersHeader from "./Components/OrdersHeader";
 import OrderStats from "./Components/OrderStats";
 import OrdersSection from "./Components/OrdersSection";
 import OrderCard from "./Components/OrderCard";
-import OrderCardSkeleton from "./Components/OrderCardSkeleton";
 import OrdersEmptyState from "./Components/OrdersEmptyState";
 import Pagination from "../../components/UI/Pagination";
+
+// Skeletons
+import OrderCardSkeleton from "./Skeletons/OrderCardSkeleton";
 
 // thunks
 import { fetchOrders } from "../../features/order/thunks/fetchOrders";

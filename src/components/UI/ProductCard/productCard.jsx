@@ -1,26 +1,8 @@
-import React, { useRef, useState, useMemo } from "react";
+import React, { useRef, useState } from "react";
 import { useSelector, useDispatch } from "react-redux";
 import { Link } from "react-router-dom";
 
-// Swiper
-import { Swiper, SwiperSlide } from "swiper/react";
-import { Autoplay, Navigation, Pagination, EffectFade } from "swiper/modules";
-
-// Components
-import { toast } from "react-toastify";
-import { IconButton, Rating } from "@mui/material";
-import QuickViewModal from "../QuickViewModal";
-import Button from "../Button";
-
-// Thunks
-import { addToWishlist } from "../../../features/wishlist/thunks/addToWishlist";
-import { deleteFromWishlist } from "../../../features/wishlist/thunks/deleteFromWishlist";
-import { optimisticToggleWishlist } from "../../../features/wishlist/wishlistSlice";
-
-// Utils
-import { queueWishlistRequest } from "../../../features/wishlist/utils/wishlistQueue";
-import { formatPrice } from "../../../utils/formatPrice";
-
+// Icons
 import {
   Heart,
   ShoppingCart,
@@ -30,11 +12,23 @@ import {
   ArrowUpRight,
 } from "lucide-react";
 
-import "swiper/css";
-import "swiper/css/navigation";
-import "swiper/css/pagination";
-import "swiper/css/effect-fade";
-import "./productCardSwiper.css";
+// Components
+import { IconButton, Rating } from "@mui/material";
+import ProductCardSwiper from "./Components/ProductCardSwiper.jsx";
+import QuickViewModal from "../QuickViewModal.jsx";
+import Button from "../Button.jsx";
+
+// Thunks
+import { addToWishlist } from "../../../features/wishlist/thunks/addToWishlist.js";
+import { deleteFromWishlist } from "../../../features/wishlist/thunks/deleteFromWishlist.js";
+import { optimisticToggleWishlist } from "../../../features/wishlist/wishlistSlice.js";
+
+// Utils
+import { queueWishlistRequest } from "../../../features/wishlist/utils/wishlistQueue.js";
+import { formatPrice } from "../../../utils/formatPrice.js";
+
+// toast
+import { toast } from "react-toastify";
 
 const ProductCard = ({ product }) => {
   const dispatch = useDispatch();
@@ -70,19 +64,10 @@ const ProductCard = ({ product }) => {
 
   const isOutOfStock = product.stock <= 0;
 
-  const images = useMemo(
-    () => [
-      ...new Set(
-        [
-          product.productCover?.image_url,
-          ...(product.productImages || []).map((image) => image.image_url),
-        ].filter(Boolean),
-      ),
-    ],
-    [product.productCover?.image_url, product.productImages],
-  );
+  const handleWishlist = async (event) => {
+    event.preventDefault();
+    event.stopPropagation();
 
-  const handleWishlist = async () => {
     if (!isAuthenticated) {
       toast.error("Please login to manage your wishlist.");
       return;
@@ -165,67 +150,11 @@ const ProductCard = ({ product }) => {
         </IconButton>
 
         {/* Swiper */}
-        <Swiper
-          slidesPerView={1}
-          spaceBetween={0}
-          modules={[Navigation, Pagination, EffectFade, Autoplay]}
-          effect="fade"
-          fadeEffect={{
-            crossFade: true,
-          }}
-          speed={500}
-          loop={images.length > 1}
-          autoplay={{
-            delay: 1800,
-            disableOnInteraction: false,
-          }}
-          navigation={images.length > 1}
-          pagination={{
-            clickable: true,
-          }}
-          allowTouchMove
-          grabCursor={false}
-          onSwiper={(swiper) => {
-            swiperRef.current = swiper;
-            swiper.autoplay.stop();
-          }}
-          className="
-            product-swiper !w-full rounded-b-full overflow-hidden border-b border-border
-            
-            [&_.swiper-button-prev]:!invisible
-            [&_.swiper-button-next]:!invisible
-            [&_.swiper-pagination-bullet]:!invisible
-            
-            [&:hover_.swiper-button-prev]:!visible
-            [&:hover_.swiper-button-next]:!visible
-            [&:hover_.swiper-pagination-bullet]:!visible
-          "
-        >
-          {images.map((image, index) => (
-            <SwiperSlide
-              key={`${image}-${index}`}
-              className="items-center justify-center bg-white p-4 !flex !h-52 !w-full relative min-[400px]:!h-56 sm:!h-60 md:!h-64 sm:p-5 md:p-6"
-            >
-              <img
-                src={image}
-                alt={`${product.name} ${index + 1}`}
-                loading="lazy"
-                className="size-full object-contain transition-transform duration-500 ease-out group-hover:scale-110 will-change-transform"
-              />
-
-              <div className="hidden dark:inline-block absolute inset-0 flex items-center justify-center bg-black/15 transition duration-300"></div>
-            </SwiperSlide>
-          ))}
-        </Swiper>
+        <ProductCardSwiper product={product} swiperRef={swiperRef} />
 
         {/* Quick View */}
         <Button
           type="button"
-          component={Link}
-          to={`product/${product._id}`}
-          onClick={(event) => {
-            event.stopPropagation();
-          }}
           variant="outlined"
           className="!absolute !bottom-2.5 !left-1/2 !z-10 !-translate-x-1/2 !translate-y-3 !opacity-0 !backdrop-blur-sm !bg-bg-surface/50 !border-primary/15 whitespace-nowrap !transition !duration-300 hover:!bg-primary hover:!text-white group-hover:!-translate-y-2 group-hover:!opacity-100 min-[400px]:!bottom-3"
           startIcon={<Eye className="!size-3 min-[400px]:!size-[15px]" />}

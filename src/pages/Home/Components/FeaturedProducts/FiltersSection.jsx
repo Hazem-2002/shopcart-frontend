@@ -2,16 +2,6 @@ import React, { useState, useEffect, useMemo, useCallback } from "react";
 import { useSelector, useDispatch } from "react-redux";
 import { Link } from "react-router-dom";
 
-// Thunks
-import { fetchProducts } from "../../../../features/products/thunks/fetchProducts";
-import { fetchProductsPriceRange } from "../../../../features/products/thunks/fetchProductsPriceRange";
-
-// Components
-import Select from "../../../../components/UI/Select";
-import Button from "../../../../components/UI/Button";
-import IconButton from "../../../../components/UI/IconButton";
-import FilterPanel from "./FilterPanel";
-
 // Icons
 import {
   LayoutGrid,
@@ -23,6 +13,16 @@ import {
   Eye,
   Funnel,
 } from "lucide-react";
+
+// Components
+import Select from "../../../../components/UI/Select";
+import Button from "../../../../components/UI/Button";
+import IconButton from "../../../../components/UI/IconButton";
+import FilterPanel from "./FilterPanel";
+
+// Thunks
+import { fetchProducts } from "../../../../features/products/thunks/fetchProducts";
+import { fetchProductsPriceRange } from "../../../../features/products/thunks/fetchProductsPriceRange";
 
 const sortOptions = [
   { value: "-createdAt", label: "Newest" },

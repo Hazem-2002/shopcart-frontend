@@ -1,7 +1,10 @@
 import React from "react";
 import { Link } from "react-router-dom";
+
+// Icons
 import { ShoppingBag, ArrowRight } from "lucide-react";
 
+// Components
 import Button from "../../../components/UI/Button";
 
 const OrdersHeader = ({ ordersCount = 0 }) => {

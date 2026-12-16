@@ -6,8 +6,10 @@ import { useSelector, useDispatch } from "react-redux";
 import CheckoutAddress from "./Components/CheckoutAddress";
 import CheckoutPaymentSection from "./Components/CheckoutPaymentSection";
 import CheckoutOrderSummary from "./Components/CheckoutOrderSummary";
-import CheckoutAddressSkeleton from "./Components/CheckoutAddressSkeleton";
-import CheckoutOrderSummarySkeleton from "./Components/CheckoutOrderSummarySkeleton";
+
+// Skeletons
+import CheckoutAddressSkeleton from "./Skeletons/CheckoutAddressSkeleton";
+import CheckoutOrderSummarySkeleton from "./Skeletons/CheckoutOrderSummarySkeleton";
 
 // thunks
 import { createCheckout } from "../../features/payment/thunks/createCheckout";

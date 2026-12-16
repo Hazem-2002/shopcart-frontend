@@ -1,4 +1,6 @@
 import React from "react";
+
+// Icons
 import { MessageSquare } from "lucide-react";
 
 const ProductReviewsHeader = ({ ratingsQuantity = 0 }) => {

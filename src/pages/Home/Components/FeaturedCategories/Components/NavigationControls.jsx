@@ -1,6 +1,9 @@
 import React from "react";
+
+// Icons
 import { ArrowLeft, ArrowRight } from "lucide-react";
 
+// Components
 import IconButton from "../../../../../components/UI/IconButton";
 
 const NavigationControls = ({ swiper, swiperState }) => {

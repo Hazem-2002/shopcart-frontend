@@ -1,17 +1,22 @@
 import React, { useState } from "react";
 import { useSelector, useDispatch } from "react-redux";
 import { useNavigate, Link } from "react-router-dom";
-import { ArrowLeft, Mail, LockKeyhole } from "lucide-react";
-import { toast } from "react-toastify";
 
+// Icons
+import { ArrowLeft, Mail, LockKeyhole } from "lucide-react";
+
+// Components
 import Input from "../../components/UI/Input";
 import Button from "../../components/UI/Button";
 
 // utils
-import { validateEmail } from "../../utils/validation/validation.js";
+import { validateForgotPasswordForm } from "../../utils/validation/forgotPasswordValidation";
 
 // Thunks
 import { forgotPassword } from "../../features/auth/thunks/forgotPassword";
+
+// Toast
+import { toast } from "react-toastify";
 
 const ForgotPassword = () => {
   const dispatch = useDispatch();
@@ -25,11 +30,11 @@ const ForgotPassword = () => {
     e.preventDefault();
 
     // Validate email
-    const emailValidationError = validateEmail(email);
-    if (emailValidationError) {
-      setEmailError(emailValidationError);
-      return;
-    }
+    const { errors, isValid } = validateForgotPasswordForm({ email });
+
+    setEmailError(errors.email);
+
+    if (!isValid) return;
 
     try {
       await dispatch(forgotPassword(email)).unwrap();
@@ -90,7 +95,6 @@ const ForgotPassword = () => {
               <Input
                 id="email"
                 label="Email Address"
-                type="email"
                 placeholder="Enter your email address"
                 value={email}
                 onChange={(e) => {

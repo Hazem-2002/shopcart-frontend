@@ -4,9 +4,11 @@ import { useSelector, useDispatch } from "react-redux";
 // Components
 import WishlistHeader from "./Components/WishlistHeader";
 import ProductCard from "../../components/UI/ProductCard/productCard";
-import ProductCardSkeleton from "../../components/UI/ProductCard/ProductCardSkeleton";
 import EmptyWishlist from "./Components/EmptyWishlist";
 import Pagination from "../../components/UI/Pagination";
+
+// Skeletons
+import ProductCardSkeleton from "../../components/UI/ProductCard/Skeletons/ProductCardSkeleton";
 
 // Actions
 import { changeWishlistPage } from "../../features/wishlist/wishlistSlice";

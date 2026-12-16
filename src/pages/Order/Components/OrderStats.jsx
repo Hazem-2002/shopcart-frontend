@@ -12,8 +12,8 @@ import {
   ArrowUpRight,
 } from "lucide-react";
 
-// Components
-import OrderStatsSkeleton from "./OrderStatsSkeleton";
+// Skeleton
+import OrderStatsSkeleton from "../Skeletons/OrderStatsSkeleton";
 
 // Utils
 import { queueOrderRequest } from "../../../features/order/utils/orderQueue";

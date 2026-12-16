@@ -3,10 +3,12 @@ import { useSelector } from "react-redux";
 
 // Components
 import FeaturedCategoriesHeader from "./Components/FeaturedCategoriesHeader";
-import NavigationControls from "./Components/Navigation Controls";
+import NavigationControls from "./Components/NavigationControls";
 import CategoriesSlider from "./Components/CategoriesSlider";
-import CategoriesSkeletonSlider from "./Components/CategoriesSkeletonSlider";
 import EmptyState from "./Components/EmptyState";
+
+// Skeletons
+import CategoriesSkeletonSlider from "./Skeletons/CategoriesSkeletonSlider";
 
 const CategoriesSection = () => {
   const [swiper, setSwiper] = useState(null);

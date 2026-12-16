@@ -1,13 +1,13 @@
-import React from "react";
-
-import { useState } from "react";
+import React, { useState } from "react";
 import { useSelector } from "react-redux";
 
 // Components
 import ProductCard from "../../../../components/UI/ProductCard/productCard";
-import ProductCardSkeleton from "../../../../components/UI/ProductCard/ProductCardSkeleton";
-import EmptyProducts from "../../../../components/UI/ProductCard/EmptyProducts";
+import EmptyProducts from "../../../../components/UI/ProductCard/Components/EmptyProducts";
 import FiltersSection from "./FiltersSection";
+
+// Skeletons
+import ProductCardSkeleton from "../../../../components/UI/ProductCard/Skeletons/ProductCardSkeleton";
 
 // Framer Motion
 import { motion } from "framer-motion";

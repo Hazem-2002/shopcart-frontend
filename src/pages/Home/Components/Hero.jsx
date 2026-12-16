@@ -1,6 +1,7 @@
 import React from "react";
 import { useState, useEffect } from "react";
 
+// Swiper
 import { Swiper, SwiperSlide } from "swiper/react";
 import { Autoplay, Navigation, Pagination, Keyboard } from "swiper/modules";
 
@@ -9,8 +10,10 @@ import "swiper/css/navigation";
 import "swiper/css/pagination";
 import "swiper/css/effect-fade";
 
+// Icons
 import { ArrowRight } from "lucide-react";
 
+// Components
 import Button from "../../../components/UI/Button";
 
 const Hero = () => {

@@ -1,5 +1,6 @@
 import React from "react";
 
+// Utils
 import { formatPrice } from "../../../utils/formatPrice";
 
 const CheckoutProductCard = ({ product, quantity = 1, variant = null }) => {

@@ -1,4 +1,6 @@
 import React from "react";
+
+// Icons
 import { X } from "lucide-react";
 
 const ActiveFilter = ({ label, onRemove }) => {

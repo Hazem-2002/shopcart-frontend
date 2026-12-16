@@ -1,5 +1,6 @@
 import React from "react";
 
+// Components
 import BrandsHeader from "./Components/BrandsHeader";
 import BrandsContainer from "./Components/BrandsContainer";
 

@@ -3,8 +3,10 @@ import { useDispatch, useSelector } from "react-redux";
 
 // Components
 import ProductCard from "../../../../components/UI/ProductCard/productCard";
-import ProductCardSkeleton from "../../../../components/UI/ProductCard/ProductCardSkeleton";
-import EmptyProducts from "../../../../components/UI/ProductCard/EmptyProducts";
+import EmptyProducts from "../../../../components/UI/ProductCard/Components/EmptyProducts";
+
+// Skeletons
+import ProductCardSkeleton from "../../../../components/UI/ProductCard/Skeletons/ProductCardSkeleton";
 
 // Framer Motion
 import { motion } from "framer-motion";
@@ -26,8 +28,17 @@ const ShopProducts = ({ gridView }) => {
 
   // Initial Products Fetch
   useEffect(() => {
-    dispatch(fetchProducts());
-  }, [dispatch]);
+    const fetchInitialProducts = async () => {
+      try {
+        await dispatch(fetchProducts()).unwrap();
+      } catch (error) {
+        console.error(error.message || "Failed to fetch products.");
+      }
+    };
+
+    fetchInitialProducts();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   // Current Grid Classes
   const currentGridClass = gridClasses[gridView];

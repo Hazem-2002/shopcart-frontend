@@ -1,10 +1,11 @@
 import React, { useState } from "react";
-import { useDispatch, useSelector } from "react-redux";
-
+import { useDispatch } from "react-redux";
 import { Link, useNavigate } from "react-router-dom";
 
+// Icons
 import { Mail, Lock, ArrowRight } from "lucide-react";
 
+// Components
 import Input from "../../../components/UI/Input";
 import Password from "../../../components/UI/Password";
 import Button from "../../../components/UI/Button";
@@ -16,17 +17,14 @@ import { fetchCart } from "../../../features/cart/thunks/fetchCart";
 import { fetchWishlist } from "../../../features/wishlist/thunks/fetchWishlist.js";
 
 // utils
-import {
-  validateEmail,
-  validatePassword,
-} from "../../../utils/validation/validation.js";
+import { validateLoginForm } from "../../../utils/validation/loginValidation.js";
 
+// Toast
 import { toast } from "react-toastify";
 
 const LoginForm = () => {
   const dispatch = useDispatch();
   const navigate = useNavigate();
-  const { isLoading } = useSelector((store) => store.auth);
   const [formData, setFormData] = useState({
     email: "",
     password: "",
@@ -35,13 +33,16 @@ const LoginForm = () => {
 
   const [errors, setErrors] = useState({ email: "", password: "" });
 
+  const [isLoading, setIsLoading] = useState(false);
+
   const handleSubmit = async (event) => {
     event.preventDefault();
 
-    const validationErrors = {
-      email: validateEmail(formData.email),
-      password: validatePassword(formData.password),
-    };
+    const { errors: validationErrors, isValid } = validateLoginForm(formData);
+
+    setErrors(validationErrors);
+
+    if (!isValid) return;
 
     setErrors(validationErrors);
 
@@ -50,6 +51,8 @@ const LoginForm = () => {
     );
 
     if (hasErrors) return;
+
+    setIsLoading(true);
 
     try {
       await dispatch(
@@ -74,6 +77,8 @@ const LoginForm = () => {
           ? error
           : error?.message || "Something went wrong. Please try again.",
       );
+    } finally {
+      setIsLoading(false);
     }
   };
 

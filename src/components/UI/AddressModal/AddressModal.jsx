@@ -9,7 +9,7 @@ import { Dialog, DialogContent } from "@mui/material";
 import Button from "../Button";
 import IconButton from "../IconButton";
 import AddressCard from "./Components/AddressCard";
-import AddressCardSkeleton from "./Components/AddressCardSkeleton";
+import AddressCardSkeleton from "./Skeletons/AddressCardSkeleton";
 import AddressEmptyState from "./Components/AddressEmptyState";
 import AddressFormModal from "../AddressFormModal/AddressFormModal";
 
