@@ -1,5 +1,6 @@
 import React, { useRef, useState, useMemo } from "react";
 import { useSelector, useDispatch } from "react-redux";
+import { Link } from "react-router-dom";
 
 // Swiper
 import { Swiper, SwiperSlide } from "swiper/react";
@@ -129,7 +130,10 @@ const ProductCard = ({ product }) => {
       onMouseLeave={handleMouseLeave}
     >
       {/* Product Images */}
-      <div className="relative overflow-hidden bg-bg-card will-change-transform">
+      <Link
+        to={`/product/${product._id}`}
+        className="relative overflow-hidden bg-bg-card will-change-transform"
+      >
         {/* Product Badges */}
         <div className="absolute left-2.5 top-2.5 z-10 flex flex-col gap-1.5 sm:left-3 sm:top-3 sm:gap-2">
           {hasDiscount && (
@@ -217,6 +221,8 @@ const ProductCard = ({ product }) => {
         {/* Quick View */}
         <Button
           type="button"
+          component={Link}
+          to={`product/${product._id}`}
           onClick={(event) => {
             event.stopPropagation();
           }}
@@ -226,7 +232,7 @@ const ProductCard = ({ product }) => {
         >
           Quick View
         </Button>
-      </div>
+      </Link>
 
       {/* Product Details */}
       <div className="flex flex-1 flex-col gap-2.5 p-3 min-[400px]:gap-3 min-[400px]:p-3.5 sm:p-4">

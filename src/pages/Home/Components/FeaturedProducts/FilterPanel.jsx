@@ -9,6 +9,7 @@ import NumericStepper from "../../../../components/UI/NumericStepper";
 import Select from "../../../../components/UI/Select";
 import Button from "../../../../components/UI/Button";
 
+// Icons
 import { RotateCcw, SlidersHorizontal } from "lucide-react";
 
 const FilterPanel = ({

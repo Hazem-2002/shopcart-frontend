@@ -294,7 +294,12 @@ const QuickViewModal = ({ open, onClose, product }) => {
 
       const exists = wishlist.some((item) => item._id === product._id);
 
-      dispatch(optimisticToggleWishlist(product._id));
+      dispatch(
+        optimisticToggleWishlist({
+          productId: product._id,
+          product: product,
+        }),
+      );
       optimisticUpdated = true;
 
       if (exists) {
@@ -310,7 +315,12 @@ const QuickViewModal = ({ open, onClose, product }) => {
       console.error("Wishlist update failed:", error);
 
       if (optimisticUpdated) {
-        dispatch(optimisticToggleWishlist(product._id));
+        dispatch(
+          optimisticToggleWishlist({
+            productId: product._id,
+            product: product,
+          }),
+        );
       }
 
       toast.dismiss();

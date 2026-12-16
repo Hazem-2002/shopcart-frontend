@@ -24,6 +24,11 @@ const Input = ({
   helperTextClassName = "",
   startAdornment,
   endAdornment,
+  multiline = false,
+  resize = false,
+  rows = 3,
+  minRows,
+  maxRows,
   ...props
 }) => {
   const hasStartAdornment = startAdornment || search || startIcon;
@@ -53,26 +58,35 @@ const Input = ({
 
       {/* Input */}
       <InputBase
-        type={type}
+        type={multiline ? undefined : type}
         id={id}
         value={value}
         onChange={onChange}
         placeholder={placeholder}
         error={error}
+        multiline={multiline}
+        rows={multiline ? rows : undefined}
+        minRows={multiline ? minRows : undefined}
+        maxRows={multiline ? maxRows : undefined}
+        slotProps={{
+          input: {
+            className: multiline && resize ? "!resize-y" : "",
+          },
+        }}
         {...props}
         className={twMerge(
           `
             !box-border !flex !w-full !min-w-0
-            h-9 sm:h-10
+            ${multiline ? "min-h-20 !py-2.5" : "h-9 sm:h-10"}
 
             !rounded-md
             !border !border-border
             !bg-primary/2 dark:!bg-primary/4
 
             !px-2.5 min-[400px]:!px-3
-            !py-0
+            ${multiline ? "" : "!py-0"}
 
-            !text-xs !leading-5 !text-text-primary
+            !text-xs !leading-5 !text-text-primary 
 
             !transition-all !duration-200
 

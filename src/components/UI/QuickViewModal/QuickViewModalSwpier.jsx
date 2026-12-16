@@ -48,7 +48,9 @@ const QuickViewModalSwpier = ({
 
   const mainSlideChangeHandler = (swiper) => {
     if (!hasVariants || (hasVariants && product.stock <= 0)) {
-      mainSwiper.slideToLoop(mainSwiper.currentIndex);
+      if (!mainSwiper || mainSwiper.destroyed) return;
+
+      mainSwiper.slideToLoop(mainSwiper.realIndex ?? 0);
       return;
     }
 

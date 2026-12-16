@@ -53,6 +53,14 @@ const Orders = () => {
     fetchOrdersData();
   }, [dispatch, selectedOrders]);
 
+  // Scroll to top when Page changes
+  useEffect(() => {
+    window.scrollTo({
+      top: 0,
+      behavior: "smooth",
+    });
+  }, []);
+
   return (
     <main className="section-container min-h-screen bg-bg-primary">
       <div className="mx-auto w-full space-y-6 sm:space-y-8">

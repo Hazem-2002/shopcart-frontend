@@ -58,6 +58,8 @@ const wishlistSlice = createSlice({
       state,
       { payload: { productId, product = null } },
     ) => {
+      console.log(productId);
+      console.log(product);
       state.wishlist = toggleWishlistItem(state.wishlist, productId, product);
 
       state.count = state.wishlist.length;

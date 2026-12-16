@@ -1,31 +1,57 @@
 import React from "react";
 import { Rating } from "@mui/material";
 
-const customRating = ({
+const CustomRating = ({
   ratingsAverage = 0,
   ratingsQuantity = 0,
+  precision = 0.5,
   readOnly = true,
+  size = "small",
+  showAverage = true,
+  showQuantity = true,
+  className = "",
+  value,
+  onChange,
 }) => {
+  const average = Number(value ?? ratingsAverage) || 0;
+  const quantity = Number(ratingsQuantity) || 0;
+
   return (
-    <div className="flex items-center gap-2">
+    <div
+      className={`flex min-w-0 flex-wrap items-center gap-x-1.5 gap-y-1 sm:gap-x-2 ${className}`}
+    >
+      {/* STARS */}
       <Rating
-        value={Number(ratingsAverage) || 0}
-        size="small"
-        precision={0.5}
+        value={average}
+        precision={precision}
         readOnly={readOnly}
-        className="[&_.MuiRating-iconEmpty]:!text-secondary"
+        onChange={onChange}
+        size={size}
+        className="
+          max-w-full
+          [&_.MuiRating-icon]:text-[16px]
+          min-[375px]:[&_.MuiRating-icon]:text-[18px]
+          sm:[&_.MuiRating-icon]:text-[20px]
+          [&_.MuiRating-iconEmpty]:!text-secondary
+        "
         getLabelText={(value) => `${value} Star${value !== 1 ? "s" : ""}`}
       />
 
-      <span className="shrink-0 text-xs font-semibold text-text-primary">
-        {(Number(ratingsAverage) || 0).toFixed(1)}
-      </span>
+      {/* AVERAGE */}
+      {showAverage && (
+        <span className="shrink-0 text-[9px] font-semibold leading-none tabular-nums text-text-primary min-[375px]:text-[10px] sm:text-xs">
+          {average.toFixed(1)}
+        </span>
+      )}
 
-      <span className="shrink-0 text-xs text-text-secondary">
-        ({ratingsQuantity || 0})
-      </span>
+      {/* QUANTITY */}
+      {showQuantity && (
+        <span className="shrink-0 text-[9px] leading-none tabular-nums text-text-secondary min-[375px]:text-[10px] sm:text-xs">
+          ({quantity})
+        </span>
+      )}
     </div>
   );
 };
 
-export default React.memo(customRating);
+export default React.memo(CustomRating);

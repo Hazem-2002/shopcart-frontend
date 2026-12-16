@@ -64,7 +64,7 @@ const NavbarAuth = () => {
     {
       label: "My Orders",
       icon: Package,
-      path: "/my-orders",
+      path: "/orders",
     },
     {
       label: "Wishlist",
@@ -122,7 +122,7 @@ const NavbarAuth = () => {
 
           {/* Dropdown */}
           {isOpen && (
-            <div className="absolute right-0 top-full z-50 mt-1.5 w-[250px] overflow-hidden rounded-xl border border-border bg-bg-surface shadow-xl shadow-black/10 animate-in fade-in slide-in-from-top-2 duration-200">
+            <div className="absolute right-0 top-full z-50 mt-1.5 w-[250px] overflow-hidden rounded-xl border border-border bg-bg-surface shadow animate-in fade-in slide-in-from-top-2 duration-200">
               {/* User Info */}
               <div className="border-b border-border px-4 py-3">
                 <p className="truncate text-sm max-lg:text-[13px] font-semibold text-text-primary">
@@ -172,7 +172,7 @@ const NavbarAuth = () => {
                       aria-pressed={mode === "light"}
                       className={`rounded-md p-1.5 transition-all duration-200 cursor-pointer ${
                         mode === "light"
-                          ? "bg-bg-surface text-primary shadow-sm"
+                          ? "bg-bg-surface text-primary shadow border border-border"
                           : "text-secondary hover:text-text-primary"
                       }`}
                     >
@@ -186,7 +186,7 @@ const NavbarAuth = () => {
                       aria-pressed={mode === "dark"}
                       className={`rounded-md p-1.5 transition duration-200 cursor-pointer ${
                         mode === "dark"
-                          ? "bg-bg-surface text-primary shadow-sm"
+                          ? "bg-bg-surface text-primary shadow border border-border"
                           : "text-secondary hover:text-text-primary"
                       }`}
                     >

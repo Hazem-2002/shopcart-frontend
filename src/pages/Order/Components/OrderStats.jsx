@@ -39,7 +39,8 @@ const OrderStats = () => {
     };
 
     fetchOrdersStatsData();
-  }, [dispatch]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   const stats = [
     {
