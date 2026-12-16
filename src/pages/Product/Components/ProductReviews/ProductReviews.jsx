@@ -210,7 +210,9 @@ const ProductReviews = ({ product }) => {
         </div>
 
         {/* FIXED REVIEW COMPOSER */}
-        {!myReview || !Object.keys(myReview).length ? (
+        {(!myReview || !Object.keys(myReview).length) &&
+        user.role !== "super-admin" &&
+        user.role !== "admin" ? (
           <div className="shrink-0 border-t border-border bg-bg-surface p-3 sm:p-4">
             {initialLoading ? (
               <ProductReviewFormSkeleton />
