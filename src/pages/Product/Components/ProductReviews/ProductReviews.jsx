@@ -180,7 +180,8 @@ const ProductReviews = ({ product }) => {
           className="min-h-0 flex-1 overflow-y-auto p-3 sm:p-4"
         >
           {/* INITIAL LOADING */}
-          {isLoading && !createReviewLoading && reviews.length === 0 ? (
+          {(isLoading && !createReviewLoading && reviews.length === 0) ||
+          initialLoading ? (
             <ProductReviewsSkeleton count={3} />
           ) : reviews.length > 0 ? (
             <>

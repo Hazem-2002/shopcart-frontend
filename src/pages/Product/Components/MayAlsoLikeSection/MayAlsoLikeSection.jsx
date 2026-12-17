@@ -29,6 +29,26 @@ const MayAlsoLikeSection = ({ product }) => {
   const limit = 9;
 
   useEffect(() => {
+    if (!loading) {
+      // eslint-disable-next-line react-hooks/set-state-in-effect
+      setLoading(true);
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [product?._id]);
+
+  useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    setSwiperState({
+      currentSlide: 1,
+      totalSlides: 1,
+      isBeginning: true,
+      isEnd: false,
+    });
+
+    swiper?.slideTo(0);
+  }, [product?._id, swiper]);
+
+  useEffect(() => {
     if (!product || !product._id) return;
 
     const fetchRelatedProductsData = async () => {
