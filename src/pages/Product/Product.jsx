@@ -85,15 +85,19 @@ const Product = () => {
       top: 0,
       behavior: "smooth",
     });
-  }, []);
+  }, [id]);
 
   // Fetch Product if not already in the store
   useEffect(() => {
-    if (product || !id) {
+    if (!id) return;
+
+    if (product) {
       // eslint-disable-next-line react-hooks/set-state-in-effect
       setIsLoading(false);
       return;
     }
+
+    setIsLoading(true);
 
     const fetchProductData = async () => {
       try {

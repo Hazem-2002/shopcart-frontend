@@ -115,12 +115,14 @@ const ProductCard = ({ product }) => {
       onMouseLeave={handleMouseLeave}
     >
       {/* Product Images */}
-      <Link
-        to={`/product/${product._id}`}
-        className="relative overflow-hidden bg-bg-card will-change-transform"
-      >
+      <div className="relative overflow-hidden bg-bg-card">
+        {/* Swiper */}
+        <Link to={`/product/${product._id}`} className="block">
+          <ProductCardSwiper product={product} swiperRef={swiperRef} />
+        </Link>
+
         {/* Product Badges */}
-        <div className="absolute left-2.5 top-2.5 z-10 flex flex-col gap-1.5 sm:left-3 sm:top-3 sm:gap-2">
+        <div className="absolute left-2.5 top-2.5 z-20 flex flex-col gap-1.5 will-change-transform sm:left-3 sm:top-3 sm:gap-2">
           {hasDiscount && (
             <span className="w-fit rounded-md bg-red-500 px-2 py-1 text-[10px] font-bold text-white shadow-sm sm:px-2.5 sm:text-xs">
               -{discountPercentage}%
@@ -141,7 +143,11 @@ const ProductCard = ({ product }) => {
           aria-label="Toggle wishlist"
           disabled={isLoading}
           onClick={handleWishlist}
-          className={`!absolute !right-2.5 !top-2.5 !z-10 !flex !size-8 !items-center !justify-center !rounded-full !bg-bg-surface !shadow-sm !transition hover:!scale-110 will-change-transform min-[400px]:!size-9 sm:!right-3 sm:!top-3 ${isFavorite ? "!text-danger" : "!text-text-secondary hover:!text-danger"}`}
+          className={`!absolute !right-2.5 !top-2.5 !z-20 !flex !size-8 !shrink-0 !items-center !justify-center !rounded-full !bg-bg-surface !shadow-sm !transition hover:!scale-110 min-[400px]:!size-9 sm:!right-3 sm:!top-3 ${
+            isFavorite
+              ? "!text-danger"
+              : "!text-text-secondary hover:!text-danger"
+          }`}
         >
           <Heart
             className="!size-4 min-[400px]:!size-[18px]"
@@ -149,19 +155,18 @@ const ProductCard = ({ product }) => {
           />
         </IconButton>
 
-        {/* Swiper */}
-        <ProductCardSwiper product={product} swiperRef={swiperRef} />
-
         {/* Quick View */}
         <Button
           type="button"
+          component={Link}
+          to={`/product/${product._id}`}
           variant="outlined"
-          className="!absolute !bottom-2.5 !left-1/2 !z-10 !-translate-x-1/2 !translate-y-3 !opacity-0 !backdrop-blur-sm !bg-bg-surface/50 !border-primary/15 whitespace-nowrap !transition !duration-300 hover:!bg-primary hover:!text-white group-hover:!-translate-y-2 group-hover:!opacity-100 min-[400px]:!bottom-3"
+          className="!absolute !bottom-2.5 !left-1/2 !z-20 !-translate-x-1/2 !translate-y-3 !whitespace-nowrap !border-primary/15 !bg-bg-surface/50 !opacity-0 !backdrop-blur-sm !transition !duration-300 group-hover:!-translate-y-3 group-hover:!opacity-100 hover:!bg-primary hover:!text-white min-[400px]:!bottom-3"
           startIcon={<Eye className="!size-3 min-[400px]:!size-[15px]" />}
         >
           Quick View
         </Button>
-      </Link>
+      </div>
 
       {/* Product Details */}
       <div className="flex flex-1 flex-col gap-2.5 p-3 min-[400px]:gap-3 min-[400px]:p-3.5 sm:p-4">

@@ -75,14 +75,6 @@ const QuickViewModal = ({ open, onClose, product }) => {
     size: availableVariant?.size || "",
   });
 
-  // Scroll to top when Page changes
-  useEffect(() => {
-    window.scrollTo({
-      top: 0,
-      behavior: "smooth",
-    });
-  }, []);
-
   // Update Swiper when availableVariant changes
   useEffect(() => {
     if (!availableVariant || !mainSwiper) return;

@@ -62,16 +62,16 @@ const ProductCardSwiper = ({ product, swiperRef }) => {
       {images.map((image, index) => (
         <SwiperSlide
           key={`${image}-${index}`}
-          className="items-center justify-center bg-white p-4 !flex !h-52 !w-full relative min-[400px]:!h-56 sm:!h-60 md:!h-64 sm:p-5 md:p-6"
+          className="relative z-0 !flex !h-52 !w-full items-center justify-center bg-white p-4 min-[400px]:!h-56 sm:!h-60 sm:p-5 md:!h-64 md:p-6"
         >
           <img
             src={image}
             alt={`${product.name} ${index + 1}`}
             loading="lazy"
-            className="size-full object-contain transition-transform duration-500 ease-out group-hover:scale-110 will-change-transform"
+            className="size-full object-contain transition-transform duration-350 ease-out group-hover:scale-110"
           />
 
-          <div className="hidden dark:inline-block absolute inset-0 flex items-center justify-center bg-black/15 transition duration-300"></div>
+          <div className="pointer-events-none absolute inset-0 z-10 hidden bg-black/15 dark:block" />
         </SwiperSlide>
       ))}
     </Swiper>
