@@ -143,7 +143,7 @@ const ProductCard = ({ product }) => {
           aria-label="Toggle wishlist"
           disabled={isLoading}
           onClick={handleWishlist}
-          className={`!absolute !right-2.5 !top-2.5 !z-20 !flex !size-8 !shrink-0 !items-center !justify-center !rounded-full !bg-bg-surface !shadow-sm !transition hover:!scale-110 min-[400px]:!size-9 sm:!right-3 sm:!top-3 ${
+          className={`!absolute !right-2.5 !top-2.5 !z-20 !flex !size-8 !shrink-0 !will-change-transform !items-center !justify-center !rounded-full !bg-bg-surface !shadow-sm !transition hover:!scale-110 min-[400px]:!size-9 sm:!right-3 sm:!top-3 ${
             isFavorite
               ? "!text-danger"
               : "!text-text-secondary hover:!text-danger"
