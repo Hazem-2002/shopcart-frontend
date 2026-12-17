@@ -28,6 +28,8 @@ const ProductsSlider = ({
 
   const sliderProducts = loading ? Array.from({ length: limit }) : products;
 
+  const hasMultipleProducts = sliderProducts.length > 1;
+
   return (
     <div className="overflow-hidden">
       <Swiper
@@ -46,12 +48,12 @@ const ProductsSlider = ({
         watchOverflow
         breakpoints={{
           360: {
-            slidesPerView: products.length > 1 ? 1.2 : 1,
-            spaceBetween: products.length > 1 ? 12 : 0,
+            slidesPerView: hasMultipleProducts ? 1.2 : 1,
+            spaceBetween: hasMultipleProducts ? 12 : 0,
           },
           400: {
-            slidesPerView: products.length > 1 ? 1.4 : 1,
-            spaceBetween: products.length > 1 ? 14 : 0,
+            slidesPerView: hasMultipleProducts ? 1.4 : 1,
+            spaceBetween: hasMultipleProducts ? 14 : 0,
           },
           480: {
             slidesPerView: 1.6,
