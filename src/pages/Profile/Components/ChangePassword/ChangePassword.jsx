@@ -45,11 +45,15 @@ const ChangePassword = () => {
       {/* Form */}
       <Collapse
         in={contentOpen}
-        timeout={300}
+        timeout={350}
+        easing={{
+          enter: "cubic-bezier(0.22, 1, 0.36, 1)",
+          exit: "cubic-bezier(0.4, 0, 0.2, 1)",
+        }}
         onEntered={handleCollapseEntered}
         onExited={handleCollapseExited}
       >
-        <div className="border-t border-border p-3 min-[375px]:p-4 sm:p-6 will-change-[height]">
+        <div className="border-t border-border p-3 min-[375px]:p-4 sm:p-6">
           <ChangePasswordForm onCancel={handleCancel} />
         </div>
       </Collapse>

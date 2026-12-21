@@ -60,6 +60,10 @@ const ChangePasswordForm = ({ onCancel }) => {
     setIsTransitioning(false);
   };
 
+  const handleCollapseEntered = () => {
+    setIsTransitioning(false);
+  };
+
   return (
     <div className="flex flex-col">
       {/* Step Indicator */}
@@ -79,7 +83,7 @@ const ChangePasswordForm = ({ onCancel }) => {
                   isCompleted
                     ? "border-primary bg-primary text-white"
                     : isActive
-                      ? "border-primary bg-primary text-white shadow shadow-primary/20"
+                      ? "border-primary bg-primary text-white shadow"
                       : "border-border bg-bg-main text-text-muted"
                 }`}
               >
@@ -112,10 +116,15 @@ const ChangePasswordForm = ({ onCancel }) => {
       <div className="pt-5 sm:pt-6">
         <Collapse
           in={contentOpen}
-          timeout={250}
+          timeout={300}
+          easing={{
+            enter: "cubic-bezier(0.22, 1, 0.36, 1)",
+            exit: "cubic-bezier(0.4, 0, 0.2, 1)",
+          }}
           onExited={handleCollapseExited}
+          onEntered={handleCollapseEntered}
         >
-          <div className="pt-1 will-change-[height]">
+          <div className="pt-1">
             <StepComponent handleStepTransition={handleStepTransition} />
           </div>
         </Collapse>

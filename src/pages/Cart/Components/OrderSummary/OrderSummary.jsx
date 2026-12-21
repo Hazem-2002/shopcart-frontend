@@ -219,7 +219,14 @@ const OrderSummary = () => {
           )}
         </button>
 
-        <Collapse in={couponOpen} timeout={250}>
+        <Collapse
+          in={couponOpen}
+          timeout={300}
+          easing={{
+            enter: "cubic-bezier(0.22, 1, 0.36, 1)",
+            exit: "cubic-bezier(0.4, 0, 0.2, 1)",
+          }}
+        >
           <div className="mb-3 space-y-2.5">
             {hasCoupon ? (
               <div className="flex items-center justify-between gap-2 rounded-lg border border-emerald-500/20 bg-emerald-500/5 p-2 min-[375px]:p-2.5 sm:gap-3 sm:p-3">

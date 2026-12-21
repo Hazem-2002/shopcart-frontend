@@ -52,7 +52,14 @@ const FilterPanel = ({
   };
 
   return (
-    <Collapse in={open}>
+    <Collapse
+      in={open}
+      timeout={300}
+      easing={{
+        enter: "cubic-bezier(0.22, 1, 0.36, 1)",
+        exit: "cubic-bezier(0.4, 0, 0.2, 1)",
+      }}
+    >
       <form className="mt-5 sm:mt-6 px-3 py-5 sm:p-5 border border-border rounded-lg">
         <div className="grid grid-cols-1 md:grid-cols-2 gap-x-5 lg:gap-x-8 gap-y-5 sm:gap-y-6 items-start">
           {/* Search */}

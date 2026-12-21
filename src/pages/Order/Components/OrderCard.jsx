@@ -245,8 +245,16 @@ const OrderCard = ({ order }) => {
         </div>
 
         {/* ADDITIONAL PRODUCTS */}
-        <Collapse in={showAllProducts} timeout={200} className="!w-full">
-          <div className="flex flex-col gap-4.5 px-1 py-1 sm:gap-5 will-change-[height]">
+        <Collapse
+          in={showAllProducts}
+          timeout={250}
+          easing={{
+            enter: "cubic-bezier(0.22, 1, 0.36, 1)",
+            exit: "cubic-bezier(0.4, 0, 0.2, 1)",
+          }}
+          className="!w-full"
+        >
+          <div className="flex flex-col gap-4.5 px-1 py-1 sm:gap-5">
             {additionalItems.map(renderProduct)}
           </div>
         </Collapse>
