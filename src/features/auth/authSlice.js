@@ -6,6 +6,7 @@ import { forgotPassword } from "./thunks/forgotPassword";
 import { verifyResetOTP } from "./thunks/verifyResetOTP";
 import { resetPassword } from "./thunks/resetPassword";
 import { fetchCurrentUser } from "./thunks/fetchCurrentUser";
+import { updateCurrentUser } from "./thunks/updateCurrentUser";
 import { logout } from "./thunks/logout";
 
 const initialState = {
@@ -24,6 +25,14 @@ const authSlice = createSlice({
   reducers: {
     setAccessToken: (state, accessToken) => {
       state.accessToken = accessToken;
+    },
+
+    logoutUser: (state) => {
+      state.user = null;
+      state.isAuthenticated = false;
+      state.accessToken = null;
+      state.CSRFToken = null;
+      localStorage.clear();
     },
   },
   extraReducers: (builder) => {
@@ -100,8 +109,7 @@ const authSlice = createSlice({
         state.user = null;
         state.accessToken = null;
         state.CSRFToken = null;
-        localStorage.removeItem("accessToken");
-        localStorage.removeItem("CSRFToken");
+        localStorage.clear();
       })
       .addCase(logout.rejected, (state, action) => {
         state.isLoading = false;
@@ -115,10 +123,12 @@ const authSlice = createSlice({
         state.success = false;
         state.error = null;
       })
-      .addCase(verifyEmail.fulfilled, (state) => {
+      .addCase(verifyEmail.fulfilled, (state, action) => {
         state.isLoading = false;
         state.success = true;
         state.error = null;
+
+        state.user = !state.user ? state.user : action.payload.data.user;
       })
       .addCase(verifyEmail.rejected, (state, action) => {
         state.isLoading = false;
@@ -175,9 +185,14 @@ const authSlice = createSlice({
         state.isLoading = false;
         state.success = false;
         state.error = action.payload;
+      })
+
+      // Update Current User
+      .addCase(updateCurrentUser.fulfilled, (state, action) => {
+        state.user = action.payload.data.user;
       });
   },
 });
 
-export const { setAccessToken } = authSlice.actions;
+export const { setAccessToken, logoutUser } = authSlice.actions;
 export default authSlice.reducer;

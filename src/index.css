@@ -40,6 +40,19 @@
   --accent: #0891b2;
 
   /* ===========================================
+      PROFILE COVER
+  =========================================== */
+
+  --cover-bg: #073b3b;
+  --cover-gradient-start: #0b292f;
+  --cover-gradient-middle: #0d514c;
+  --cover-gradient-end: #07505a;
+
+  --cover-cyan: #22d3ee;
+  --cover-teal: #5eead4;
+  --cover-logo-border: #0d494b;
+
+  /* ===========================================
       TEXT
   =========================================== */
 
@@ -251,6 +264,19 @@
 
   --color-secondary: var(--secondary);
   --color-accent: var(--accent);
+
+  /* ===========================================
+      PROFILE COVER
+  =========================================== */
+
+  --color-cover-bg: var(--cover-bg);
+  --color-cover-gradient-start: var(--cover-gradient-start);
+  --color-cover-gradient-middle: var(--cover-gradient-middle);
+  --color-cover-gradient-end: var(--cover-gradient-end);
+
+  --color-cover-cyan: var(--cover-cyan);
+  --color-cover-teal: var(--cover-teal);
+  --color-cover-logo-border: var(--cover-logo-border);
 
   /* ===========================================
       TEXT

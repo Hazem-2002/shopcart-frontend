@@ -27,6 +27,8 @@ const addressSlice = createSlice({
         (address) => address._id === selectedAddressId,
       );
       state.selectedAddress = selectedAddress;
+
+      localStorage.setItem("selectedAddress", selectedAddressId);
     },
 
     optimisticRemoveAddress: (state, action) => {
@@ -74,7 +76,12 @@ const addressSlice = createSlice({
         state.defaultAddress =
           action.payload.data.addresses.find((address) => address.isDefault) ||
           null;
-        state.selectedAddress = state.defaultAddress;
+        state.selectedAddress = localStorage.getItem("selectedAddress")
+          ? state.addresses.find(
+              (address) =>
+                address._id === localStorage.getItem("selectedAddress"),
+            )
+          : state.defaultAddress;
       })
       .addCase(fetchAddresses.rejected, (state, action) => {
         state.isLoading = false;
@@ -84,7 +91,7 @@ const addressSlice = createSlice({
 
       // Add Address
       .addCase(addAddress.fulfilled, (state, action) => {
-        state.addresses = action.payload.data.addresses;
+        state.addresses = [...action.payload.data.addresses].reverse();
         state.defaultAddress =
           action.payload.data.addresses.find((address) => address.isDefault) ||
           null;

@@ -60,7 +60,7 @@ const Footer = () => {
   ];
 
   return (
-    <footer className="relative mt-16 overflow-hidden border-t border-border bg-bg-surface">
+    <footer className="relative overflow-hidden border-t border-border bg-bg-surface">
       {/* Newsletter */}
       <div className="section-container relative border-b border-border">
         <div className="flex flex-col gap-7 lg:flex-row lg:items-center lg:justify-between lg:gap-10">

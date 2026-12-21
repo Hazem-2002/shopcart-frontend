@@ -11,7 +11,7 @@ import Button from "../../components/UI/Button";
 
 // Thunks
 import { verifyEmail } from "../../features/auth/thunks/verifyEmail";
-import { resendVerificationEmail } from "../../features/auth/thunks/resendVerificationEmail";
+import { sendVerificationEmail } from "../../features/auth/thunks/sendVerificationEmail";
 
 // Toast
 import { toast } from "react-toastify";
@@ -42,11 +42,12 @@ const EmailVerification = () => {
     setTimeLeft(30);
 
     try {
-      await dispatch(resendVerificationEmail()).unwrap();
+      await dispatch(sendVerificationEmail()).unwrap();
     } catch (error) {
-      setOtp(Array(6).fill(""));
       console.error("Resend verification email failed:", error);
       toast.error(error.message || "Failed to resend verification email");
+    } finally {
+      setOtp(Array(6).fill(""));
     }
   };
 
@@ -64,10 +65,11 @@ const EmailVerification = () => {
         navigate("/login", { replace: true });
       }, 1000);
     } catch (error) {
-      setOtp(Array(6).fill(""));
       setTimeLeft(0);
       console.error("Email verification failed:", error);
       toast.error(error.message || "Email verification failed");
+    } finally {
+      setOtp(Array(6).fill(""));
     }
   };
 

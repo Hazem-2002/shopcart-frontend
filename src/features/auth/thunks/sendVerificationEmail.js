@@ -1,11 +1,11 @@
 import { createAsyncThunk } from "@reduxjs/toolkit";
-import { resendVerificationEmailRequest } from "../../../api/auth/auth";
+import { sendVerificationEmailRequest } from "../../../api/auth/auth";
 
-export const resendVerificationEmail = createAsyncThunk(
+export const sendVerificationEmail = createAsyncThunk(
   "auth/resendVerificationEmail",
-  async (_, { rejectWithValue }) => {
+  async (email, { rejectWithValue }) => {
     try {
-      return await resendVerificationEmailRequest();
+      return await sendVerificationEmailRequest(email);
     } catch (error) {
       return rejectWithValue(
         error.response?.data || {

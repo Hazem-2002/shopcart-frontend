@@ -13,6 +13,7 @@ const AuthInitializer = lazy(
 const Layout = lazy(() => import("./layout/Layout.jsx"));
 const Login = lazy(() => import("./pages/Login/Login.jsx"));
 const Register = lazy(() => import("./pages/Register/Register.jsx"));
+const Profile = lazy(() => import("./pages/Profile/Profile.jsx"));
 const Home = lazy(() => import("./pages/Home/Home.jsx"));
 const Shop = lazy(() => import("./pages/Shop/Shop.jsx"));
 const Product = lazy(() => import("./pages/Product/Product.jsx"));
@@ -78,7 +79,7 @@ const App = () => {
                 <Route path="wishlist" element={<Wishlist />} />
                 <Route path="checkout" element={<Checkout />} />
                 <Route path="orders" element={<Order />} />
-                <Route path="profile" element={<></>} />
+                <Route path="profile" element={<Profile />} />
               </Route>
 
               {/* Payment Pages */}

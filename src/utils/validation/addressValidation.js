@@ -57,7 +57,7 @@ export const validateLastName = (lastName) => {
 ================================ */
 
 export const validateAddressEmail = (email) => {
-  if (!email?.trim()) return "";
+  if (!email?.trim()) return "Email is required";
 
   const value = email.trim();
 
@@ -159,11 +159,11 @@ export const validateBuilding = (building) => {
 };
 
 /* ================================
-   Apartment Validation (Optional)
+   Apartment Validation
 ================================ */
 
 export const validateApartment = (apartment) => {
-  if (!apartment?.trim()) return "";
+  if (!apartment?.trim()) return "Apartment is required";
 
   if (apartment.trim().length > 30) {
     return "Apartment cannot exceed 30 characters";
@@ -173,11 +173,11 @@ export const validateApartment = (apartment) => {
 };
 
 /* ================================
-   Floor Validation (Optional)
+   Floor Validation
 ================================ */
 
 export const validateFloor = (floor) => {
-  if (!floor?.trim()) return "";
+  if (!floor?.trim()) return "Floor is required";
 
   if (floor.trim().length > 20) {
     return "Floor cannot exceed 20 characters";
@@ -187,11 +187,11 @@ export const validateFloor = (floor) => {
 };
 
 /* ================================
-   Postal Code Validation (Optional)
+   Postal Code Validation
 ================================ */
 
 export const validatePostalCode = (postalCode) => {
-  if (!postalCode?.trim()) return "";
+  if (!postalCode?.trim()) return "Postal code is required";
 
   const value = postalCode.trim();
 

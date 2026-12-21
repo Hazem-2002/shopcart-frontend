@@ -21,8 +21,8 @@ export const registerRequest = (userData) =>
 export const resendResetOTPRequest = () =>
   api.post("/auth/password/forgot/resend", {});
 
-export const resendVerificationEmailRequest = () =>
-  api.post("/auth/resend-verification-email", {});
+export const sendVerificationEmailRequest = (email) =>
+  api.post("/auth/resend-verification-email", { email });
 
 export const resetPasswordRequest = ({ password, confirmPassword }) =>
   api.post("/auth/password/reset", {

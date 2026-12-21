@@ -18,7 +18,6 @@ import AuthLoader from "../UI/AuthLoader/AuthLoader";
 // utils
 import { queueCartRequest } from "../../features/cart/utils/cartQueue.js";
 import { queueWishlistRequest } from "../../features/wishlist/utils/wishlistQueue.js";
-import { queueAddressRequest } from "../../features/addresses/utils/addressQueue.js";
 
 export default function AuthInitializer() {
   const dispatch = useDispatch();
@@ -30,7 +29,7 @@ export default function AuthInitializer() {
   useEffect(() => {
     const initialize = async () => {
       try {
-        await Promise.allSettled([
+        Promise.allSettled([
           dispatch(fetchCategories({ limit: 50 })).unwrap(),
           dispatch(
             fetchSubcategories({ limit: 50, sort: "createdAt" }),
@@ -45,7 +44,7 @@ export default function AuthInitializer() {
           await dispatch(fetchCurrentUser()).unwrap();
         }
 
-        await queueAddressRequest(() => dispatch(fetchAddresses()).unwrap());
+        await dispatch(fetchAddresses()).unwrap();
 
         // Fetch cart and wishlist in background
         Promise.allSettled([

@@ -10,27 +10,30 @@ const CheckoutPaymentSection = ({ clientSecret }) => {
   return (
     <div className="w-full min-w-0 overflow-hidden rounded-2xl border border-border bg-bg-card shadow">
       {/* Header */}
-      <div className="flex items-center gap-2.5 border-b border-border bg-bg-surface px-3.5 py-3 min-[375px]:gap-3 min-[375px]:px-4 min-[400px]:py-3.5 sm:gap-3.5 sm:px-6 sm:py-4">
-        <div className="flex size-7 shrink-0 items-center justify-center rounded-md bg-primary/10 text-primary min-[375px]:size-8 min-[400px]:rounded-lg sm:size-9">
+      <div className="flex items-center gap-2.5 border-b border-border bg-bg-surface px-3 py-3 min-[375px]:gap-3 min-[375px]:px-3.5 sm:gap-3.5 sm:px-5 sm:py-3.5">
+        {/* Icon */}
+        <div className="flex size-8 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-primary min-[375px]:size-9 sm:size-10">
           <CreditCard
-            className="size-3.5 min-[375px]:size-4 sm:size-[18px]"
+            className="size-4 min-[375px]:size-[17px] sm:size-[18px]"
             strokeWidth={1.8}
           />
         </div>
 
+        {/* Text */}
         <div className="min-w-0 flex-1">
-          <h2 className="text-[12px] font-semibold leading-4 text-text-primary min-[375px]:text-[13px] min-[400px]:text-sm sm:text-base">
+          <h2 className="text-xs font-semibold leading-5 text-text-primary min-[375px]:text-[13px] sm:text-sm">
             Payment Details
           </h2>
 
-          <p className="mt-0.5 text-[9px] leading-3.5 text-text-secondary min-[375px]:text-[10px] min-[400px]:text-[11px] sm:text-xs">
+          <p className="mt-0.5 text-[10px] leading-4 text-text-secondary min-[375px]:text-[11px] sm:text-xs">
             Secure and encrypted payment
           </p>
         </div>
 
-        <div className="flex shrink-0 items-center gap-1 rounded-full bg-emerald-500/10 px-1.5 py-1 text-[8px] font-medium text-emerald-600 min-[375px]:gap-1.5 min-[375px]:px-2 min-[375px]:text-[9px] sm:text-[10px] dark:text-emerald-400">
+        {/* Secure Badge */}
+        <div className="flex shrink-0 items-center gap-1 rounded-full bg-emerald-500/10 px-1.5 py-1 text-[9px] font-medium text-emerald-600 min-[375px]:gap-1.5 min-[375px]:px-2 min-[375px]:text-[10px] sm:text-[11px] dark:text-emerald-400">
           <ShieldCheck
-            className="size-2.5 min-[375px]:size-3 sm:size-3.5"
+            className="size-3 min-[375px]:size-3.5"
             strokeWidth={2}
           />
           Secure

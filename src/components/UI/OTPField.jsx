@@ -1,4 +1,4 @@
-import React, { useRef } from "react";
+import React, { useRef, useEffect } from "react";
 import { InputBase } from "@mui/material";
 
 const OTPField = ({
@@ -11,6 +11,14 @@ const OTPField = ({
 }) => {
   const inputRefs = useRef([]);
   const length = otp.length;
+
+  useEffect(() => {
+    const isOtpEmpty = otp.every((digit) => !digit);
+
+    if (isOtpEmpty) {
+      inputRefs.current[0]?.focus();
+    }
+  }, [otp]);
 
   // Handle Input Change
   const handleChange = (index, e) => {
@@ -78,6 +86,7 @@ const OTPField = ({
           <InputBase
             key={index}
             value={digit}
+            autoFocus={index === 0 ? true : false}
             inputRef={(el) => (inputRefs.current[index] = el)}
             onChange={(e) => handleChange(index, e)}
             onKeyDown={(e) => handleKeyDown(index, e)}

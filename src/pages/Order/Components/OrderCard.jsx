@@ -245,15 +245,8 @@ const OrderCard = ({ order }) => {
         </div>
 
         {/* ADDITIONAL PRODUCTS */}
-        <Collapse
-          in={showAllProducts}
-          timeout={300}
-          easing="linear"
-          mountOnEnter
-          unmountOnExit
-          className="!w-full"
-        >
-          <div className="flex flex-col gap-4.5 px-1 py-1 sm:gap-5">
+        <Collapse in={showAllProducts} timeout={200} className="!w-full">
+          <div className="flex flex-col gap-4.5 px-1 py-1 sm:gap-5 will-change-[height]">
             {additionalItems.map(renderProduct)}
           </div>
         </Collapse>

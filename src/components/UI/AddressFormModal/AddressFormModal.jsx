@@ -229,9 +229,9 @@ const AddressFormModal = ({
     event.preventDefault();
     const { isValid, errors } = validateAddressForm(formData);
 
-    if (!isValid) {
-      setErrors(errors);
-    }
+    setErrors(errors);
+
+    if (!isValid) return;
 
     try {
       setLoading(true);

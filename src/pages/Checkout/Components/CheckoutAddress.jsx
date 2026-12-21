@@ -35,33 +35,37 @@ const CheckoutAddress = ({ address }) => {
   return (
     <section className="w-full min-w-0 overflow-hidden rounded-xl border border-border bg-bg-card shadow">
       {/* Header */}
-      <div className="flex items-center justify-between gap-2 border-b border-border bg-bg-surface px-3 py-2.5 min-[375px]:px-3.5 min-[400px]:px-4 min-[400px]:py-3 sm:px-5 sm:py-3.5">
-        <div className="flex min-w-0 items-center gap-2 min-[375px]:gap-2.5 sm:gap-3">
-          <div className="flex size-7 shrink-0 items-center justify-center rounded-md bg-primary/10 text-primary min-[375px]:size-8 min-[400px]:rounded-lg sm:size-9">
+      <div className="flex items-center justify-between gap-2 border-b border-border bg-bg-surface px-3 py-3 min-[375px]:px-3.5 sm:gap-3 sm:px-5 sm:py-3.5">
+        {/* Title & Description */}
+        <div className="flex min-w-0 items-center gap-2.5 min-[375px]:gap-3 sm:gap-3.5">
+          {/* Icon */}
+          <div className="flex size-8 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-primary min-[375px]:size-9 sm:size-10">
             <MapPin
-              className="size-3.5 min-[375px]:size-4 sm:size-[18px]"
+              className="size-4 min-[375px]:size-[17px] sm:size-[18px]"
               strokeWidth={1.8}
             />
           </div>
 
+          {/* Text */}
           <div className="min-w-0">
-            <h2 className="truncate text-[11px] font-semibold leading-4 text-text-primary min-[375px]:text-xs min-[400px]:text-[13px] sm:text-sm">
+            <h2 className="truncate text-xs font-semibold leading-5 text-text-primary min-[375px]:text-[13px] sm:text-sm">
               Delivery Address
             </h2>
 
-            <p className="mt-0.5 truncate text-[9px] leading-3 text-text-secondary min-[375px]:text-[10px] min-[400px]:text-[11px] sm:text-xs">
+            <p className="mt-0.5 truncate text-[10px] leading-4 text-text-secondary min-[375px]:text-[11px] sm:text-xs">
               Your order will be delivered here
             </p>
           </div>
         </div>
 
+        {/* Change Button */}
         <button
           type="button"
           onClick={() => setOpenAddressModal((prev) => !prev)}
-          className="flex shrink-0 items-center justify-center gap-1 rounded-md px-1.5 py-1.5 text-[9px] font-semibold text-primary cursor-pointer transition-colors hover:text-primary/85 min-[375px]:gap-1.5 min-[375px]:px-2 min-[375px]:text-[10px] min-[400px]:rounded-lg min-[400px]:text-[11px] sm:gap-2 sm:px-2.5 sm:text-xs"
+          className="flex shrink-0 cursor-pointer items-center justify-center gap-1.5 rounded-lg px-2 py-2 text-[11px] font-semibold text-primary transition-colors hover:text-primary/85 min-[375px]:gap-2 min-[375px]:text-xs sm:px-2.5 sm:text-[13px]"
         >
           <Pencil
-            className="size-2.5 min-[375px]:size-3 min-[400px]:size-3.5"
+            className="size-3 min-[375px]:size-3.5 sm:size-4"
             strokeWidth={2}
           />
           Change
