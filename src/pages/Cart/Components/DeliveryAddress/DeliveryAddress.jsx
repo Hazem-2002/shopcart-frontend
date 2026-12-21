@@ -2,9 +2,9 @@ import React, { useState } from "react";
 import { useSelector } from "react-redux";
 
 // Components
-import Button from "../../../components/UI/Button";
-import AddressModal from "./AddressModal/AddressModal";
-import AddressFormModal from "./AddressFormModal/AddressFormModal";
+import Button from "../../../../components/UI/Button";
+import AddressModal from "../AddressModal/AddressModal";
+import AddressFormModal from "../AddressFormModal/AddressFormModal";
 
 // Icons
 import {

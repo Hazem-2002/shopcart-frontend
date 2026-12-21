@@ -12,9 +12,9 @@ import NavbarAuth from "./Components/NavbarAuth";
 const links = [
   { name: "Home", href: "/" },
   { name: "Shop", href: "/shop" },
-  { name: "Blog", href: "/blog" },
+  { name: "Categories", href: "/categories" },
+  { name: "Brands", href: "/brands" },
   { name: "Contact", href: "/contact" },
-  { name: "Hot Deals", href: "/hot-deals" },
 ];
 
 const Header = () => {

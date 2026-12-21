@@ -18,8 +18,7 @@ import {
   PanelsTopLeft,
   Shapes,
   Tags,
-  Newspaper,
-  Flame,
+  Package,
   LifeBuoy,
   MessageCircleMore,
   Info,
@@ -47,8 +46,7 @@ const MenuDrawer = ({ open, toggleDrawer }) => {
     { name: "Shop", href: "/shop", icon: <PanelsTopLeft /> },
     { name: "Categories", href: "/categories", icon: <Shapes /> },
     { name: "Brands", href: "/brands", icon: <Tags /> },
-    { name: "Blog", href: "/blog", icon: <Newspaper /> },
-    { name: "Hot Deals", href: "/hot-deals", icon: <Flame /> },
+    { name: "Orders", href: "/orders", icon: <Package /> },
   ];
 
   const supportLinks = [
@@ -71,7 +69,7 @@ const MenuDrawer = ({ open, toggleDrawer }) => {
           className={({ isActive }) =>
             `group relative flex w-full min-w-0 items-center gap-2.5 rounded-xl px-3 py-3 text-sm font-semibold transition duration-200 ${
               isActive
-                ? "bg-primary/7 dark:bg-primary/25 text-primary dark:text-text-primary border-l border-primary shadow"
+                ? "bg-primary/7 dark:bg-primary/25 text-primary dark:text-text-primary shadow"
                 : "text-text-primary hover:bg-primary/4 hover:text-primary"
             }`
           }
@@ -282,57 +280,65 @@ const MenuDrawer = ({ open, toggleDrawer }) => {
 
         {/* Footer */}
         {isAuthenticated && (
-          <footer className="shrink-0 border-t border-border p-3 sm:p-4">
-            <div className="flex items-center gap-2 sm:gap-3">
+          <footer className="shrink-0 border-t border-border p-2.5 min-[360px]:p-3 min-[375px]:p-3.5 sm:p-4">
+            <div className="flex min-w-0 items-center gap-1.5 min-[360px]:gap-2 sm:gap-3">
               {/* User Info */}
               <Link
                 to="/profile"
-                className="flex min-w-0 flex-1 items-center gap-2.5"
+                onClick={toggleDrawer}
+                className="flex min-w-0 flex-1 items-center gap-2 min-[375px]:gap-2.5"
               >
-                <div className="flex size-9 sm:size-10 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary">
+                {/* Avatar */}
+                <div className="flex size-8 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary min-[360px]:size-9 sm:size-10">
                   <Avatar
                     src={user?.image?.image_url}
                     alt={user?.name || "User"}
-                    className="!size-full !text-sm !font-semibold !uppercase !bg-primary/10 !text-primary"
+                    className="!size-full !bg-primary/10 !text-[11px] !font-semibold !uppercase !text-primary min-[360px]:!text-xs sm:!text-sm"
                   >
                     {user?.name?.slice(0, 2)?.toUpperCase() || "U"}
                   </Avatar>
                 </div>
 
+                {/* User Details */}
                 <div className="min-w-0 flex-1">
-                  <p className="truncate text-xs sm:text-sm font-semibold text-text-primary">
+                  <p className="truncate text-[11px] font-semibold text-text-primary min-[360px]:text-xs sm:text-sm">
                     {user?.name}
                   </p>
 
-                  <p className="truncate text-[11px] sm:text-xs text-secondary">
+                  <p className="truncate text-[10px] text-secondary min-[360px]:text-[11px] sm:text-xs">
                     {user?.email}
                   </p>
                 </div>
               </Link>
 
               {/* Logout */}
-              <button
+              <Button
                 type="button"
+                variant="outlined"
+                startIcon={
+                  isLoading ? (
+                    <CircularProgress className="!size-2.5 !text-danger/60 min-[360px]:!size-3 sm:!size-3.5" />
+                  ) : (
+                    <LogOut
+                      className="!size-3.5 min-[360px]:!size-4 sm:!size-[17px]"
+                      strokeWidth={1.8}
+                    />
+                  )
+                }
                 onClick={async () => {
                   await dispatch(logout()).unwrap();
                   toggleDrawer();
+                  toast.dismiss();
+                  toast.clearWaitingQueue();
                   toast.success("Logged out successfully!");
                 }}
                 disabled={isLoading}
-                className="flex shrink-0 items-center justify-center gap-1.5 rounded-lg px-2 py-2 sm:px-3 text-xs sm:text-sm font-medium text-danger transition-colors duration-200 cursor-pointer hover:bg-danger/7 disabled:cursor-not-allowed disabled:opacity-70"
+                className="!h-8 !min-w-0 !shrink-0 !rounded-lg !border-transparent !bg-transparent !text-[10px] !font-semibold !text-danger/60 hover:!bg-transparent hover:!border-transparent hover:!text-danger/60 disabled:!opacity-85 disabled:!bg-transparent disabled:!border-transparent disabled:!text-danger/60 min-[360px]:!h-9 min-[360px]:!text-[11px] sm:!h-10 sm:!min-w-36 sm:!text-xs lg:!text-[13px]"
               >
-                {isLoading ? (
-                  <CircularProgress
-                    size={16}
-                    thickness={5}
-                    sx={{ color: "currentColor" }}
-                  />
-                ) : (
-                  <LogOut size={16} strokeWidth={1.8} />
-                )}
-
-                <span>{isLoading ? "Logging out" : "Logout"}</span>
-              </button>
+                <span className="whitespace-nowrap">
+                  {isLoading ? "Logging out" : "Logout"}
+                </span>
+              </Button>
             </div>
           </footer>
         )}

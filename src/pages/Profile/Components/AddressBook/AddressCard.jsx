@@ -198,7 +198,7 @@ const AddressCard = ({ address, addressFormDataHandler, handleDelete }) => {
             }}
             aria-label="Edit address"
             startIcon={<Pencil size={14} />}
-            className="!h-7 !min-w-0 !grow !border-primary/10 !bg-primary/6 dark:!bg-primary/8 !px-2 !text-[clamp(10px,2.8vw,12px)] !font-semibold !text-primary/90 hover:!border-primary/15 hover:!bg-primary/8 hover:dark:!bg-primary/10 hover:!text-primary/80 sm:!h-8 sm:!flex-none sm:!px-4"
+            className="!h-8 !min-w-0 !grow !border-primary/10 !bg-primary/6 dark:!bg-primary/8 !px-2 !text-[clamp(10px,2.8vw,12px)] !font-semibold !text-primary/90 hover:!border-primary/15 hover:!bg-primary/8 hover:dark:!bg-primary/10 hover:!text-primary/80 sm:!h-9 sm:!flex-none sm:!px-4"
           >
             Edit
           </Button>
@@ -212,7 +212,7 @@ const AddressCard = ({ address, addressFormDataHandler, handleDelete }) => {
             }}
             aria-label="Delete address"
             startIcon={<Trash2 size={14} />}
-            className="!h-7 !min-w-0 !grow !border-danger/10 !bg-danger/6 dark:!bg-danger/8 !px-2 !text-[clamp(10px,2.8vw,12px)] !font-semibold !text-danger/60 hover:!border-danger/15 hover:!bg-danger/8 hover:dark:!bg-danger/10 hover:!text-danger/60 sm:!h-8 sm:!flex-none sm:!px-4"
+            className="!h-8 !min-w-0 !grow !border-danger/10 !bg-danger/6 dark:!bg-danger/8 !px-2 !text-[clamp(10px,2.8vw,12px)] !font-semibold !text-danger/60 hover:!border-danger/15 hover:!bg-danger/8 hover:dark:!bg-danger/10 hover:!text-danger/60 sm:!h-9 sm:!flex-none sm:!px-4"
           >
             Delete
           </Button>

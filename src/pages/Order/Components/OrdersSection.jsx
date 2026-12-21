@@ -34,6 +34,7 @@ const OrdersSection = ({
     if (newVal === "" && lastSearch) {
       setSelectedOrders((prev) => ({
         ...prev,
+        page: 1,
         search: newVal,
       }));
 

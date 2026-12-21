@@ -6,9 +6,13 @@ import { motion, AnimatePresence } from "framer-motion";
 import CartHeader from "./Components/CartHeader";
 import CartItemCard from "./Components/CartItemCard/CartItemCard";
 import CartItemSkeleton from "./Components/CartItemCard/CartItemSkeleton";
-import DeliveryAddress from "./Components/DeliveryAddress";
+import DeliveryAddress from "./Components/DeliveryAddress/DeliveryAddress";
 import OrderSummary from "./Components/OrderSummary/OrderSummary";
 import EmptyCart from "./Components/EmptyCart";
+
+// Skeletons
+import AddressSkeleton from "./Components/DeliveryAddress/DeliveryAddressSkeleton";
+import OrderSummarySkeleton from "./Components/OrderSummary/OrderSummarySkeleton";
 
 const containerVariants = {
   hidden: {},
@@ -82,7 +86,7 @@ const Cart = () => {
 
       <div
         className={`mt-5 grid grid-cols-1 items-start gap-6 sm:mt-6 lg:gap-8 ${
-          hasCartItems
+          hasCartItems || isLoading
             ? "lg:grid-cols-[minmax(0,1fr)_340px] xl:grid-cols-[minmax(0,1fr)_380px]"
             : ""
         }`}
@@ -131,17 +135,24 @@ const Cart = () => {
         )}
 
         {/* Order Summary */}
-        {hasCartItems && (
+        {isLoading ? (
           <aside className="min-w-0 space-y-4 lg:sticky lg:top-24">
-            <DeliveryAddress
-              address={null}
-              onChangeAddress={() => {}}
-              onAddAddress={() => {}}
-            />
-
-            {/* <OrderSummary /> */}
-            <OrderSummary cart={cart} />
+            <AddressSkeleton />
+            <OrderSummarySkeleton />
           </aside>
+        ) : (
+          hasCartItems && (
+            <aside className="min-w-0 space-y-4 lg:sticky lg:top-24">
+              <DeliveryAddress
+                address={null}
+                onChangeAddress={() => {}}
+                onAddAddress={() => {}}
+              />
+
+              {/* <OrderSummary /> */}
+              <OrderSummary cart={cart} />
+            </aside>
+          )
         )}
       </div>
     </section>
