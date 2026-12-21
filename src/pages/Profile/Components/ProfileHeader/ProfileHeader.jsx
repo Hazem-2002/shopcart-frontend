@@ -124,7 +124,7 @@ const ProfileHeader = ({ onUpdateProfile }) => {
         {/* Animated Content */}
         <Collapse
           in={contentOpen}
-          timeout={300}
+          timeout={240}
           easing={{
             enter: "cubic-bezier(0.22, 1, 0.36, 1)",
             exit: "cubic-bezier(0.4, 0, 0.2, 1)",
