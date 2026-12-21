@@ -39,7 +39,7 @@ const ChangePasswordHeader = ({ isTransitioning, contentOpen, onStart }) => {
             variant="contained"
             onClick={onStart}
             endIcon={<ArrowRight className="!size-3.5 sm:!size-4" />}
-            className="!min-h-9 !w-full !rounded-lg !px-3 !text-[11px] min-[375px]:!text-xs sm:!min-h-10 sm:!w-auto sm:!min-w-36 sm:!px-4 sm:!text-[12px] lg:!px-5 lg:!text-[13px]"
+            className="!min-h-9 !w-full s sm:!min-h-10 sm:!w-auto"
           >
             Change Password
           </Button>

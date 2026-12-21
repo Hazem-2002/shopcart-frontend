@@ -113,9 +113,9 @@ const ProfileHeader = ({ onUpdateProfile }) => {
                 onClick={() => handleContentTransition("edit")}
                 aria-label="Edit Profile"
                 size="small"
-                className="!size-8 min-[375px]:!size-9"
+                className="!size-8 min-[375px]:!size-9 !text-text-secondary hover:!text-primary"
               >
-                <Pencil className="!size-4 min-[375px]:!size-[18px]" />
+                <Pencil className="!size-3 min-[375px]:!size-[16px]" />
               </IconButton>
             )
           ) : null}
