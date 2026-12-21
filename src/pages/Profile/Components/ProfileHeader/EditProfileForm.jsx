@@ -169,7 +169,7 @@ const EditProfileForm = ({ user, onCancel }) => {
       </div>
 
       {/* Actions */}
-      <div className="flex flex-col-reverse gap-2 mt-6 border-t border-border pt-4 min-[375px]:flex-row min-[375px]:justify-end sm:mt-7">
+      <div className="mt-6 flex flex-col-reverse gap-2 border-t border-border pt-4 sm:mt-7 sm:flex-row sm:justify-end">
         <Button
           type="button"
           variant="outlined"
