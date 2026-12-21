@@ -15,9 +15,12 @@ import Checkbox from "../../../components/UI/Checkbox";
 import { login } from "../../../features/auth/thunks/login";
 import { fetchCart } from "../../../features/cart/thunks/fetchCart";
 import { fetchWishlist } from "../../../features/wishlist/thunks/fetchWishlist.js";
+import { fetchAddresses } from "../../../features/addresses/thunks/fetchAddresses.js";
 
 // utils
 import { validateLoginForm } from "../../../utils/validation/loginValidation.js";
+import { queueCartRequest } from "../../../features/cart/utils/cartQueue.js";
+import { queueWishlistRequest } from "../../../features/wishlist/utils/wishlistQueue.js";
 
 // Toast
 import { toast } from "react-toastify";
@@ -62,9 +65,22 @@ const LoginForm = () => {
         }),
       ).unwrap();
 
+      await dispatch(fetchAddresses()).unwrap();
+
       // Fetch cart and wishlist in background
-      dispatch(fetchCart());
-      dispatch(fetchWishlist());
+      Promise.allSettled([
+        queueCartRequest(() =>
+          dispatch(
+            fetchCart({ page: 1, limit: 50, sort: "createdAt" }),
+          ).unwrap(),
+        ),
+
+        queueWishlistRequest(() =>
+          dispatch(
+            fetchWishlist({ page: 1, limit: 50, sort: "createdAt" }),
+          ).unwrap(),
+        ),
+      ]);
 
       navigate("/", { replace: true });
 
