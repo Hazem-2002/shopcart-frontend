@@ -7,6 +7,7 @@ import FeaturedCategory from "./Components/FeaturedCategory";
 import CategoriesGrid from "./Components/CategoriesGrid";
 
 // Skeletons
+import CategoriesHeroSkeleton from "./Skeletons/CategoriesHeroSkeleton";
 import FeaturedCategorySkeleton from "./Skeletons/FeaturedCategorySkeleton";
 import CategoriesGridSkeleton from "./Skeletons/CategoriesGridSkeleton";
 
@@ -37,11 +38,15 @@ const Categories = () => {
     <main className="container mx-auto min-h-screen px-3 py-5 min-[375px]:px-4 sm:px-6 sm:py-8 lg:px-8 lg:py-10">
       <div className="flex flex-col gap-7 min-[480px]:gap-8 sm:gap-10 lg:gap-12">
         {/* Hero */}
-        <CategoriesHero
-          categories={categories}
-          search={search}
-          onSearchChange={setSearch}
-        />
+        {isLoading ? (
+          <CategoriesHeroSkeleton />
+        ) : (
+          <CategoriesHero
+            categories={categories}
+            search={search}
+            onSearchChange={setSearch}
+          />
+        )}
 
         {/* Featured Category */}
         {isLoading ? (
