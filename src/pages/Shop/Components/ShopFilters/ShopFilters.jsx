@@ -38,7 +38,6 @@ const ShopFilters = ({
 
   const [subcategorySearch, setSubcategorySearch] = useState("");
   const [brandSearch, setBrandSearch] = useState("");
-  const [isFilterApplied, setIsFilterApplied] = useState(false);
 
   const defaultFilters = {
     search: "",
@@ -266,17 +265,30 @@ const ShopFilters = ({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [filters]);
 
+  const getProfuctsGridView = () => {
+    const width = window.innerWidth;
+    if (width >= 1280) return 16;
+    if (width >= 640) return 15;
+    if (width >= 480) return 12;
+
+    return 8;
+  };
+
   const clearAllFilters = async () => {
     setFilters({ ...defaultFilters });
 
     setBrandSearch("");
     setSubcategorySearch("");
 
-    if (isFilterApplied || hasChanges(lastFiltersApplied, defaultFilters)) {
-      setIsFilterApplied(false);
-
+    if (hasChanges(lastFiltersApplied, defaultFilters)) {
       await queueProductRequest(
-        (signal) => dispatch(fetchProducts({}, { signal })).unwrap(),
+        (signal) =>
+          dispatch(
+            fetchProducts(
+              { page: 1, limit: getProfuctsGridView() },
+              { signal },
+            ),
+          ).unwrap(),
         (length) => setIsQueueLoading(length > 0),
       );
     }
@@ -549,7 +561,6 @@ const ShopFilters = ({
               setLoading(true);
               await applyFilters();
               setLastFiltersApplied({ ...filters });
-              setIsFilterApplied(true);
               setLoading(false);
             }
           }}

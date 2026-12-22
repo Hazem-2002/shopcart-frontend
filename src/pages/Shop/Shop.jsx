@@ -220,6 +220,7 @@ const ShopPage = () => {
                 lastFiltersApplied={lastFiltersApplied}
                 setLastFiltersApplied={setLastFiltersApplied}
                 applyFilters={applyFilters}
+                setIsQueueLoading={setIsQueueLoading}
               />
             </div>
           </Drawer>
