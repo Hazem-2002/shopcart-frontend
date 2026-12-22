@@ -14,7 +14,7 @@ const initialState = {
   nextPage: null,
   prevPage: null,
   count: 0,
-  priceRange: [0, 20000],
+  priceRange: [0, 1000000],
   isLoading: true,
   success: false,
   error: null,

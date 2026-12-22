@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useEffect } from "react";
 
 // Icons
 import {
@@ -49,6 +49,7 @@ const viewOptions = [
 const ShopProductsHeader = ({
   filters,
   setFilters,
+  lastFiltersApplied,
   setLastFiltersApplied,
   applyFilters,
   gridView,
@@ -57,21 +58,18 @@ const ShopProductsHeader = ({
 }) => {
   // Search
   const handleSearchChange = (e) => {
-    const search = e.target.value;
-    const updatedFilters = { ...filters, search };
-
-    setFilters(updatedFilters);
-
-    if (search.trim() === filters.search.trim()) return;
-
-    setLastFiltersApplied(updatedFilters);
-    applyFilters?.(updatedFilters);
+    setFilters({ ...filters, search: e.target.value.trim() });
   };
 
   // Search Submit
   const handleSearchSubmit = (e) => {
     e.preventDefault();
-    applyFilters?.();
+
+    if (lastFiltersApplied.search.trim() === filters.search.trim()) return;
+
+    setLastFiltersApplied({ ...filters });
+
+    applyFilters?.({ ...filters });
   };
 
   // Sort
@@ -86,6 +84,16 @@ const ShopProductsHeader = ({
 
     applyFilters?.(updatedFilters);
   };
+
+  useEffect(() => {
+    setTimeout(() => {
+      if (lastFiltersApplied.search.trim() === filters.search.trim()) return;
+      setLastFiltersApplied({ ...filters });
+
+      applyFilters?.({ ...filters });
+    }, 500);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [filters.search]);
 
   return (
     <div className="space-y-3 rounded-xl border border-border bg-bg-card shadow p-3 sm:space-y-4 sm:p-4">
@@ -107,7 +115,7 @@ const ShopProductsHeader = ({
           className="w-full min-w-0 sm:w-56 sm:shrink-0 md:w-64 lg:w-72"
         >
           <Input
-            type="search"
+            type="text"
             value={filters.search || ""}
             onChange={handleSearchChange}
             placeholder="Search products..."

@@ -1,48 +1,62 @@
 import React from "react";
 
+// Icons
+import { Sparkles, Search } from "lucide-react";
+
 const SkeletonItem = ({ className = "" }) => (
   <div className={`animate-pulse rounded-md bg-bg-hover ${className}`} />
 );
 
 const CategoriesHeroSkeleton = () => {
   return (
-    <section className="relative isolate w-full min-w-0 overflow-hidden rounded-xl border border-border bg-bg-surface shadow px-3 py-5 min-[360px]:px-3.5 min-[360px]:py-6 min-[400px]:px-4 sm:rounded-2xl sm:px-6 sm:py-8 lg:px-9 lg:py-9 xl:px-10 xl:py-10">
+    <section className="relative isolate w-full min-w-0 overflow-hidden rounded-xl border border-border bg-bg-surface px-3 py-5 shadow min-[360px]:px-3.5 min-[360px]:py-6 min-[400px]:px-4 sm:rounded-2xl sm:px-6 sm:py-8 lg:px-9 lg:py-9 xl:px-10 xl:py-10">
       {/* Decorative Grid */}
       <div className="pointer-events-none absolute inset-0 -z-10 opacity-[0.035] [background-image:linear-gradient(to_right,var(--border)_1px,transparent_1px),linear-gradient(to_bottom,var(--border)_1px,transparent_1px)] [background-size:24px_24px] sm:[background-size:30px_30px]" />
 
       <div className="relative z-10 min-w-0">
         {/* Eyebrow */}
-        <SkeletonItem className="mb-3 h-6 w-40 rounded-full min-[360px]:w-44 sm:mb-4 sm:h-7 sm:w-48" />
+        <div className="mb-3 inline-flex items-center gap-1.5 rounded-full border border-primary/15 bg-primary/5 px-2.5 py-1 sm:mb-4 sm:gap-2 sm:px-3 sm:py-1.5">
+          <Sparkles
+            className="size-3 shrink-0 text-primary/50"
+            strokeWidth={2}
+          />
+          <SkeletonItem className="h-2.5 w-32 min-[360px]:w-36 sm:h-3 sm:w-40" />
+        </div>
 
         {/* Heading */}
-        <div className="flex flex-col gap-1 min-[360px]:gap-1.5 sm:gap-2">
-          <SkeletonItem className="h-7 w-[85%] min-[360px]:h-8 min-[400px]:h-9 sm:h-10 sm:w-[65%] md:h-11 lg:h-12 xl:h-[50px]" />
+        <div className="flex flex-col gap-1.5 sm:gap-2">
+          <SkeletonItem className="h-[28px] w-full max-w-[260px] min-[360px]:h-[30px] min-[360px]:max-w-[290px] min-[400px]:h-8 min-[400px]:max-w-[320px] sm:h-10 sm:max-w-[390px] md:h-11 md:max-w-[430px] lg:h-12 lg:max-w-[470px] xl:h-[50px] xl:max-w-[500px]" />
 
-          <SkeletonItem className="h-7 w-[70%] min-[360px]:h-8 min-[400px]:h-9 sm:h-10 sm:w-[50%] md:h-11 lg:h-12 xl:h-[50px]" />
+          <SkeletonItem className="h-[28px] w-3/4 max-w-[230px] min-[360px]:h-[30px] min-[360px]:max-w-[260px] min-[400px]:h-8 min-[400px]:max-w-[290px] sm:h-10 sm:max-w-[350px] md:h-11 md:max-w-[390px] lg:h-12 lg:max-w-[420px] xl:h-[50px] xl:max-w-[450px]" />
         </div>
 
         {/* Description */}
         <div className="mt-2 flex flex-col gap-1.5 sm:mt-3 sm:gap-2">
-          <SkeletonItem className="h-3 w-full min-[360px]:h-3.5 sm:h-4 sm:w-[85%] lg:w-[75%]" />
-          <SkeletonItem className="h-3 w-[90%] min-[360px]:h-3.5 sm:h-4 sm:w-[70%] lg:w-[60%]" />
+          <SkeletonItem className="h-2.5 w-full max-w-[340px] min-[360px]:h-3 min-[400px]:max-w-[390px] sm:h-3.5 sm:max-w-[480px] lg:h-4 lg:max-w-[540px]" />
+          <SkeletonItem className="hidden h-3 w-3/4 max-w-[320px] sm:block sm:h-3.5 lg:h-4" />
         </div>
 
         {/* Search */}
         <div className="mt-4 w-full min-w-0 sm:mt-5">
-          <SkeletonItem className="h-10 w-full rounded-lg min-[400px]:h-11 sm:rounded-xl" />
+          <div className="flex h-10 w-full min-w-0 items-center gap-3 rounded-lg border border-border bg-bg-card px-3 min-[400px]:h-11 sm:rounded-xl sm:px-4">
+            <Search className="size-4 shrink-0 text-text-secondary/40" />
+            <SkeletonItem className="h-3 w-40 max-w-full sm:h-3.5 sm:w-48" />
+          </div>
         </div>
 
         {/* Categories Count */}
         <div className="mt-3 flex min-w-0 flex-wrap items-center gap-x-2 gap-y-1.5 sm:mt-4">
-          <div className="inline-flex items-center gap-1.5">
-            <SkeletonItem className="size-1.5 rounded-full" />
-            <SkeletonItem className="h-3 w-5" />
-            <SkeletonItem className="h-3 w-28" />
+          <div className="inline-flex items-center gap-1">
+            <SkeletonItem className="mr-1 size-1.5 rounded-full" />
+            <SkeletonItem className="h-2.5 w-4 sm:h-3" />
+            <SkeletonItem className="h-2.5 w-28 sm:h-3 sm:w-32" />
           </div>
 
-          <SkeletonItem className="hidden h-3 w-1 min-[480px]:block" />
+          <span className="hidden text-text-secondary/40 min-[480px]:inline">
+            ·
+          </span>
 
-          <SkeletonItem className="hidden h-3 w-44 min-[480px]:block sm:w-52" />
+          <SkeletonItem className="hidden h-3 w-48 min-[480px]:block sm:h-3.5" />
         </div>
       </div>
     </section>

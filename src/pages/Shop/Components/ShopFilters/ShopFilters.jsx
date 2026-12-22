@@ -17,6 +17,9 @@ import PriceRangeSlider from "../../../../components/UI/Slider";
 import { fetchProductsPriceRange } from "../../../../features/products/thunks/fetchProductsPriceRange";
 import { fetchProducts } from "../../../../features/products/thunks/fetchProducts";
 
+// utils
+import { queueProductRequest } from "../../../../features/products/utils/productQueue";
+
 // Main Component
 const ShopFilters = ({
   filters,
@@ -24,6 +27,7 @@ const ShopFilters = ({
   lastFiltersApplied,
   setLastFiltersApplied,
   applyFilters,
+  setIsQueueLoading,
 }) => {
   const dispatch = useDispatch();
   const [loading, setLoading] = useState(false);
@@ -262,17 +266,22 @@ const ShopFilters = ({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [filters]);
 
-  const clearAllFilters = () => {
+  const clearAllFilters = async () => {
     setFilters({ ...defaultFilters });
-    setLastFiltersApplied({ ...defaultFilters });
 
     setBrandSearch("");
     setSubcategorySearch("");
 
-    if (isFilterApplied && hasChanges(filters, defaultFilters)) {
-      dispatch(fetchProducts());
+    if (isFilterApplied || hasChanges(lastFiltersApplied, defaultFilters)) {
       setIsFilterApplied(false);
+
+      await queueProductRequest(
+        (signal) => dispatch(fetchProducts({}, { signal })).unwrap(),
+        (length) => setIsQueueLoading(length > 0),
+      );
     }
+
+    setLastFiltersApplied({ ...defaultFilters });
   };
 
   return (

@@ -30,11 +30,11 @@ export default function AuthInitializer() {
     const initialize = async () => {
       try {
         Promise.allSettled([
-          dispatch(fetchCategories({ limit: 50 })).unwrap(),
+          dispatch(fetchCategories({ limit: 500 })).unwrap(),
           dispatch(
-            fetchSubcategories({ limit: 50, sort: "createdAt" }),
+            fetchSubcategories({ limit: 500, sort: "createdAt" }),
           ).unwrap(),
-          dispatch(fetchBrands({ limit: 50 })).unwrap(),
+          dispatch(fetchBrands({ limit: 500 })).unwrap(),
         ]);
 
         if (!accessToken || !CSRFToken) return;

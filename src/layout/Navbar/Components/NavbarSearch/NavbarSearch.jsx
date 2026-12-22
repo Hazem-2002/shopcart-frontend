@@ -122,7 +122,7 @@ const NavbarSearch = () => {
         slotProps={{
           paper: {
             className:
-              "!mt-3 !overflow-hidden !rounded-xl sm:!mt-4 sm:!rounded-2xl !border !border-border/80 !bg-bg-surface !border !border-border",
+              "!mt-3 !overflow-hidden !rounded-xl sm:!mt-4 sm:!rounded-2xl !border !border-border/80 !bg-bg-surface will-change-[transform,opacity]",
             sx: {
               width: "min(520px, calc(100vw - 20px))",
             },
@@ -146,7 +146,7 @@ const NavbarSearch = () => {
               onClick={handleClose}
               aria-label="Close search"
               size="small"
-              className="!text-text-secondary"
+              className="!text-text-secondary !self-start"
             >
               <X className="!size-3.5 min-[400px]:!size-4" />
             </IconButton>

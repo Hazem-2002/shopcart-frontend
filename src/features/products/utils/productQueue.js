@@ -1,19 +1,24 @@
-let productQueue = Promise.resolve();
+let currentController = null;
 let queueLength = 0;
 
-export const queueProductRequest = (request) => {
-  queueLength++;
+export const queueProductRequest = async (request, onQueueChange) => {
+  currentController?.abort();
 
-  const currentRequest = productQueue
-    .catch(() => {})
-    .then(() => request())
-    .finally(() => {
-      queueLength--;
-    });
+  const controller = new AbortController();
+  currentController = controller;
 
-  productQueue = currentRequest;
+  queueLength = 1;
+  onQueueChange?.(queueLength);
 
-  return currentRequest;
+  try {
+    return await request(controller.signal);
+  } finally {
+    if (currentController === controller) {
+      currentController = null;
+      queueLength = 0;
+      onQueueChange?.(queueLength);
+    }
+  }
 };
 
 export const getProductQueueLength = () => queueLength;

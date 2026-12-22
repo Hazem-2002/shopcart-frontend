@@ -10,7 +10,7 @@ const CategoryCard = ({ category }) => {
   return (
     <button
       type="button"
-      onClick={() => navigate(`/categories/${category._id}`)}
+      onClick={() => navigate(`/categories/${category._id}/subcategories`)}
       aria-label={`Explore ${category.name} category`}
       className="group relative flex flex-col w-full min-w-0 cursor-pointer overflow-hidden rounded-xl border border-border bg-bg-surface text-left shadow transition-all duration-300 hover:border-primary/30 hover:shadow-sm min-[400px]:rounded-2xl sm:rounded-2xl"
     >

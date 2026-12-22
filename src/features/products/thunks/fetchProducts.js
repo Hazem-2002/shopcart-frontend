@@ -5,7 +5,7 @@ export const fetchProducts = createAsyncThunk(
   "products/fetchProducts",
   async (
     { page, limit, sort, fields, search, ...productsFilters } = {},
-    { rejectWithValue },
+    { rejectWithValue, signal },
   ) => {
     try {
       const params = new URLSearchParams();
@@ -26,7 +26,7 @@ export const fetchProducts = createAsyncThunk(
         }
       });
 
-      const response = await fetchProductsRequest(params);
+      const response = await fetchProductsRequest(params, { signal });
 
       return response;
     } catch (error) {

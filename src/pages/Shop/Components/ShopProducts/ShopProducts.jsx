@@ -1,5 +1,5 @@
-import React, { useEffect } from "react";
-import { useDispatch, useSelector } from "react-redux";
+import React from "react";
+import { useSelector } from "react-redux";
 
 // Components
 import ProductCard from "../../../../components/UI/ProductCard/productCard";
@@ -11,9 +11,6 @@ import ProductCardSkeleton from "../../../../components/UI/ProductCard/Skeletons
 // Framer Motion
 import { motion } from "framer-motion";
 
-// Thunks
-import { fetchProducts } from "../../../../features/products/thunks/fetchProducts";
-
 // Responsive Grid Classes
 const gridClasses = {
   4: "grid-cols-4",
@@ -22,23 +19,8 @@ const gridClasses = {
   list: "grid-cols-1",
 };
 
-const ShopProducts = ({ gridView }) => {
-  const dispatch = useDispatch();
+const ShopProducts = ({ gridView, isQueueLoading }) => {
   const { products, isLoading } = useSelector((store) => store.products);
-
-  // Initial Products Fetch
-  useEffect(() => {
-    const fetchInitialProducts = async () => {
-      try {
-        await dispatch(fetchProducts()).unwrap();
-      } catch (error) {
-        console.error(error.message || "Failed to fetch products.");
-      }
-    };
-
-    fetchInitialProducts();
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
 
   // Current Grid Classes
   const currentGridClass = gridClasses[gridView];
@@ -62,7 +44,7 @@ const ShopProducts = ({ gridView }) => {
   return (
     <section className="flex min-w-0 flex-col gap-5">
       {/* Products Grid */}
-      {isLoading ? (
+      {isLoading || isQueueLoading ? (
         <div
           className={`
             grid ${currentGridClass}

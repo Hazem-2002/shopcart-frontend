@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from "react";
+import { useSearchParams } from "react-router-dom";
 import { useSelector, useDispatch } from "react-redux";
 
 // Components
@@ -11,27 +12,48 @@ import Pagination from "../../components/UI/Pagination";
 // Thunks
 import { fetchProducts } from "../../features/products/thunks/fetchProducts";
 
+// utils
+import { queueProductRequest } from "../../features/products/utils/productQueue";
+
 const ShopPage = () => {
   const dispatch = useDispatch();
+  const [isQueueLoading, setIsQueueLoading] = useState(false);
   const [showMobileFilters, setShowMobileFilters] = useState(false);
   const { priceRange, totalPages, currentPage, nextPage, prevPage, isLoading } =
     useSelector((store) => store.products);
+
+  const [searchParams] = useSearchParams();
+
+  const category = searchParams.get("category");
+  const subcategory = searchParams.get("subcategory");
+  const brand = searchParams.get("brand");
+
   const [filters, setFilters] = useState({
     search: "",
-    categories: [],
-    subcategories: [],
-    brands: [],
+    categories: category ? [category] : [],
+    subcategories: subcategory ? [subcategory] : [],
+    brands: brand ? [brand] : [],
     priceRange: priceRange,
     ratings: [],
     availability: [],
     sort: "",
   });
+
   const [lastFiltersApplied, setLastFiltersApplied] = useState({ ...filters });
 
-  const applyFilters = (Filters = filters) => {
+  const getProfuctsGridView = () => {
+    const width = window.innerWidth;
+    if (width >= 1280) return 16;
+    if (width >= 640) return 15;
+    if (width >= 480) return 12;
+
+    return 8;
+  };
+
+  const applyFilters = async (Filters = filters) => {
     const {
       page = 1,
-      limit = 10,
+      limit = getProfuctsGridView() || 10,
       search,
       categories,
       subcategories,
@@ -89,7 +111,10 @@ const ShopPage = () => {
       }),
     };
 
-    return dispatch(fetchProducts(productsFilters));
+    return await queueProductRequest(
+      (signal) => dispatch(fetchProducts(productsFilters, { signal })).unwrap(),
+      (length) => setIsQueueLoading(length > 0),
+    );
   };
 
   // Default Grid View Based on Screen Width
@@ -113,6 +138,16 @@ const ShopPage = () => {
     });
   }, []);
 
+  // Initial Products Fetch
+  useEffect(() => {
+    const fetchInitialProducts = async () => {
+      await applyFilters({ ...filters, priceRange: [0, 1000000] });
+    };
+
+    fetchInitialProducts();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
   return (
     <section className="section-container">
       <div className="grid grid-cols-1 items-start gap-5 lg:grid-cols-[250px_minmax(0,1fr)] lg:gap-6 xl:grid-cols-[270px_minmax(0,1fr)]">
@@ -124,6 +159,7 @@ const ShopPage = () => {
             lastFiltersApplied={lastFiltersApplied}
             setLastFiltersApplied={setLastFiltersApplied}
             applyFilters={applyFilters}
+            setIsQueueLoading={setIsQueueLoading}
           />
         </aside>
 
@@ -134,36 +170,37 @@ const ShopPage = () => {
             <ShopProductsHeader
               filters={filters}
               setFilters={setFilters}
+              lastFiltersApplied={lastFiltersApplied}
               setLastFiltersApplied={setLastFiltersApplied}
               applyFilters={applyFilters}
               gridView={gridView}
               setGridView={setGridView}
               setShowMobileFilters={setShowMobileFilters}
             />
-
             {/* Products Grid */}
-            <ShopProducts gridView={gridView} />
-
+            <ShopProducts gridView={gridView} isQueueLoading={isQueueLoading} />
             {/* Pagination */}
             {nextPage || prevPage ? (
-              <Pagination
-                count={totalPages}
-                page={currentPage}
-                onChange={(_, value) => {
-                  if (currentPage === value) return;
+              <div className="w-full mt-4">
+                <Pagination
+                  count={totalPages}
+                  page={currentPage}
+                  onChange={(_, value) => {
+                    if (currentPage === value) return;
 
-                  applyFilters?.({
-                    ...filters,
-                    page: value,
-                  });
+                    applyFilters?.({
+                      ...filters,
+                      page: value,
+                    });
 
-                  window.scrollTo({
-                    top: 0,
-                    behavior: "smooth",
-                  });
-                }}
-                disabled={isLoading}
-              />
+                    window.scrollTo({
+                      top: 0,
+                      behavior: "smooth",
+                    });
+                  }}
+                  disabled={isLoading}
+                />
+              </div>
             ) : null}
           </section>
         </main>

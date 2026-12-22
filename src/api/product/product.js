@@ -3,8 +3,11 @@ import api from "../axios";
 export const fetchProductRequest = (productId) =>
   api.get(`/products/${productId}`);
 
-export const fetchProductsRequest = (params) =>
-  api.get("/products", { params });
+export const fetchProductsRequest = (params, config = {}) =>
+  api.get("/products", {
+    params,
+    ...config,
+  });
 
 export const fetchProductsPriceRangeRequest = (params) =>
   api.get("/products/price-range", { params });
@@ -26,5 +29,3 @@ export const createReviewRequest = (reviewData) =>
 
 export const fetchRelatedProductsRequest = (productId, limit) =>
   api.get(`/products/${productId}/related?limit=${limit}`);
-
-
