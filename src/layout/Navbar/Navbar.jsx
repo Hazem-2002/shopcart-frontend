@@ -1,12 +1,13 @@
 import { useState } from "react";
 import { NavLink, Link } from "react-router-dom";
 import { useSelector } from "react-redux";
-import { Search, Heart, ShoppingCart, Menu } from "lucide-react";
+import { Heart, ShoppingCart, Menu } from "lucide-react";
 
 import Logo from "./Components/logo";
 import { IconButton } from "@mui/material";
 import Badge from "../../components/UI/Badge";
 import MenuDrawer from "./Components/Drawer";
+import NavbarSearch from "./Components/NavbarSearch/NavbarSearch";
 import NavbarAuth from "./Components/NavbarAuth";
 
 const links = [
@@ -89,12 +90,13 @@ const Header = () => {
               <div className="grow flex justify-center">
                 <div className="flex items-center gap-0.5 xs:gap-2 sm:gap-3 shrink-0">
                   {/* Search */}
-                  <IconButton ariaLabel="Search">
+                  <NavbarSearch />
+                  {/* <IconButton ariaLabel="Search">
                     <Search
                       className="!text-text-primary !size-4 xs:!size-5"
                       strokeWidth={1.8}
                     />
-                  </IconButton>
+                  </IconButton> */}
 
                   {/* Wishlist */}
                   <Badge
