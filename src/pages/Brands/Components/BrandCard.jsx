@@ -15,7 +15,7 @@ const BrandCard = ({ brand }) => {
       className="group relative flex w-full min-w-0 cursor-pointer flex-col overflow-hidden rounded-xl border border-border bg-bg-surface text-left shadow transition-all duration-300 hover:border-primary/30 hover:shadow-sm min-[400px]:rounded-2xl sm:rounded-2xl"
     >
       {/* Image */}
-      <div className="relative flex aspect-[4/3] w-full shrink-0 items-center justify-center overflow-hidden bg-bg-card p-3 min-[400px]:p-4 sm:p-5 lg:p-6">
+      <div className="relative flex aspect-[4/3] w-full shrink-0 items-center justify-center overflow-hidden bg-white p-3 min-[400px]:p-4 sm:p-5 lg:p-6">
         <img
           src={brand.image?.image_url}
           alt={brand.name}
@@ -24,7 +24,7 @@ const BrandCard = ({ brand }) => {
         />
 
         {/* Subtle Image Overlay */}
-        <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/10 via-transparent to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
+        <div className="pointer-events-none hidden dark:block absolute top-0 size-full inset-0 bg-black/10" />
       </div>
 
       {/* Brand Info */}

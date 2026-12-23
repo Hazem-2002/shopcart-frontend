@@ -34,7 +34,7 @@ const CategoriesGrid = ({ categories = [], search = "", onSearchChange }) => {
 
       {/* Categories Grid */}
       {categories.length > 0 ? (
-        <div className="grid min-w-0 min-[400px]:grid-cols-2 items-start gap-2.5 min-[400px]:gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-4 xl:gap-5">
+        <div className="grid min-w-0 grid-cols-2 items-start gap-2.5 min-[400px]:gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-4 xl:gap-5">
           {categories.map((category) => (
             <CategoryCard key={category._id} category={category} />
           ))}
