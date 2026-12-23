@@ -34,7 +34,7 @@ const BrandsGrid = ({ brands = [], search = "", onSearchChange }) => {
 
       {/* Brands Grid */}
       {brands.length > 0 ? (
-        <div className="grid min-w-0 items-start gap-2.5 min-[400px]:grid-cols-2 min-[400px]:gap-3 sm:grid-cols-3 sm:gap-4 md:grid-cols-4 lg:grid-cols-5 xl:gap-5 lg:grid-cols-6">
+        <div className="grid min-w-0 items-start gap-2.5 grid-cols-2 min-[400px]:gap-3 sm:grid-cols-3 sm:gap-4 md:grid-cols-4 lg:grid-cols-5 xl:gap-5 lg:grid-cols-6">
           {brands.map((brand) => (
             <BrandCard key={brand._id} brand={brand} />
           ))}
