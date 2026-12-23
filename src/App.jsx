@@ -20,6 +20,7 @@ const Categories = lazy(() => import("./pages/Categories/Categories.jsx"));
 const Subcategories = lazy(
   () => import("./pages/Subcategories/Subcategories.jsx"),
 );
+const Brands = lazy(() => import("./pages/Brands/Brands.jsx"));
 const Product = lazy(() => import("./pages/Product/Product.jsx"));
 const Wishlist = lazy(() => import("./pages/Wishlist/Wishlist.jsx"));
 const Cart = lazy(() => import("./pages/Cart/Cart.jsx"));
@@ -70,7 +71,7 @@ const App = () => {
                 path="categories/:id/subcategories"
                 element={<Subcategories />}
               />
-              <Route path="brands" element={<></>} />
+              <Route path="brands" element={<Brands />} />
               <Route path="blog" element={<></>} />
               <Route path="hot-deals" element={<></>} />
 

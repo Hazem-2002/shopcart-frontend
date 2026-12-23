@@ -105,19 +105,24 @@ const ShopFilters = ({
     );
   }, [brands, brandSearch]);
 
-  // Fetch Products Price Range on Subcategories Change
+  // Fetch Products Price Range on Subcategories or Brands Change
   useEffect(() => {
     const selectedSubcategoryIds = filters.subcategories.length
       ? filters.subcategories
       : filteredSubcategories.map(({ _id }) => _id);
 
+    const selectedBrandIds = filters.brands.length
+      ? filters.brands
+      : filteredBrands.map(({ _id }) => _id);
+
     dispatch(
       fetchProductsPriceRange({
         "subcategories[in]": selectedSubcategoryIds,
+        "brand[in]": selectedBrandIds,
       }),
     );
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [dispatch, filters.subcategories]);
+  }, [dispatch, filters.subcategories, filters.brands]);
 
   // Update filters when the price range changes
   useEffect(() => {
@@ -329,7 +334,7 @@ const ShopFilters = ({
 
       {/* Active Filters */}
       {activeFilters.length > 0 && (
-        <div className="mb-3 flex flex-wrap gap-1.5 sm:mb-4">
+        <div className="pb-3 flex flex-wrap gap-1.5 border-b border-border sm:pb-4">
           {activeFilters.map((filter) => (
             <ActiveFilter
               key={filter.key}
@@ -397,6 +402,38 @@ const ShopFilters = ({
         </div>
       </FilterSection>
 
+      {/* Brands */}
+      <FilterSection title="Brands" defaultOpen={false}>
+        <Input
+          id="brand-search"
+          type="search"
+          value={brandSearch}
+          onChange={(e) => setBrandSearch(e.target.value)}
+          placeholder="Search brands..."
+          className="!h-9 !w-full sm:!h-9.5"
+          search={true}
+          iconSize={15}
+        />
+
+        <div className="flex mt-3 max-h-49 flex-col gap-2 overflow-y-auto  pr-1">
+          {filteredBrands.map((brand) => (
+            <FilterOption
+              key={brand._id}
+              id={`brand-${brand._id}`}
+              label={brand.name}
+              checked={filters.brands.includes(brand._id)}
+              onChange={(checked) =>
+                updateArrayFilter("brands", brand._id, checked)
+              }
+            />
+          ))}
+
+          {filteredBrands.length === 0 && (
+            <p className="py-2 text-xs text-text-secondary">No brands found.</p>
+          )}
+        </div>
+      </FilterSection>
+
       {/* Price Range */}
       <FilterSection title="Price Range">
         <div className="grid grid-cols-2 gap-2">
@@ -457,38 +494,6 @@ const ShopFilters = ({
             value={filters.priceRange}
             onChange={(range) => setFilters({ ...filters, priceRange: range })}
           />
-        </div>
-      </FilterSection>
-
-      {/* Brands */}
-      <FilterSection title="Brands" defaultOpen={false}>
-        <Input
-          id="brand-search"
-          type="search"
-          value={brandSearch}
-          onChange={(e) => setBrandSearch(e.target.value)}
-          placeholder="Search brands..."
-          className="!h-9 !w-full sm:!h-9.5"
-          search={true}
-          iconSize={15}
-        />
-
-        <div className="flex mt-3 max-h-49 flex-col gap-2 overflow-y-auto  pr-1">
-          {filteredBrands.map((brand) => (
-            <FilterOption
-              key={brand._id}
-              id={`brand-${brand._id}`}
-              label={brand.name}
-              checked={filters.brands.includes(brand._id)}
-              onChange={(checked) =>
-                updateArrayFilter("brands", brand._id, checked)
-              }
-            />
-          ))}
-
-          {filteredBrands.length === 0 && (
-            <p className="py-2 text-xs text-text-secondary">No brands found.</p>
-          )}
         </div>
       </FilterSection>
 
