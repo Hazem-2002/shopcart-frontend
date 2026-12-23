@@ -10,7 +10,7 @@ const SubcategoryCard = ({ subcategory }) => {
   return (
     <Link
       to={`/shop?category=${category?._id}&subcategory=${_id}`}
-      className="group relative isolate flex min-h-[132px] min-w-0 flex-col justify-between overflow-hidden rounded-xl border border-border/70 bg-bg-surface p-3 shadow transition-all duration-300 hover:-translate-y-1 hover:border-primary/30 hover:shadow-sm min-[375px]:min-h-[140px] min-[375px]:p-3.5 min-[400px]:rounded-2xl min-[400px]:p-4 sm:min-h-[155px] sm:p-5"
+      className="group relative isolate flex min-h-[115px] min-w-0 flex-col justify-between overflow-hidden rounded-lg border border-border/70 bg-bg-surface p-3 shadow transition-all duration-300 hover:-translate-y-1 hover:border-primary/30 hover:shadow-sm min-[420px]:min-h-[130px] min-[375px]:rounded-xl min-[375px]:p-3.5 min-[400px]:rounded-xl min-[400px]:p-4 sm:min-h-[148px] sm:rounded-2xl sm:p-5"
     >
       {/* Top Row */}
       <div className="flex min-w-0 items-start justify-between gap-2">
@@ -29,7 +29,7 @@ const SubcategoryCard = ({ subcategory }) => {
       </div>
 
       {/* Bottom Content */}
-      <div className="mt-4 flex min-w-0 flex-col gap-1.5">
+      <div className="mt-0 flex min-w-0 flex-col gap-1.5">
         {/* Category */}
         {category?.name && (
           <div className="flex min-w-0 items-center gap-1.5">
@@ -45,7 +45,7 @@ const SubcategoryCard = ({ subcategory }) => {
         )}
 
         {/* Subcategory Name */}
-        <h3 className="line-clamp-2 break-words text-[13px] font-bold leading-snug tracking-tight text-text-primary transition-colors duration-200 group-hover:text-primary min-[375px]:text-sm min-[400px]:text-[15px] sm:text-base">
+        <h3 className="line-clamp-2 break-words text-[11px] font-bold leading-snug tracking-tight text-text-primary transition-colors duration-200 group-hover:text-primary min-[375px]:text-xs min-[400px]:text-[13px] sm:text-sm lg:text-base">
           {name}
         </h3>
       </div>

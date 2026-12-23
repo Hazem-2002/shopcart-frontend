@@ -40,7 +40,7 @@ const SubcategoriesGrid = ({
 
       {/* Subcategories Grid */}
       {subcategories.length > 0 ? (
-        <div className="grid min-w-0 items-start gap-2.5 min-[400px]:grid-cols-2 min-[400px]:gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-4 xl:gap-5">
+        <div className="grid min-w-0 items-start gap-2.5 grid-cols-2 min-[400px]:gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-4 xl:gap-5">
           {subcategories.map((subcategory) => (
             <SubcategoryCard key={subcategory._id} subcategory={subcategory} />
           ))}
