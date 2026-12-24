@@ -103,16 +103,24 @@ const ProductInformation = ({
   }, [hasDiscount, product.price, product.priceAfterDiscount, selectedVariant]);
 
   const handleVariantChange = (color, size) => {
-    const variant = product.variants.find(
-      (variant) =>
-        variant.color?.color === color &&
-        variant.size === size &&
-        variant.quantity > 0,
-    );
+    let variant = null;
+
+    if (initialVariant.color !== color) {
+      variant = product.variants.find(
+        (variant) => variant.color?.color === color && variant.quantity > 0,
+      );
+    } else if (initialVariant.size !== size) {
+      variant = product.variants.find(
+        (variant) => variant.size === size && variant.quantity > 0,
+      );
+    }
 
     if (!variant) return;
 
-    setInitialVariant({ size, color });
+    setInitialVariant({
+      color: variant.color?.color,
+      size: variant.size,
+    });
     setQuantity(1);
 
     const imageIndex = uniqueImages.findIndex(
@@ -346,8 +354,6 @@ const ProductInformation = ({
                     const isAvailable = product.variants.some(
                       (variant) =>
                         variant.color?.color === color.color &&
-                        (!sizes.length ||
-                          variant.size === initialVariant.size) &&
                         variant.quantity > 0,
                     );
 
@@ -431,13 +437,13 @@ const ProductInformation = ({
                         aria-label={`Size ${size}`}
                         aria-pressed={isSelected}
                         className={`group inline-flex min-h-9 shrink-0 cursor-pointer items-center justify-center gap-2 rounded-xl border px-2.5 py-1.5 text-[10px] font-semibold transition-all duration-200 active:scale-[0.97] min-[400px]:gap-2.5 min-[400px]:px-3 min-[400px]:text-xs sm:min-h-10 sm:px-3.5
-              ${
-                isSelected
-                  ? "border-primary/40 bg-primary/10 text-primary shadow dark:bg-primary/15"
-                  : "border-border bg-surface/60 text-text-secondary hover:border-primary/30 hover:bg-primary/5 hover:text-text-primary dark:hover:bg-primary/10"
-              }
-              disabled:cursor-not-allowed disabled:opacity-40
-            `}
+                          ${
+                            isSelected
+                              ? "border-primary/40 bg-primary/10 text-primary shadow dark:bg-primary/15"
+                              : "border-border bg-surface/60 text-text-secondary hover:border-primary/30 hover:bg-primary/5 hover:text-text-primary dark:hover:bg-primary/10"
+                          }
+                          disabled:cursor-not-allowed disabled:opacity-40
+                        `}
                       >
                         <span className="whitespace-nowrap">{size}</span>
                       </button>
