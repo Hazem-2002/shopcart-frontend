@@ -37,7 +37,7 @@ const FeaturedCategory = ({ category }) => {
       {/* Featured Card */}
       <button
         type="button"
-        onClick={() => navigate(`/categories/${category._id}`)}
+        onClick={() => navigate(`/categories/${category._id}/subcategories`)}
         aria-label={`Explore ${category.name} collection`}
         className="group relative block w-full min-w-0 cursor-pointer overflow-hidden rounded-2xl border border-border bg-bg-card text-left outline-none duration-300 min-[400px]:rounded-3xl sm:rounded-4xl"
       >
