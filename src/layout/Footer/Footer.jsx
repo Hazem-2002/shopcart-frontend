@@ -27,7 +27,7 @@ const Footer = () => {
       title: "Explore",
       links: [
         { name: "Home", to: "/" },
-        { name: "All Products", to: "/products" },
+        { name: "All Products", to: "/shop" },
         { name: "Categories", to: "/categories" },
         { name: "Brands", to: "/brands" },
       ],

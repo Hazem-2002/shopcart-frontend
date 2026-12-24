@@ -224,19 +224,18 @@ const MenuDrawer = ({ open, toggleDrawer }) => {
                     </Button>
                   ))}
 
-                  {categories.length > 1 && (
-                    <Button
-                      component={Link}
-                      to="/categories"
-                      onClick={toggleDrawer}
-                      variant="outlined"
-                      size="auto"
-                      active={true}
-                      endIcon={<ArrowRight size={14} />}
-                    >
-                      View All
-                    </Button>
-                  )}
+                  <Button
+                    component={Link}
+                    to="/categories"
+                    onClick={toggleDrawer}
+                    variant="outlined"
+                    size="auto"
+                    active={true}
+                    endIcon={<ArrowRight size={14} />}
+                    className="hover:!bg-primary-hover"
+                  >
+                    View All
+                  </Button>
                 </div>
               )}
             </section>

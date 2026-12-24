@@ -28,7 +28,7 @@ const CategoriesSection = () => {
 
       {/* Categories Content */}
       {categories?.length > 0 || isLoading ? (
-        <div className="space-y-4 overflow-hidden rounded-xl border border-border/70 bg-bg-surface/60 p-3 shadow min-[480px]:space-y-4 min-[480px]:p-4 sm:space-y-5 sm:rounded-2xl sm:p-5 lg:p-6">
+        <div className="space-y-4 overflow-hidden rounded-xl border border-border/70 bg-bg-surface/70 p-3 shadow min-[480px]:space-y-4 min-[480px]:p-4 sm:space-y-5 sm:rounded-2xl sm:p-5 lg:p-6">
           <NavigationControls swiper={swiper} swiperState={swiperState} />
 
           {!isLoading ? (

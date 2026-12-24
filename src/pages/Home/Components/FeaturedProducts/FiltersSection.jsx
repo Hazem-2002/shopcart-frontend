@@ -198,6 +198,7 @@ const FiltersSection = ({
               ))}
 
               <Button
+                type="button"
                 variant="outlined"
                 size="auto"
                 active={selectedSubcategory === "others"}
@@ -209,6 +210,7 @@ const FiltersSection = ({
           )}
 
           <Button
+            type="button"
             component={Link}
             to="/shop"
             variant="outlined"

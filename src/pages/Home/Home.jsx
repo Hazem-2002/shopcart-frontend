@@ -18,7 +18,7 @@ const Home = () => {
 
   return (
     <>
-      <div className="flex w-full flex-col gap-16 lg:gap-20">
+      <div className="flex w-full flex-col gap-12 lg:gap-16">
         <Hero />
         <FeaturedProducts />
         <FeaturedCategories />

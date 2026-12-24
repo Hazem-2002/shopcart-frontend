@@ -16,7 +16,7 @@ const CategoryCard = ({ category }) => {
           src={image?.image_url}
           alt={name}
           loading="lazy"
-          className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-110"
+          className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-110 will-change-transform min-[480px]:object-contain sm:object-cover"
         />
 
         {/* Image Overlay */}
@@ -30,7 +30,7 @@ const CategoryCard = ({ category }) => {
           </span>
 
           {/* Arrow */}
-          <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-white/30 bg-white/15 text-white backdrop-blur-md transition-all duration-300 group-hover:rotate-45 group-hover:border-primary group-hover:bg-primary min-[480px]:h-8 min-[480px]:w-8 sm:h-9 sm:w-9 lg:h-10 lg:w-10">
+          <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-white/30 bg-white/15 text-white backdrop-blur-md transition-all will-change-transform duration-300 group-hover:rotate-45 group-hover:border-primary group-hover:bg-primary min-[480px]:h-8 min-[480px]:w-8 sm:h-9 sm:w-9 lg:h-10 lg:w-10">
             <ArrowUpRight
               size={14}
               strokeWidth={1.8}

@@ -1,4 +1,5 @@
 import React from "react";
+import { Link } from "react-router-dom";
 
 // Icons
 import { ArrowRight } from "lucide-react";
@@ -35,6 +36,9 @@ const BrandsHeader = () => {
 
       {/* Explore Button */}
       <Button
+        type="button"
+        component={Link}
+        to="/brands"
         variant="outlined"
         endIcon={
           <ArrowRight
