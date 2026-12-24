@@ -41,7 +41,7 @@ const Password = ({
             edge="end"
             disableRipple
             type="button"
-            className="!text-text-muted hover:!text-text-primary !bg-transparent !pr-3"
+            className="!text-text-muted hover:!text-text-primary !bg-transparent !pr-3.5"
           >
             {showPassword ? (
               <Eye

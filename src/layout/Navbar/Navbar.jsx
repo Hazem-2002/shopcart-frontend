@@ -91,12 +91,6 @@ const Header = () => {
                 <div className="flex items-center gap-0.5 xs:gap-2 sm:gap-3 shrink-0">
                   {/* Search */}
                   <NavbarSearch />
-                  {/* <IconButton ariaLabel="Search">
-                    <Search
-                      className="!text-text-primary !size-4 xs:!size-5"
-                      strokeWidth={1.8}
-                    />
-                  </IconButton> */}
 
                   {/* Wishlist */}
                   <Badge

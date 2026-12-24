@@ -42,6 +42,7 @@ const ResetPasswordVerification = lazy(
 const ResetPassword = lazy(
   () => import("./pages/ResetPassword/ResetPassword.jsx"),
 );
+const Contact = lazy(() => import("./pages/Contact/Contact.jsx"));
 
 const App = () => {
   const { isAuthenticated } = useSelector((state) => state.auth);
@@ -76,8 +77,7 @@ const App = () => {
               <Route path="hot-deals" element={<></>} />
 
               {/* Support Pages */}
-              <Route path="help" element={<></>} />
-              <Route path="contact" element={<></>} />
+              <Route path="contact" element={<Contact />} />
               <Route path="about" element={<></>} />
 
               {/* Shopping Pages */}

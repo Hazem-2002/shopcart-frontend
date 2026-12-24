@@ -21,7 +21,9 @@ import {
   Package,
   LifeBuoy,
   MessageCircleMore,
-  Info,
+  Phone,
+  Mail,
+  CircleHelp,
   ArrowRight,
   Sun,
   Moon,
@@ -50,9 +52,11 @@ const MenuDrawer = ({ open, toggleDrawer }) => {
   ];
 
   const supportLinks = [
-    { name: "Help Support", href: "/help", icon: <LifeBuoy /> },
     { name: "Contact Us", href: "/contact", icon: <MessageCircleMore /> },
-    { name: "About Us", href: "/about", icon: <Info /> },
+    { name: "Contact Methods", href: "/contact#methods", icon: <Phone /> },
+    { name: "Send a Message", href: "/contact#form", icon: <Mail /> },
+    { name: "Help Support", href: "/contact#help", icon: <LifeBuoy /> },
+    { name: "FAQs", href: "/contact#faq", icon: <CircleHelp /> },
   ];
 
   const handleNavigate = (path) => {
@@ -66,32 +70,46 @@ const MenuDrawer = ({ open, toggleDrawer }) => {
         <NavLink
           to={link.href}
           onClick={toggleDrawer}
-          className={({ isActive }) =>
-            `group relative flex w-full min-w-0 items-center gap-2.5 rounded-xl px-3 py-3 text-sm font-semibold transition duration-200 ${
-              isActive
+          className={({ isActive }) => {
+            const isHashActive = link.href.includes("#")
+              ? location.hash === `#${link.href.split("#")[1]}`
+              : !location.hash;
+
+            const active = isActive && isHashActive;
+
+            return `group relative flex w-full min-w-0 items-center gap-2.5 rounded-xl px-3 py-3 text-sm font-semibold transition duration-200 ${
+              active
                 ? "bg-primary/7 dark:bg-primary/25 text-primary dark:text-text-primary shadow"
                 : "text-text-primary hover:bg-primary/4 hover:text-primary"
-            }`
-          }
+            }`;
+          }}
         >
-          {({ isActive }) => (
-            <>
-              <span
-                className={`flex shrink-0 items-center justify-center transition-transform duration-200 ${
-                  isActive
-                    ? "text-primary dark:text-text-primary"
-                    : "group-hover:scale-110 will-change-transform"
-                }`}
-              >
-                {React.cloneElement(link.icon, {
-                  className: "size-4",
-                  strokeWidth: 1.8,
-                })}
-              </span>
+          {({ isActive }) => {
+            const isHashActive = link.href.includes("#")
+              ? location.hash === `#${link.href.split("#")[1]}`
+              : !location.hash;
 
-              <span className="min-w-0 flex-1 truncate">{link.name}</span>
-            </>
-          )}
+            const active = isActive && isHashActive;
+
+            return (
+              <>
+                <span
+                  className={`flex shrink-0 items-center justify-center transition-transform duration-200 ${
+                    active
+                      ? "text-primary dark:text-text-primary"
+                      : "group-hover:scale-110 will-change-transform"
+                  }`}
+                >
+                  {React.cloneElement(link.icon, {
+                    className: "size-4",
+                    strokeWidth: 1.8,
+                  })}
+                </span>
+
+                <span className="min-w-0 flex-1 truncate">{link.name}</span>
+              </>
+            );
+          }}
         </NavLink>
       </li>
     ));
