@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { useSelector, useDispatch } from "react-redux";
+import { useDispatch } from "react-redux";
 import { useNavigate, Link } from "react-router-dom";
 
 // Icons
@@ -24,7 +24,8 @@ const ForgotPassword = () => {
 
   const [email, setEmail] = useState("");
   const [emailError, setEmailError] = useState("");
-  const { isLoading } = useSelector((state) => state.auth);
+
+  const [loading, setLoading] = useState(false);
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -36,6 +37,8 @@ const ForgotPassword = () => {
 
     if (!isValid) return;
 
+    setLoading(true);
+
     try {
       await dispatch(forgotPassword(email)).unwrap();
 
@@ -43,10 +46,13 @@ const ForgotPassword = () => {
         "Password reset instructions have been sent to your email!",
       );
 
+      setLoading(false);
+
       setTimeout(() => {
         navigate("/reset-password/verify", { replace: true });
       }, 1000);
     } catch (error) {
+      setLoading(false);
       setEmailError(error.message || "Failed to send reset instructions");
       console.error(error.message || "Failed to send reset instructions");
     }
@@ -114,7 +120,7 @@ const ForgotPassword = () => {
               type="submit"
               disabled={!email.trim()}
               error={emailError}
-              loading={isLoading}
+              loading={loading}
               className="w-full"
             >
               Send Reset Instructions

@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from "react";
-import { useSelector, useDispatch } from "react-redux";
+import { useDispatch } from "react-redux";
 import { useNavigate } from "react-router-dom";
 
 // Icons
@@ -21,7 +21,8 @@ const EmailVerification = () => {
   const navigate = useNavigate();
   const [otp, setOtp] = useState(Array(6).fill(""));
   const [timeLeft, setTimeLeft] = useState(30);
-  const { isLoading } = useSelector((state) => state.auth);
+
+  const [loading, setLoading] = useState(false);
 
   // Countdown
   useEffect(() => {
@@ -57,15 +58,20 @@ const EmailVerification = () => {
 
     if (otp.some((digit) => !digit)) return;
 
+    setLoading(true);
+
     try {
       await dispatch(verifyEmail(otp.join(""))).unwrap();
       toast.success("Email verified successfully!");
+
+      setLoading(false);
 
       setTimeout(() => {
         navigate("/login", { replace: true });
       }, 1000);
     } catch (error) {
       setTimeLeft(0);
+      setLoading(false);
       console.error("Email verification failed:", error);
       toast.error(error.message || "Email verification failed");
     } finally {
@@ -142,7 +148,7 @@ const EmailVerification = () => {
             <Button
               type="submit"
               disabled={otp.some((digit) => !digit)}
-              loading={isLoading}
+              loading={loading}
               className="w-full"
             >
               Verify Email
