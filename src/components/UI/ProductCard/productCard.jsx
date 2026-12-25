@@ -141,7 +141,7 @@ const ProductCard = ({ product }) => {
         <IconButton
           type="button"
           aria-label="Toggle wishlist"
-          disabled={isLoading}
+          disabled={isAuthenticated && isLoading}
           onClick={handleWishlist}
           className={`!absolute !right-2.5 !top-2.5 !z-20 !flex !size-8 !shrink-0 !will-change-transform !items-center !justify-center !rounded-full !bg-bg-surface !shadow-sm !transition hover:!scale-110 min-[400px]:!size-9 sm:!right-3 sm:!top-3 ${
             isFavorite
